@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error":"#ffffff","inverse-surface":"#283044","on-secondary-fixed":"#0b1c30","surface-container-highest":"#dae2fd","on-primary-fixed":"#0f0069","secondary":"#505f76","secondary-container":"#d0e1fb","secondary-fixed-dim":"#b7c8e1","surface-dim":"#d2d9f4","inverse-primary":"#c3c0ff","surface-variant":"#dae2fd","on-surface":"#131b2e","on-tertiary-fixed":"#001d31","outline":"#777587","primary-fixed-dim":"#c3c0ff","on-surface-variant":"#464555","error-container":"#ffdad6","surface-tint":"#4d44e3","surface":"#faf8ff","on-tertiary":"#ffffff","tertiary-fixed":"#cce5ff","on-tertiary-container":"#bedfff","inverse-on-surface":"#eef0ff","primary":"#3525cd","surface-container-high":"#e2e7ff","on-primary-fixed-variant":"#3323cc","surface-container-lowest":"#ffffff","on-error-container":"#93000a","tertiary-container":"#00659a","surface-container-low":"#f2f3ff","on-secondary":"#ffffff","on-secondary-container":"#54647a","on-background":"#131b2e","background":"#faf8ff","outline-variant":"#c7c4d8","on-primary":"#ffffff","surface-bright":"#faf8ff","on-tertiary-fixed-variant":"#004b73","secondary-fixed":"#d3e4fe","error":"#ba1a1a","tertiary-fixed-dim":"#93ccff","surface-container":"#eaedff","primary-fixed":"#e2dfff","tertiary":"#004c76","on-secondary-fixed-variant":"#38485d","on-primary-container":"#dad7ff","primary-container":"#4f46e5"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-md":"0.75rem","space-lg":"1rem","gutter-desktop":"1.5rem","margin-desktop":"2rem","space-xl":"1.5rem","space-sm":"0.5rem","margin":"1rem","gutter":"1rem"},"fontFamily":{"body-sm":["Inter"],"headline-sm":["Inter"],"mono-data":["Inter"],"micro-badge":["Inter"],"body-lg":["Inter"],"display-hero-mobile":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"display-hero":["Inter"]},"fontSize":{"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","letterSpacing":"-0.01em","fontWeight":"500"}],"micro-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"display-hero-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"500"}],"display-hero":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">N</div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Nexus Enterprise</span></div><button class="text-on-surface-variant hover:text-on-surface p-1 rounded transition-colors"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><div class="px-space-md py-space-xs"><div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer"><div class="flex items-center gap-space-sm min-w-0"><div class="w-6 h-6 rounded-lg bg-secondary flex items-center justify-center text-on-secondary font-label-sm text-label-sm shrink-0">A</div><div class="min-w-0"><p class="font-label-md text-label-md truncate text-on-surface leading-tight">Acme Global Inc.</p><p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">Enterprise Plan</p></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></div></div><nav class="px-space-sm py-space-xs space-y-space-md" data-active-classes="bg-primary-container text-on-primary font-label-md"><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Core</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="dashboard" href="#"><span>Dashboard</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="crm" href="#"><span>CRM &amp; Leads</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="organizations-and-hr" href="#"><span>Organizations &amp; HR</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Operations</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="projects-and-tasks" href="#"><span>Projects &amp; Tasks</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documents" href="#"><span>Documents</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="events" href="#"><span>Events</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Financials</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="finance-and-invoices" href="#"><span>Finance &amp; Invoices</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="reports-and-analytics" href="#"><span>Reports &amp; Analytics</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Settings &amp; Admin</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings" href="#"><span>Settings</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="roles-and-permissions" href="#"><span>Roles &amp; Permissions</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="help-and-support" href="#"><span>Help &amp; Support</span></a></div></nav></div><div class="p-space-md bg-surface-container-low mx-space-sm mb-space-sm rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="min-w-0"><p class="font-label-md text-label-md truncate text-on-surface leading-tight">Sarah Jenkins</p><p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">Super Admin</p></div></div><button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm font-label-md text-label-md"><span class="text-on-surface-variant hover:text-on-surface cursor-pointer">Platform</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span><span class="text-on-surface-variant hover:text-on-surface cursor-pointer">Settings</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span><span class="text-on-surface font-label-md">Roles &amp; Permissions</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm px-space-sm py-1.5 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors w-64"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm flex-1">Search or jump to...</span><span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-mono-data text-mono-data shadow-sm">⌘K</span></div><button class="flex items-center gap-1.5 px-space-sm py-1.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors"><span class="material-symbols-outlined text-[16px]">add</span><span>New</span></button><div class="flex items-center gap-1"><button class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">help</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-surface w-full px-8"><div class="flex flex-col w-full pb-16 space-y-space-lg text-on-surface">
+<!-- Environment & Sync Global Banner -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm px-space-md py-2 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="relative flex items-center justify-center">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="absolute w-4 h-4 rounded-full bg-emerald-500/20 animate-ping"></span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface font-semibold tracking-tight">Cluster Sync: Active</span>
+<span class="text-on-surface-variant font-mono-data text-mono-data">·</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Production IAM Vault #US-East-04 v4.18.2</span>
+</div>
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">domain</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Tenant:</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Acme Global Enterprise</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+<span class="material-symbols-outlined text-[14px] text-emerald-600">verified_user</span>
+<span class="font-micro-badge text-micro-badge uppercase tracking-wider">MFA 100% Compliant</span>
+</div>
+</div>
+</div>
+<!-- Header Section with Title & Governance Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Roles &amp; Access Governance</h1>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-micro-badge text-micro-badge tracking-wider font-semibold">
+          SOC2 / ISO 27001 READY
+        </span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">
+          RBAC v2.4
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl">
+        Configure tenant-level role hierarchies, granular matrix permissions (View, Create, Edit, Delete, Export, Manage), and session security policies across 18 system modules.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-1.5 px-space-md py-1.5 bg-surface-container-lowest text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-low shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px] text-secondary">download</span>
+<span>Audit Export</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-1.5 bg-surface-container-lowest text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-low shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary">play_arrow</span>
+<span>Simulate Policy</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-1.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_moderator</span>
+<span>Create Custom Role</span>
+</button>
+</div>
+</div>
+<!-- Settings Horizontal Navigation Tabs -->
+<div class="flex items-center gap-space-md overflow-x-auto">
+<button class="flex items-center gap-2 py-2 px-1 font-label-md text-label-md text-primary font-semibold relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary">
+<span>Roles &amp; Permissions</span>
+<span class="px-1.5 py-0.2 rounded-full bg-primary-fixed text-primary font-micro-badge text-micro-badge">8 Active</span>
+</button>
+<button class="flex items-center gap-2 py-2 px-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<span>User Assignments</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-micro-badge text-micro-badge">1,428 Users</span>
+</button>
+<button class="flex items-center gap-2 py-2 px-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<span>API Keys &amp; Service Accounts</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant font-micro-badge text-micro-badge">18 Active</span>
+</button>
+<button class="flex items-center gap-2 py-2 px-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<span>Authentication &amp; SSO</span>
+<span class="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 font-micro-badge text-micro-badge">SAML 2.0 Enforced</span>
+</button>
+<button class="flex items-center gap-2 py-2 px-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<span>Security &amp; Session Policies</span>
+</button>
+<button class="flex items-center gap-2 py-2 px-1 font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors">
+<span>Immutable Audit Trail</span>
+</button>
+</div>
+<!-- Key Governance Metrics / KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Total Configured Roles</span>
+<span class="p-1.5 rounded-lg bg-surface-container-low text-primary material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">8</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Roles Configured</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant">
+<span class="font-body-sm text-body-sm">4 System · 4 Custom</span>
+<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-micro-badge text-micro-badge font-semibold">+1 Q3 Net</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Assigned Identities</span>
+<span class="p-1.5 rounded-lg bg-surface-container-low text-secondary material-symbols-outlined text-[18px]">group</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">1,428</span>
+<span class="font-body-sm text-body-sm text-emerald-700 flex items-center font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1"></span>0 Orphans
+          </span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 99.8%"></div>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant">
+<span class="font-mono-data text-mono-data">99.8% mapped</span>
+<span class="font-mono-data text-mono-data">SCIM Synced</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Privileged Access Ratio</span>
+<span class="p-1.5 rounded-lg bg-surface-container-low text-primary material-symbols-outlined text-[18px]">key</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">3.2%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">46 Admins</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Least-Privilege Standard</span>
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-micro-badge text-micro-badge font-semibold">
+            Optimal
+          </span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Policy Drift &amp; Anomalies</span>
+<span class="p-1.5 rounded-lg bg-surface-container-low text-secondary material-symbols-outlined text-[18px]">shield</span>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">0</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Violations Flagged</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Continuous Audit Engine</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-micro-badge text-micro-badge font-semibold">
+            100% Synced
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Structured Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Directory / Roles List (4 Cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Search & Mini Header -->
+<div class="p-space-md space-y-space-sm bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Role Directory</span>
+<span class="font-mono-data text-mono-data text-on-surface-variant">8 Defined</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low pl-8 pr-12 py-1.5 rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Filter roles... (⌘K)" type="text"/>
+<span class="absolute right-2.5 top-2 font-mono-data text-mono-data text-on-surface-variant px-1 rounded bg-surface-container-lowest shadow-xs">⌘K</span>
+</div>
+</div>
+<!-- Role Items Stack -->
+<div class="overflow-y-auto max-h-[760px] p-2 space-y-1">
+<!-- 1. Super Admin -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">admin_panel_settings</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Super Admin</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">lock</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">System</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            Unrestricted tenant root access to all clusters, financial ledgers, and IAM configurations.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>12 Users Assigned</span>
+<span class="text-emerald-700 font-medium">Root Level</span>
+</div>
+</div>
+<!-- 2. Organization Admin -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">corporate_fare</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Organization Admin</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">System</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            Full operational control across all department modules, team management, and workspace settings.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>34 Users Assigned</span>
+<span>Delegated Root</span>
+</div>
+</div>
+<!-- 3. Security & GRC Auditor (ACTIVE STATE) -->
+<div class="p-space-sm rounded-lg bg-primary-fixed/20 shadow-xs cursor-pointer relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex items-start justify-between pl-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">policy</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold text-primary">Security &amp; GRC Auditor</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-micro-badge text-micro-badge font-semibold">Active Edit</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1 pl-1">
+            Read-only access across all compliance ledgers, audit logs, and export permissions for SOC2 / ISO verification.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data pl-1">
+<span class="font-medium text-primary">8 Users Assigned</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-low text-on-surface-variant">role.custom.grc_auditor</span>
+</div>
+</div>
+<!-- 4. Engineering Lead -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">terminal</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Engineering Lead</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">Custom</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            Full access to Projects, Tasks, and Code Repositories; read-only access to CRM and Finance.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>28 Users Assigned</span>
+<span>Sprint Scope</span>
+</div>
+</div>
+<!-- 5. CRM & Sales Operations -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">contact_phone</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">CRM &amp; Sales Operations</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">Custom</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            Manage contacts, pipelines, and customer intelligence; no access to HR or system settings.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>42 Users Assigned</span>
+<span>Pipeline Scoped</span>
+</div>
+</div>
+<!-- 6. Finance & Billing Specialist -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">account_balance</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Finance &amp; Billing Specialist</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">Custom</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            Invoice creation, payments, tax calculations, and financial reporting access.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>6 Users Assigned</span>
+<span>Ledger Scoped</span>
+</div>
+</div>
+<!-- 7. Standard Employee -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">badge</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Standard Employee</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">Default Baseline</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            General self-service access to own tasks, documents, and company directory.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>1,280 Users Assigned</span>
+<span>Self Workspace</span>
+</div>
+</div>
+<!-- 8. Restricted Viewer -->
+<div class="p-space-sm rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">visibility</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold group-hover:text-primary transition-colors">Restricted Viewer</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high font-micro-badge text-micro-badge text-on-surface-variant">System</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-1">
+            Strict read-only view on non-sensitive dashboard overviews.
+          </p>
+<div class="flex items-center justify-between mt-2 font-mono-data text-mono-data text-on-surface-variant">
+<span>18 Users Assigned</span>
+<span>Minimal Surface</span>
+</div>
+</div>
+</div>
+<!-- Left Footnote -->
+<div class="p-space-md bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">info</span>
+<span>Immutable system roles cannot be deleted. Custom roles inherit baseline least-privilege policies.</span>
+</div>
+</div>
+<!-- Right Column: Inspector & Permissions Matrix (8 Cols) -->
+<div class="lg:col-span-8 space-y-space-lg">
+<!-- Selected Role Header Inspector Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[28px]">policy</span>
+</div>
+<div class="space-y-1">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Security &amp; GRC Auditor</h2>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-primary font-mono-data text-mono-data font-semibold">
+                  role.custom.grc_auditor
+                </span>
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-micro-badge text-micro-badge">
+                  Production Active
+                </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Read-only access across all compliance ledgers, immutable audit logs, and export permissions for external SOC2 / ISO certification auditors.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Clone Role</span>
+</button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center gap-1.5 shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Save Changes</span>
+</button>
+</div>
+</div>
+<!-- Meta Summary Chips -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs font-mono-data text-mono-data">
+<div class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-primary">group</span>
+<span>Assigned: 8 Users</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-secondary">update</span>
+<span>Modified: 2 hrs ago by Sarah Jenkins</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-secondary">account_tree</span>
+<span>Inheritance: Baseline Read-Only</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-emerald-600">lock_open</span>
+<span>Scope: Tenant-Wide</span>
+</div>
+</div>
+</div>
+<!-- High-Density Permissions Matrix Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Table Utility Strip -->
+<div class="p-space-md bg-surface-container-low flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Granular Module Permissions</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-mono-data text-mono-data text-on-surface-variant">10 of 18 Shown</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-[16px] text-on-surface-variant">filter_list</span>
+<input class="bg-surface-container-lowest pl-7 pr-3 py-1 rounded font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-1 focus:ring-primary w-48" placeholder="Filter scopes..." type="text"/>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline font-medium">
+              Expand All Scopes
+            </button>
+</div>
+</div>
+<!-- Matrix Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-low/60 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-2.5 px-space-md font-medium">System Module &amp; Scope</th>
+<th class="py-2.5 px-3 text-center font-medium">View (Read)</th>
+<th class="py-2.5 px-3 text-center font-medium">Create</th>
+<th class="py-2.5 px-3 text-center font-medium">Edit (Update)</th>
+<th class="py-2.5 px-3 text-center font-medium">Delete</th>
+<th class="py-2.5 px-3 text-center font-medium">Export (Data)</th>
+<th class="py-2.5 px-3 text-center font-medium">Admin / Manage</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Group 1: Core & Governance -->
+<tr class="bg-surface-container-high/40">
+<td class="py-1.5 px-space-md font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider" colspan="7">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>1. Core &amp; Governance</span>
+</div>
+</td>
+</tr>
+<!-- Row 1.1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">dashboard</span>
+<span>Dashboard &amp; Executive KPIs</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.analytics.dashboards</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary shadow-xs" title="Enabled (Inherited &amp; Locked)">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Row 1.2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">fact_check</span>
+<span>Audit Logs &amp; Compliance Ledgers</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.compliance.audit_trail</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary shadow-xs" title="Enabled (Locked)">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-low text-on-surface-variant/40" title="Prohibited on Immutable Store">
+<span class="material-symbols-outlined text-[14px]">block</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Row 1.3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">security</span>
+<span>Security &amp; Session Policies</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.security.sessions</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Group 2: Operations & Execution -->
+<tr class="bg-surface-container-high/40">
+<td class="py-1.5 px-space-md font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider" colspan="7">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>2. Operations &amp; Execution</span>
+</div>
+</td>
+</tr>
+<!-- Row 2.1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">support_agent</span>
+<span>CRM &amp; Customer Intelligence</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.crm.contacts_deals</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Row 2.2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">task_alt</span>
+<span>Projects, Tasks &amp; Sprints</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.projects.task_boards</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Row 2.3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">folder_special</span>
+<span>Documents &amp; Digital Assets</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.docs.repositories</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Group 3: Financials & Accounting -->
+<tr class="bg-surface-container-high/40">
+<td class="py-1.5 px-space-md font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider" colspan="7">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>3. Financials &amp; Accounting</span>
+</div>
+</td>
+</tr>
+<!-- Row 3.1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">receipt_long</span>
+<span>Invoices &amp; Accounts Receivable</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.finance.invoicing</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Row 3.2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">account_balance_wallet</span>
+<span>General Ledger &amp; Tax Records</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.finance.ledger_taxes</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Group 4: Administration & IAM -->
+<tr class="bg-surface-container-high/40">
+<td class="py-1.5 px-space-md font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider" colspan="7">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+<span>4. Administration &amp; IAM</span>
+</div>
+</td>
+</tr>
+<!-- Row 4.1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">manage_accounts</span>
+<span>Roles &amp; Permissions Config</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.iam.rbac_policies</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+<!-- Row 4.2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-2.5 px-space-md font-medium text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">vpn_key</span>
+<span>SSO &amp; Identity Directory Sync</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant block pl-6">scope.iam.sso_federation</span>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-primary text-on-primary cursor-pointer hover:bg-primary-container shadow-xs">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="inline-flex items-center justify-center w-5 h-5 rounded bg-surface-container-high/60 cursor-pointer hover:bg-surface-container-high"></div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Legend Footer -->
+<div class="p-space-sm bg-surface-container-low/80 flex flex-wrap items-center justify-between text-on-surface-variant font-mono-data text-mono-data">
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1.5">
+<span class="inline-flex items-center justify-center w-4 h-4 rounded bg-primary text-on-primary text-[11px]">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<span>Explicitly Granted</span>
+</span>
+<span class="flex items-center gap-1.5">
+<span class="inline-flex items-center justify-center w-4 h-4 rounded bg-surface-container-high text-on-surface-variant text-[11px]">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+</span>
+<span>System Locked</span>
+</span>
+<span class="flex items-center gap-1.5">
+<span class="inline-flex items-center justify-center w-4 h-4 rounded bg-surface-container-high/60"></span>
+<span>Prohibited / Revoked</span>
+</span>
+</div>
+<div>
+<span>Matrix Version: v2.4 (Active)</span>
+</div>
+</div>
+</div>
+<!-- Advanced Policy Attributes & Session Safeguards -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="space-y-0.5">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Role-Specific Safeguards &amp; Session Boundaries</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enforce conditional access requirements applied whenever identities assume this role.</p>
+</div>
+<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-micro-badge text-micro-badge font-semibold">
+            HIGH-SECURITY TIER
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<!-- Policy 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">fingerprint</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Require Hardware Security Key</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Enforces WebAuthn / FIDO2 YubiKey for all privileged audit ledger access.
+              </p>
+</div>
+<!-- Toggle Active -->
+<button class="w-11 h-6 bg-primary rounded-full relative p-0.5 transition-colors shrink-0">
+<div class="w-5 h-5 bg-on-primary rounded-full shadow-sm transform translate-x-5 transition-transform"></div>
+</button>
+</div>
+<!-- Policy 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">lan</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">IP Whitelist Enforcement</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Restrict access strictly to Enterprise VPN subnet <code class="font-mono-data text-mono-data text-primary">10.240.0.0/16</code>.
+              </p>
+</div>
+<!-- Toggle Active -->
+<button class="w-11 h-6 bg-primary rounded-full relative p-0.5 transition-colors shrink-0">
+<div class="w-5 h-5 bg-on-primary rounded-full shadow-sm transform translate-x-5 transition-transform"></div>
+</button>
+</div>
+<!-- Policy 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">timer</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Inactivity Timeout</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Terminate active sessions immediately upon idling threshold.
+              </p>
+</div>
+<select class="bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-primary shadow-xs">
+<option selected="">15 Mins (Strict SOC2)</option>
+<option>30 Minutes</option>
+<option>1 Hour</option>
+</select>
+</div>
+<!-- Policy 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-md">
+<div class="space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">group_work</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Dual-Authorization (Four-Eyes)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Requires a secondary Super Admin approval token before bulk data export execution.
+              </p>
+</div>
+<!-- Toggle Active -->
+<button class="w-11 h-6 bg-primary rounded-full relative p-0.5 transition-colors shrink-0">
+<div class="w-5 h-5 bg-on-primary rounded-full shadow-sm transform translate-x-5 transition-transform"></div>
+</button>
+</div>
+</div>
+<!-- Warning / Audit Notice -->
+<div class="p-space-md rounded-xl bg-surface-container-high/50 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Policy changes will automatically propagate across all 18 production worker nodes within 850ms.</span>
+</div>
+<button class="font-label-md text-label-md text-primary font-semibold hover:underline">
+            View Live Propagation
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#eef0ff","surface-container-low":"#f2f3ff","primary-container":"#4f46e5","primary":"#3525cd","on-error-container":"#93000a","surface-container":"#eaedff","on-surface-variant":"#464555","on-tertiary-container":"#bedfff","primary-fixed":"#e2dfff","on-primary":"#ffffff","on-secondary-fixed":"#0b1c30","error":"#ba1a1a","primary-fixed-dim":"#c3c0ff","error-container":"#ffdad6","outline-variant":"#c7c4d8","surface-variant":"#dae2fd","secondary-fixed-dim":"#b7c8e1","secondary":"#505f76","surface-tint":"#4d44e3","on-background":"#131b2e","tertiary":"#004c76","secondary-fixed":"#d3e4fe","inverse-primary":"#c3c0ff","on-error":"#ffffff","on-primary-fixed":"#0f0069","surface-container-highest":"#dae2fd","on-tertiary-fixed-variant":"#004b73","on-tertiary":"#ffffff","surface-bright":"#faf8ff","on-secondary":"#ffffff","surface-container-high":"#e2e7ff","on-secondary-container":"#54647a","secondary-container":"#d0e1fb","on-secondary-fixed-variant":"#38485d","on-surface":"#131b2e","surface":"#faf8ff","on-primary-fixed-variant":"#3323cc","on-tertiary-fixed":"#001d31","surface-container-lowest":"#ffffff","tertiary-fixed-dim":"#93ccff","inverse-surface":"#283044","outline":"#777587","on-primary-container":"#dad7ff","surface-dim":"#d2d9f4","tertiary-fixed":"#cce5ff","background":"#faf8ff","tertiary-container":"#00659a"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xl":"1.5rem","space-sm":"0.5rem","gutter":"1rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-lg":"1rem","space-md":"0.75rem","gutter-desktop":"1.5rem"},"fontFamily":{"headline-sm":["Inter"],"display-hero-mobile":["Inter"],"display-hero":["Inter"],"headline-lg":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"micro-badge":["Inter"],"headline-md":["Inter"],"mono-data":["Inter"]},"fontSize":{"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-hero-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-hero":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"micro-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">N</div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Nexus OS</span></div><span class="px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge uppercase tracking-wider font-semibold">v4.2</span></div><div class="px-space-md py-space-xs"><div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer"><div class="flex items-center gap-space-sm min-w-0"><div class="w-6 h-6 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-label-sm text-label-sm shrink-0">A</div><div class="min-w-0"><p class="font-label-md text-label-md truncate text-on-surface leading-tight font-medium">Acme Global Enterprise</p><p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">Production • US-East</p></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></div></div><nav class="px-space-sm py-space-xs space-y-space-md" data-active-classes="bg-primary-container text-on-primary font-label-md"><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Overview &amp; Tenancy</div><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="executive-multi-tenant-dashboard" href="#">Dashboard</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="organizations-and-tenancy" href="#">Organizations &amp; Tenancy</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Workforce &amp; IAM</div><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="users-and-directory" href="#">Users &amp; Directory</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="roles-and-permissions-rbac" href="#">Roles &amp; RBAC</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Operations &amp; Revenue</div><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="crm-and-customer-intelligence" href="#">CRM &amp; Customers</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="project-and-task-management" href="#">Projects &amp; Tasks</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documents-and-assets" href="#">Documents &amp; Assets</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="finance-invoicing-and-billing" href="#">Finance &amp; Invoicing</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Intelligence &amp; Observability</div><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="analytics-and-bi" href="#">Analytics &amp; BI</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="notifications-center" href="#">Notifications Center</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="audit-logs-and-compliance-ledger" href="#">Audit Logs &amp; Compliance</a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Developer &amp; Platform Hub</div><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings-and-integrations-hub" href="#">Settings &amp; Integrations</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="api-keys-and-service-accounts" href="#">API Keys &amp; Accounts</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="webhooks-and-event-streams-debugger" href="#">Webhooks &amp; Streams</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="sso-and-directory-sync" href="#">SSO &amp; Directory Sync</a><a class="block px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="rate-limits-and-quotas" href="#">Rate Limits &amp; Quotas</a></div></nav></div><div class="p-space-md bg-surface-container-low mx-space-sm mb-space-sm rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="min-w-0"><p class="font-label-md text-label-md truncate text-on-surface leading-tight font-medium">Sarah Jenkins</p><p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">Global Administrator</p></div></div><button class="text-on-surface-variant hover:text-on-surface p-1 rounded transition-colors"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm font-label-md text-label-md"><span class="text-on-surface-variant hover:text-on-surface cursor-pointer">Acme Global Enterprise</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span><span class="text-on-surface-variant hover:text-on-surface cursor-pointer">Production</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span><span class="text-on-surface font-label-md">Enterprise Suite</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm px-space-sm py-1.5 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors w-72"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm flex-1">Search suite or commands...</span><span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-mono-data text-mono-data shadow-sm">⌘K</span></div><a class="flex items-center gap-1.5 px-space-sm py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors font-label-md text-label-md" href="https://docs.enterprise-suite.nexus" target="_blank"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="hidden lg:inline">Docs</span></a><div class="flex items-center gap-1"><button class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">help_outline</span></button></div><div class="flex items-center gap-space-sm pl-space-xs border-l border-surface-container-high"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden xl:block text-left"><p class="font-label-sm text-label-sm text-on-surface font-medium leading-none">Sarah Jenkins</p><p class="font-micro-badge text-micro-badge text-on-surface-variant leading-tight mt-0.5">Admin</p></div></div></div></header><main class="relative pt-14 bg-surface w-full px-8"><div class="flex flex-col w-full">
+<!-- Top Utility Bar & Breadcrumbs -->
+<div class="flex items-center justify-between pb-space-lg">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="hover:text-primary transition-colors cursor-pointer">Platform Fleet</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface font-label-md text-label-md">Organizations &amp; Tenancy</span>
+<span class="ml-space-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge uppercase tracking-wider font-semibold">Tier-1 Isolation</span>
+</div>
+<div class="flex items-center gap-space-sm font-mono-data text-mono-data text-on-surface-variant">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Cluster Fleet Sync: <strong>3s ago</strong> (us-east-1a)</span>
+</div>
+</div>
+<!-- Main Header with Actions -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pb-space-xl">
+<div class="space-y-1">
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Organizations &amp; Tenancy Hub</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-micro-badge text-micro-badge font-semibold tracking-wide uppercase">Multi-Region Active</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        Manage multi-tenant isolation, enterprise partitions, residency compliance, and quota allocations across global subsidiaries.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md shadow-sm transition-all duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Ledger (CSV)</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm shadow-primary/20 transition-all duration-150 cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Provision New Tenant</span>
+</button>
+</div>
+</div>
+<!-- Global Fleet KPI Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg pb-space-xl">
+<!-- KPI 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Multi-Tenants</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">domain</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface">48</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">orgs active</span>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1 font-micro-badge text-micro-badge text-on-secondary-container bg-secondary-container/60 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">trending_up</span>
+<span>+12% YoY</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">3 provisioning</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary/20">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Global Provisioned Workloads</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">dns</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface">1,420</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">dedicated nodes</span>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1 font-micro-badge text-micro-badge text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+<span>99.995% uptime</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">AWS · AZURE · GCP</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-tertiary/20">
+<div class="h-full bg-tertiary w-[99%]"></div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Data Residency Coverage</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface">14</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jurisdictions</span>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1 font-micro-badge text-micro-badge text-primary bg-primary-fixed px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>FedRAMP High</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">GDPR · HIPAA · CCPA</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary/20">
+<div class="h-full bg-primary w-[100%]"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aggregate MRR / Fleet Revenue</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface">$842,500</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mo</span>
+</div>
+<div class="mt-space-md flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1 font-micro-badge text-micro-badge text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full font-semibold">
+<span>ARR Run Rate</span>
+</div>
+<span class="font-mono-data text-mono-data font-semibold text-on-surface">$10.1M ARR</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary/20">
+<div class="h-full bg-secondary w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Partitioning Filters & Live Query Segment -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm mb-space-lg flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<!-- Search Box -->
+<div class="relative flex-1 max-w-xl">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-20 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant outline-none focus:bg-surface-container transition-colors" placeholder="Search tenants by name, tenant ID, or domain..." type="text" value="Acme Global Corp"/>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-mono-data text-on-surface-variant">⌘/</span>
+</div>
+<!-- Dropdowns Filter Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative">
+<select class="h-9 px-space-sm pr-7 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm outline-none cursor-pointer hover:bg-surface-container transition-colors appearance-none">
+<option>Cloud: All Providers</option>
+<option selected="">Cloud: AWS (us-east-1)</option>
+<option>Cloud: Azure (westeurope)</option>
+<option>Cloud: GCP (asia-northeast1)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-9 px-space-sm pr-7 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm outline-none cursor-pointer hover:bg-surface-container transition-colors appearance-none">
+<option>Plan Tier: All</option>
+<option selected="">Plan: Enterprise Dedicated</option>
+<option>Plan: Scale</option>
+<option>Plan: Growth</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-9 px-space-sm pr-7 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm outline-none cursor-pointer hover:bg-surface-container transition-colors appearance-none">
+<option>Compliance: Any</option>
+<option selected="">Strict HIPAA / SOC 2</option>
+<option>FedRAMP High</option>
+<option>Standard Tier</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="h-9 px-space-sm pr-7 rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm outline-none cursor-pointer hover:bg-surface-container transition-colors appearance-none">
+<option>Status: All Statuses</option>
+<option selected="">Operational · Healthy</option>
+<option>Provisioning</option>
+<option>Maintenance Window</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<button class="h-9 w-9 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer" title="Reset Filters">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+</div>
+</div>
+<!-- Workspace Grid: Data Table (8 Cols) & Drawer Quick Inspector (4 Cols) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start pb-space-xl">
+<!-- Table Container (8 Columns on XL) -->
+<div class="xl:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Table Subheader Bar -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Active Fleet Partitions</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-mono-data text-mono-data">Showing 6 of 48</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Reload Table">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Density Settings">
+<span class="material-symbols-outlined text-[18px]">density_medium</span>
+</button>
+</div>
+</div>
+<!-- Main Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider select-none">
+<th class="py-space-sm pl-space-md pr-space-xs font-medium">Tenant / Organization</th>
+<th class="py-space-sm px-space-sm font-medium">Plan &amp; Capacity</th>
+<th class="py-space-sm px-space-sm font-medium">Cloud &amp; Region</th>
+<th class="py-space-sm px-space-sm font-medium">Storage Quota</th>
+<th class="py-space-sm px-space-sm font-medium">Compliance</th>
+<th class="py-space-sm px-space-sm font-medium">Status</th>
+<th class="py-space-sm pr-space-md pl-space-xs text-right font-medium">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-body-sm text-body-sm text-on-surface">
+<!-- Row 1: Acme Global Corp (Selected / Inspector Focused) -->
+<tr class="bg-surface-container/60 hover:bg-surface-container transition-colors cursor-pointer group">
+<td class="py-space-md pl-space-md pr-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center shrink-0 shadow-sm">
+                    A
+                  </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Acme Global Corp</span>
+<span class="material-symbols-outlined text-primary text-[14px]" title="Audited Tenant">verified</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">tenant_acme_902</span>
+<span class="text-on-surface-variant">·</span>
+<span class="text-on-surface-variant truncate">corp.acmeglobal.com</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-micro-badge text-micro-badge font-semibold">Enterprise Dedicated</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1">1,250 / 2,000 seats</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">cloud</span>
+<span class="font-label-sm text-label-sm font-medium text-on-surface">AWS us-east-1</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">Dedicated VPC</p>
+</td>
+<td class="py-space-md px-space-sm min-w-[130px]">
+<div class="flex justify-between items-center font-mono-data text-mono-data pb-1">
+<span>14.2 TB</span>
+<span class="text-on-surface-variant">25 TB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 56.8%;"></div>
+</div>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant mt-1">84.2M reqs/mo</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">SOC 2 Type II</span>
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">HIPAA BAA Signed</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Operational
+                </span>
+</td>
+<td class="py-space-md pr-space-md pl-space-xs text-right">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Cyberdyne Systems GmbH -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-space-md pl-space-md pr-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-tertiary text-on-tertiary font-headline-sm text-headline-sm flex items-center justify-center shrink-0 shadow-sm">
+                    C
+                  </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Cyberdyne Systems GmbH</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">tenant_cyb_414</span>
+<span class="text-on-surface-variant">·</span>
+<span class="text-on-surface-variant truncate">berlin.cyberdyne.eu</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-micro-badge text-micro-badge font-semibold">Enterprise Scale</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1">940 / 1,000 seats</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">cloud_queue</span>
+<span class="font-label-sm text-label-sm font-medium text-on-surface">Azure westeurope</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">KMS Shield</p>
+</td>
+<td class="py-space-md px-space-sm min-w-[130px]">
+<div class="flex justify-between items-center font-mono-data text-mono-data pb-1">
+<span>9.8 TB</span>
+<span class="text-on-surface-variant">10 TB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 98%;"></div>
+</div>
+<p class="font-micro-badge text-micro-badge text-error font-medium mt-1">Quota Threshold 98%</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">GDPR EU-Isolated</span>
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">BYOK KMS Active</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Operational
+                </span>
+</td>
+<td class="py-space-md pr-space-md pl-space-xs text-right">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Omni Consumer Products -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-space-md pl-space-md pr-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-surface-dim text-on-surface font-headline-sm text-headline-sm flex items-center justify-center shrink-0 shadow-sm">
+                    O
+                  </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Omni Consumer Products</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">tenant_ocp_881</span>
+<span class="text-on-surface-variant">·</span>
+<span class="text-on-surface-variant truncate">cloud.ocp-corp.net</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-micro-badge text-micro-badge font-semibold">Custom SLA 99.99%</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1">3,400 / 5,000 seats</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]">cloud</span>
+<span class="font-label-sm text-label-sm font-medium text-on-surface">AWS us-west-2</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">GovCloud Subnet</p>
+</td>
+<td class="py-space-md px-space-sm min-w-[130px]">
+<div class="flex justify-between items-center font-mono-data text-mono-data pb-1">
+<span>32.1 TB</span>
+<span class="text-on-surface-variant">50 TB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 64%;"></div>
+</div>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant mt-1">128M reqs/mo</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">FedRAMP High</span>
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">ITAR Compliant</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Maintenance (02:00)
+                </span>
+</td>
+<td class="py-space-md pr-space-md pl-space-xs text-right">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Stark Industries LLC -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-space-md pl-space-md pr-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-surface-container-high text-primary font-headline-sm text-headline-sm flex items-center justify-center shrink-0 shadow-sm">
+                    S
+                  </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Stark Industries LLC</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">tenant_strk_104</span>
+<span class="text-on-surface-variant">·</span>
+<span class="text-on-surface-variant truncate">nexus.stark-aerospace.com</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-micro-badge text-micro-badge font-semibold">Enterprise Dedicated</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1">4,800 / 5,000 seats</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">cloud</span>
+<span class="font-label-sm text-label-sm font-medium text-on-surface">AWS us-east-2</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">Isolated VPC Mesh</p>
+</td>
+<td class="py-space-md px-space-sm min-w-[130px]">
+<div class="flex justify-between items-center font-mono-data text-mono-data pb-1">
+<span>41.0 TB</span>
+<span class="text-on-surface-variant">50 TB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 82%;"></div>
+</div>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant mt-1">210M reqs/mo</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">SOC 2 Type II</span>
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">BYOK Vault Key</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Operational
+                </span>
+</td>
+<td class="py-space-md pr-space-md pl-space-xs text-right">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Weyland-Yutani Corp -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-space-md pl-space-md pr-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed font-headline-sm text-headline-sm flex items-center justify-center shrink-0 shadow-sm">
+                    W
+                  </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Weyland-Yutani Corp</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">tenant_wy_003</span>
+<span class="text-on-surface-variant">·</span>
+<span class="text-on-surface-variant truncate">fleet.weyland.jp</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-micro-badge text-micro-badge font-semibold">Growth Tier</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1">210 / 500 seats</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]">dns</span>
+<span class="font-label-sm text-label-sm font-medium text-on-surface">GCP asia-northeast1</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">Shared Subnet</p>
+</td>
+<td class="py-space-md px-space-sm min-w-[130px]">
+<div class="flex justify-between items-center font-mono-data text-mono-data pb-1">
+<span>3.2 TB</span>
+<span class="text-on-surface-variant">10 TB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 32%;"></div>
+</div>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant mt-1">19.4M reqs/mo</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">APEC CBPR</span>
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">ISO/IEC 27001</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Operational
+                </span>
+</td>
+<td class="py-space-md pr-space-md pl-space-xs text-right">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 6: Massive Dynamic Inc (Provisioning State) -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-space-md pl-space-md pr-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-xl bg-surface-container-highest text-on-surface font-headline-sm text-headline-sm flex items-center justify-center shrink-0 shadow-sm">
+                    M
+                  </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Massive Dynamic Inc</span>
+</div>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant font-mono-data text-mono-data">tenant_md_619</span>
+<span class="text-on-surface-variant">·</span>
+<span class="text-on-surface-variant truncate">stage.massivedynamic.io</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-micro-badge text-micro-badge font-semibold">Enterprise Dedicated</span>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-1">Pending Sync</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">cloud</span>
+<span class="font-label-sm text-label-sm font-medium text-on-surface">AWS eu-central-1</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant mt-0.5">Cluster Ingress</p>
+</td>
+<td class="py-space-md px-space-sm min-w-[130px]">
+<div class="flex justify-between items-center font-mono-data text-mono-data pb-1">
+<span>0.1 TB</span>
+<span class="text-on-surface-variant">25 TB</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full animate-pulse" style="width: 82%;"></div>
+</div>
+<p class="font-micro-badge text-micro-badge text-primary font-medium mt-1">Db Replica Seeding (82%)</p>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex flex-col gap-1">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">SOC 2 Type II</span>
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-micro-badge text-micro-badge w-fit">Pending Sign-off</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-micro-badge text-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                  Provisioning (82%)
+                </span>
+</td>
+<td class="py-space-md pr-space-md pl-space-xs text-right">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Toolbar -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+<span>Showing 1 to 6 of 48 total organizations across 3 multi-cloud clusters</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors cursor-pointer shadow-sm">1</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors cursor-pointer">2</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors cursor-pointer">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors cursor-pointer">8</button>
+<button class="ml-space-sm p-1 rounded hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Contextual Side Drawer / Tenant Inspector (4 Columns on XL) -->
+<div class="xl:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col sticky top-20">
+<!-- Drawer Header Bar -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Tenant Deep-Inspector</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-micro-badge text-micro-badge font-semibold">Active Isolation</span>
+<button class="p-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Quick Action Pill Segment -->
+<div class="p-space-md border-b border-surface-container-low">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary font-headline-md text-headline-md flex items-center justify-center shrink-0 shadow-md">
+            A
+          </div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate font-semibold">Acme Global Corp</h2>
+<span class="material-symbols-outlined text-primary text-[16px]">lock</span>
+</div>
+<p class="font-mono-data text-mono-data text-on-surface-variant">ID: tenant_acme_9024f-us</p>
+</div>
+</div>
+<div class="mt-space-md grid grid-cols-2 gap-space-xs">
+<button class="flex items-center justify-center gap-1.5 py-1.5 px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<span>Configure IAM Sync</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-1.5 px-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">key</span>
+<span>Rotate Master Key</span>
+</button>
+</div>
+</div>
+<!-- Inspector Data Sections -->
+<div class="p-space-md space-y-space-md overflow-y-auto max-h-[calc(100vh-280px)]">
+<!-- Metadata Specs Grid -->
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Partition Specification</span>
+<div class="mt-space-xs grid grid-cols-2 gap-2 text-left">
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-micro-badge text-micro-badge text-on-surface-variant block">Deployment Model</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Single-Tenant VPC</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-micro-badge text-micro-badge text-on-surface-variant block">Network Isolation</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">Calico Policy Engine</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-micro-badge text-micro-badge text-on-surface-variant block">Assigned Nodes</span>
+<span class="font-label-md text-label-md text-on-surface font-medium">16 x m6i.4xlarge</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<span class="font-micro-badge text-micro-badge text-on-surface-variant block">Global Ingress VIP</span>
+<span class="font-mono-data text-mono-data text-on-surface font-medium">198.51.100.44</span>
+</div>
+</div>
+</div>
+<!-- Database Connection String -->
+<div>
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Dedicated Database Partition</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container font-mono-data text-mono-data text-on-surface-variant">PostgreSQL 16.2</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low font-mono-data text-mono-data flex items-center justify-between gap-2 overflow-hidden">
+<span class="truncate text-on-surface">postgres://acme_admin:••••••••@vpc-902-aurora.us-east-1.nexus.internal:5432/acme_prod</span>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant shrink-0" title="Copy Secret URI">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- KMS Encryption Key ARN -->
+<div>
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">BYOK KMS Key ARN (Hardware HSM)</span>
+<span class="material-symbols-outlined text-primary text-[14px]">shield</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low font-mono-data text-mono-data flex items-center justify-between gap-2 overflow-hidden">
+<span class="truncate text-on-surface">arn:aws:kms:us-east-1:842991024501:key/7c9b2014-990a-42</span>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant shrink-0" title="Copy Key ARN">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant mt-1">Automatic 90-day hardware rotation enabled · Next: Nov 28, 2025</p>
+</div>
+<!-- Audit Log Anchor Point -->
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Immutable Audit Log Anchor</span>
+<div class="mt-space-xs p-space-sm rounded-lg bg-surface-container-low space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Root Ledger Anchor Hash</span>
+<span class="font-mono-data text-mono-data text-primary font-medium">Verified 0x8F9...e3</span>
+</div>
+<div class="font-mono-data text-mono-data text-on-surface-variant truncate">
+              0x8f99e32a4bf781c0029b4e10ad35e7264a938c83e1c6b8401
+            </div>
+<div class="flex items-center gap-1 text-primary font-micro-badge text-micro-badge pt-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Anchored to QLDB Compliance Block #1,492,084</span>
+</div>
+</div>
+</div>
+<!-- Primary Billing & Legal Contact -->
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Primary Billing Contact</span>
+<div class="mt-space-xs p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md shrink-0 font-semibold">
+                JD
+              </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md font-medium text-on-surface truncate">Jonathan Drake</p>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">j.drake@acmeglobal.com</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-mono-data text-mono-data text-on-surface font-semibold">$38,500/mo</span>
+<p class="font-micro-badge text-micro-badge text-on-surface-variant">Direct Invoiced</p>
+</div>
+</div>
+</div>
+<!-- Action Guard Controls -->
+<div class="pt-space-sm flex items-center justify-between gap-space-sm">
+<button class="flex-1 py-2 px-space-sm rounded-lg bg-error-container hover:opacity-90 text-on-error-container font-label-sm text-label-sm text-center transition-opacity cursor-pointer">
+            Throttle / Suspend
+          </button>
+<button class="flex-1 py-2 px-space-sm rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm text-center transition-colors cursor-pointer">
+            Open Full Console
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

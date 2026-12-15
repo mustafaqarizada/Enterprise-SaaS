@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-on-surface":"#eef0ff","surface-container-low":"#f2f3ff","primary-container":"#4f46e5","primary":"#3525cd","on-error-container":"#93000a","surface-container":"#eaedff","on-surface-variant":"#464555","on-tertiary-container":"#bedfff","primary-fixed":"#e2dfff","on-primary":"#ffffff","on-secondary-fixed":"#0b1c30","error":"#ba1a1a","primary-fixed-dim":"#c3c0ff","error-container":"#ffdad6","outline-variant":"#c7c4d8","surface-variant":"#dae2fd","secondary-fixed-dim":"#b7c8e1","secondary":"#505f76","surface-tint":"#4d44e3","on-background":"#131b2e","tertiary":"#004c76","secondary-fixed":"#d3e4fe","inverse-primary":"#c3c0ff","on-error":"#ffffff","on-primary-fixed":"#0f0069","surface-container-highest":"#dae2fd","on-tertiary-fixed-variant":"#004b73","on-tertiary":"#ffffff","surface-bright":"#faf8ff","on-secondary":"#ffffff","surface-container-high":"#e2e7ff","on-secondary-container":"#54647a","secondary-container":"#d0e1fb","on-secondary-fixed-variant":"#38485d","on-surface":"#131b2e","surface":"#faf8ff","on-primary-fixed-variant":"#3323cc","on-tertiary-fixed":"#001d31","surface-container-lowest":"#ffffff","tertiary-fixed-dim":"#93ccff","inverse-surface":"#283044","outline":"#777587","on-primary-container":"#dad7ff","surface-dim":"#d2d9f4","tertiary-fixed":"#cce5ff","background":"#faf8ff","tertiary-container":"#00659a"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xl":"1.5rem","space-sm":"0.5rem","gutter":"1rem","margin":"1rem","margin-desktop":"2rem","space-xs":"0.25rem","space-lg":"1rem","space-md":"0.75rem","gutter-desktop":"1.5rem"},"fontFamily":{"headline-sm":["Inter"],"display-hero-mobile":["Inter"],"display-hero":["Inter"],"headline-lg":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"body-sm":["Inter"],"label-sm":["Inter"],"micro-badge":["Inter"],"headline-md":["Inter"],"mono-data":["Inter"]},"fontSize":{"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"display-hero-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"display-hero":["36px",{"lineHeight":"44px","letterSpacing":"-0.025em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.005em","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"micro-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"mono-data":["12px",{"lineHeight":"16px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-xl bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm">N</div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">Nexus Enterprise</span></div><button class="text-on-surface-variant hover:text-on-surface p-1 rounded transition-colors"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><div class="px-space-md py-space-xs"><div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer"><div class="flex items-center gap-space-sm min-w-0"><div class="w-6 h-6 rounded-lg bg-secondary flex items-center justify-center text-on-secondary font-label-sm text-label-sm shrink-0">A</div><div class="min-w-0"><p class="font-label-md text-label-md truncate text-on-surface leading-tight">Acme Global Inc.</p><p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">Enterprise Plan</p></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span></div></div><nav class="px-space-sm py-space-xs space-y-space-md" data-active-classes="bg-primary-container text-on-primary font-label-md"><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Core</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="executive-multi-tenant-dashboard" href="#"><span>Dashboard</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="crm-and-customer-intelligence" href="#"><span>CRM &amp; Customer Intelligence</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="organizations-and-hr" href="#"><span>Organizations &amp; HR</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Operations</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="project-and-task-management" href="#"><span>Projects &amp; Tasks</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="documents" href="#"><span>Documents</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="events" href="#"><span>Events</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Financials</div><a class="flex items-center px-space-sm py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md transition-colors" data-path="finance-invoicing-and-billing" href="#"><span>Finance &amp; Invoices</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="reports-and-analytics" href="#"><span>Reports &amp; Analytics</span></a></div><div class="space-y-0.5"><div class="px-space-sm py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Settings &amp; Admin</div><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="settings" href="#"><span>Settings</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="roles-and-permissions-rbac" href="#"><span>Roles &amp; Permissions</span></a><a class="flex items-center px-space-sm py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-body-sm text-body-sm transition-colors" data-path="help-and-support" href="#"><span>Help &amp; Support</span></a></div></nav></div><div class="p-space-md bg-surface-container-low mx-space-sm mb-space-sm rounded-xl flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="min-w-0"><p class="font-label-md text-label-md truncate text-on-surface leading-tight">Sarah Jenkins</p><p class="font-micro-badge text-micro-badge text-on-surface-variant truncate">Super Admin</p></div></div><button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm font-label-md text-label-md"><span class="text-on-surface-variant hover:text-on-surface cursor-pointer">Platform</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span><span class="text-on-surface-variant hover:text-on-surface cursor-pointer">Financials</span><span class="material-symbols-outlined text-on-surface-variant text-[16px]">chevron_right</span><span class="text-on-surface font-label-md">Finance &amp; Invoices</span></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-sm px-space-sm py-1.5 bg-surface-container-low rounded-lg text-on-surface-variant cursor-pointer hover:bg-surface-container transition-colors w-64"><span class="material-symbols-outlined text-[18px]">search</span><span class="font-body-sm text-body-sm flex-1">Search or jump to...</span><span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface font-mono-data text-mono-data shadow-sm">⌘K</span></div><button class="flex items-center gap-1.5 px-space-sm py-1.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors"><span class="material-symbols-outlined text-[16px]">add</span><span>New</span></button><div class="flex items-center gap-1"><button class="relative p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><button class="p-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">help</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-surface w-full px-8"><div class="flex flex-col w-full font-body-md text-on-surface">
+<!-- TOP ENVIRONMENT & GOVERNANCE BAR -->
+<div class="flex flex-col gap-space-sm pb-space-lg">
+<!-- Row 1: Node Sync, Gateway Status, Entity Switcher & Action Controls -->
+<div class="flex flex-wrap items-center justify-between gap-space-md py-space-xs">
+<!-- Left side: Node identity & Multi-Tenant Context -->
+<div class="flex flex-wrap items-center gap-space-sm text-label-sm font-label-sm">
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-container text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-mono-data text-mono-data">Gateway #US-East-04 v4.18.2</span>
+<span class="text-outline">·</span>
+<span class="text-on-surface font-label-sm">Cluster Sync: Active</span>
+</div>
+<!-- Tenant / Entity Switcher Pill -->
+<div class="flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[16px] text-primary">domain</span>
+<span class="font-label-md text-label-md">Acme Global Enterprise (USD $)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- Multi-Currency Micro Selector -->
+<div class="flex items-center rounded bg-surface-container p-0.5 text-micro-badge font-micro-badge text-on-surface-variant">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary font-bold shadow-sm">USD</span>
+<span class="px-1.5 py-0.5 hover:text-on-surface cursor-pointer">EUR</span>
+<span class="px-1.5 py-0.5 hover:text-on-surface cursor-pointer">GBP</span>
+<span class="px-1.5 py-0.5 hover:text-on-surface cursor-pointer">JPY</span>
+</div>
+</div>
+<!-- Right side: Regulatory tags & Primary Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="hidden xl:flex items-center gap-space-xs text-micro-badge font-micro-badge">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">
+<span class="material-symbols-outlined text-[12px] text-emerald-600">verified_user</span> SOX / GAAP
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-800">
+<span class="material-symbols-outlined text-[12px] text-blue-600">lock</span> PCI-DSS L1
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-50 text-purple-800">
+<span class="material-symbols-outlined text-[12px] text-purple-600">sync_alt</span> Shards 100%
+          </span>
+</div>
+<button class="flex items-center gap-1 px- space-sm py-1.5 px-3 rounded bg-surface-container-low text-on-surface hover:bg-surface-container text-label-md font-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">restart_alt</span>
+<span>Reconcile</span>
+</button>
+<button class="flex items-center gap-1 py-1.5 px-3 rounded bg-surface-container-low text-on-surface hover:bg-surface-container text-label-md font-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">download</span>
+<span>Export NetSuite</span>
+</button>
+<button class="flex items-center gap-1.5 py-1.5 px-3.5 rounded bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>Create Invoice</span>
+</button>
+</div>
+</div>
+<!-- Secondary Tab Navigation Strip -->
+<div class="flex items-center gap-space-lg overflow-x-auto border-b border-surface-container-high pb-px">
+<button class="flex items-center gap-1.5 py-2 px-1 text-primary border-b-2 border-primary font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span>Invoices &amp; Billing (Active)</span>
+</button>
+<button class="flex items-center gap-1.5 py-2 px-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span>Revenue Recognition (ASC 606)</span>
+</button>
+<button class="flex items-center gap-1.5 py-2 px-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">contract</span>
+<span>Subscription Contracts</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface-variant text-micro-badge font-micro-badge">148</span>
+</button>
+<button class="flex items-center gap-1.5 py-2 px-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>Payment Gateways &amp; Shards</span>
+</button>
+<button class="flex items-center gap-1.5 py-2 px-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Tax &amp; Multi-Jurisdiction</span>
+</button>
+<button class="flex items-center gap-1.5 py-2 px-1 text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">assignment_return</span>
+<span>Credit Notes &amp; Refunds</span>
+</button>
+</div>
+</div>
+<!-- EXECUTIVE FINANCIAL KPI CARDS GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-lg">
+<!-- Card 1: Total Accounts Receivable -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Total AR Outstanding</span>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">$4,892,140.00</div>
+</div>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-micro-badge font-micro-badge">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +8.4%
+        </span>
+</div>
+<div class="mt-3 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>$3.82M Collected MTD</span>
+<span class="font-mono-data text-mono-data text-primary font-bold">DSO: 24 Days</span>
+</div>
+<!-- Mini Sparkline inline SVG -->
+<div class="mt-2.5 h-6 w-full flex items-end">
+<svg class="w-full h-5 text-primary overflow-visible" fill="none" preserveaspectratio="none" stroke="currentColor" stroke-width="2" viewbox="0 0 160 20">
+<path d="M0,16 Q20,14 40,8 T80,10 T120,4 T160,2" vector-effect="non-scaling-stroke"></path>
+<path d="M0,16 Q20,14 40,8 T80,10 T120,4 T160,2 L160,20 L0,20 Z" fill="currentColor" fill-opacity="0.08" stroke="none"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2: Overdue & Aging Balance -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Overdue &amp; Aging Pool</span>
+<div class="font-headline-lg text-headline-lg text-error mt-1">$482,150.00</div>
+</div>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-rose-50 text-error text-micro-badge font-micro-badge">
+          38 Accounts
+        </span>
+</div>
+<div class="mt-3 grid grid-cols-3 gap-1 text-center font-mono-data text-mono-data">
+<div class="p-1 rounded bg-amber-50 text-amber-800">
+<div class="text-[10px] text-amber-600">1-30d</div>
+<div class="font-bold">$280k</div>
+</div>
+<div class="p-1 rounded bg-orange-50 text-orange-800">
+<div class="text-[10px] text-orange-600">31-60d</div>
+<div class="font-bold">$142k</div>
+</div>
+<div class="p-1 rounded bg-rose-50 text-rose-800">
+<div class="text-[10px] text-rose-600">&gt;60d</div>
+<div class="font-bold">$60k</div>
+</div>
+</div>
+<div class="mt-2 text-micro-badge font-micro-badge text-on-surface-variant flex items-center justify-between">
+<span>Impact on cash buffer: 2.1 days</span>
+<span class="text-error font-medium">Action Required</span>
+</div>
+</div>
+<!-- Card 3: Invoiced ARR/MRR Run-Rate -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Net Recurring Run-Rate</span>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">$14,892,400.00</div>
+</div>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-micro-badge font-micro-badge">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +18.4% YoY
+        </span>
+</div>
+<div class="mt-3 space-y-1 text-body-sm font-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>SaaS Subscriptions (85.3%)</span>
+<span class="font-mono-data text-mono-data font-semibold text-on-surface">$12.71M</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full rounded-full" style="width: 85.3%;"></div>
+<div class="bg-secondary h-full" style="width: 14.7%;"></div>
+</div>
+<div class="flex items-center justify-between text-micro-badge font-micro-badge text-on-surface-variant pt-0.5">
+<span>Usage Ingestion &amp; Add-ons</span>
+<span class="font-mono-data text-mono-data">$2.18M (14.7%)</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Automated Collection & Dunning Rate -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Auto-Pay &amp; Recovery</span>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">98.4%</div>
+</div>
+<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-micro-badge font-micro-badge">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> High Efficiency
+        </span>
+</div>
+<div class="mt-3 flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>Active Dunning Retries</span>
+<span class="font-mono-data text-mono-data text-primary font-bold">14 Scheduled</span>
+</div>
+<div class="mt-2.5 p-2 rounded bg-surface-container-low flex items-center justify-between text-micro-badge font-micro-badge">
+<span class="text-on-surface-variant">Smart AI Dunning Logic</span>
+<span class="text-primary font-semibold">Self-Healing Active</span>
+</div>
+</div>
+</div>
+<!-- FILTER TOOLBAR & SEGMENT SELECTOR -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm mb-space-md shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+<!-- Left: Status Tabs Segment -->
+<div class="flex items-center gap-1 overflow-x-auto p-0.5 bg-surface-container-low rounded-lg text-label-sm font-label-sm">
+<button class="px-2.5 py-1.5 rounded-md bg-surface-container-lowest text-primary font-semibold shadow-sm whitespace-nowrap">
+        All Invoices <span class="ml-1 text-on-surface-variant font-mono-data font-normal">1,842</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">
+        Paid &amp; Cleared <span class="ml-1 font-mono-data text-emerald-700">1,520</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">
+        Pending &amp; Due <span class="ml-1 font-mono-data text-amber-700">244</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">
+        Overdue / Aging <span class="ml-1 font-mono-data text-error font-bold">58</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">
+        Drafts <span class="ml-1 font-mono-data text-on-surface-variant">20</span>
+</button>
+</div>
+<!-- Right: Filter dropdowns & Quick Search -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="relative flex-1 sm:w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full h-8 pl-8 pr-3 rounded bg-surface-container-low text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest" placeholder="Filter by Invoice #, Tenant, PO..." type="text"/>
+</div>
+<div class="flex items-center gap-1">
+<select class="h-8 px-2 rounded bg-surface-container-low text-body-sm font-body-sm text-on-surface focus:outline-none cursor-pointer">
+<option>Q4 2024 (Oct-Dec)</option>
+<option>Q3 2024 (Jul-Sep)</option>
+<option>FY 2024 Full Year</option>
+</select>
+<select class="h-8 px-2 rounded bg-surface-container-low text-body-sm font-body-sm text-on-surface focus:outline-none cursor-pointer">
+<option>All Tiers</option>
+<option>Enterprise Custom</option>
+<option>Dedicated Scale</option>
+<option>GovCloud</option>
+</select>
+<button class="h-8 px-2 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MAIN WORKSPACE: TWO-COLUMN HIGH-DENSITY INVOICE TABLE & RIGHT DOSSIER DRAWER -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md mb-space-lg items-start">
+<!-- LEFT & CENTER TABLE: 8 COLUMNS ON XL -->
+<div class="xl:col-span-8 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Table Header & Bulk Controls -->
+<div class="p-space-sm bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm text-label-sm font-label-sm text-on-surface">
+<input class="w-4 h-4 rounded text-primary cursor-pointer" type="checkbox"/>
+<span class="font-semibold">Showing 6 of 1,842 Records</span>
+<span class="text-outline">·</span>
+<span class="text-on-surface-variant">Batch Actions Enabled</span>
+</div>
+<div class="flex items-center gap-space-xs text-micro-badge font-micro-badge">
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high">Export Selected</button>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high">Batch Remind</button>
+</div>
+</div>
+<!-- High-Density Interactive Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-sm text-label-sm border-b border-surface-container-high">
+<th class="py-2.5 px-3 w-8"></th>
+<th class="py-2.5 px-3">Invoice &amp; Date</th>
+<th class="py-2.5 px-3">Customer / Organization</th>
+<th class="py-2.5 px-3">Contract / Tier</th>
+<th class="py-2.5 px-3 text-right">Amount (USD)</th>
+<th class="py-2.5 px-3">Payment Status</th>
+<th class="py-2.5 px-3">Due / Aging</th>
+<th class="py-2.5 px-3 text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm divide-y divide-surface-container-high">
+<!-- Row 1: Paid Reconciled -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-2.5 px-3"><input class="w-4 h-4 rounded text-primary" type="checkbox"/></td>
+<td class="py-2.5 px-3">
+<div class="font-mono-data text-mono-data font-semibold text-primary">INV-2024-0981</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Oct 01, 2024</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-indigo-500"></span> Acme Global Inc.
+                </div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">org_881903fa</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-on-surface">Dedicated VPC Tier</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">1,428 compute nodes</div>
+</td>
+<td class="py-2.5 px-3 text-right font-mono-data text-mono-data font-semibold text-on-surface">
+                $420,000.00
+              </td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-micro-badge font-micro-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Wire Cleared
+                </span>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-micro-badge font-micro-badge text-emerald-800 font-semibold">Reconciled</div>
+<div class="text-[11px] text-on-surface-variant">Oct 01 (Net 0)</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="flex items-center justify-center gap-1 text-on-surface-variant group-hover:text-on-surface">
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">download</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Paid Auto-Debit -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-2.5 px-3"><input class="w-4 h-4 rounded text-primary" type="checkbox"/></td>
+<td class="py-2.5 px-3">
+<div class="font-mono-data text-mono-data font-semibold text-primary">INV-2024-0982</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Oct 15, 2024</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span> OmniRetail Direct
+                </div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">org_29104ac8</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-on-surface">Scale Custom</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">+50k API bursts</div>
+</td>
+<td class="py-2.5 px-3 text-right font-mono-data text-mono-data font-semibold text-on-surface">
+                $74,500.00
+              </td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-micro-badge font-micro-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Auto-Debit ACH
+                </span>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-micro-badge font-micro-badge text-emerald-800 font-semibold">Reconciled</div>
+<div class="text-[11px] text-on-surface-variant">Oct 15 (Auto)</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="flex items-center justify-center gap-1 text-on-surface-variant group-hover:text-on-surface">
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">download</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Pending Net 30 -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-2.5 px-3"><input class="w-4 h-4 rounded text-primary" type="checkbox"/></td>
+<td class="py-2.5 px-3">
+<div class="font-mono-data text-mono-data font-semibold text-primary">INV-2024-0983</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Nov 01, 2024</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span> HyperScale Logistics Ltd.
+                </div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">org_66301bb2</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-on-surface">Multi-Region Enterprise</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Global Gateway Routing</div>
+</td>
+<td class="py-2.5 px-3 text-right font-mono-data text-mono-data font-semibold text-on-surface">
+                $285,400.00
+              </td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-micro-badge font-micro-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Pending Net 30
+                </span>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-micro-badge font-micro-badge text-amber-800 font-semibold">Due in 4 Days</div>
+<div class="text-[11px] text-on-surface-variant">Nov 30, 2024</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="flex items-center justify-center gap-1 text-on-surface-variant group-hover:text-on-surface">
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">mail</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4: SELECTED OVERDUE ROW (INV-2024-0984) -->
+<tr class="bg-indigo-50/70 hover:bg-indigo-50 transition-colors cursor-pointer group">
+<td class="py-2.5 px-3"><input checked="" class="w-4 h-4 rounded text-primary" type="checkbox"/></td>
+<td class="py-2.5 px-3">
+<div class="font-mono-data text-mono-data font-bold text-primary flex items-center gap-1">
+                  INV-2024-0984
+                  <span class="material-symbols-outlined text-[14px] text-primary">arrow_forward</span>
+</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Oct 18, 2024</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="font-label-md text-label-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span> Vanguard Bio-Technologies
+                </div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">org_77192b01</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-on-surface font-medium">HIPAA Compliant Node Cluster</div>
+<div class="text-micro-badge font-micro-badge text-error font-semibold">Dunning Policy Active</div>
+</td>
+<td class="py-2.5 px-3 text-right font-mono-data text-mono-data font-bold text-error">
+                $194,000.00
+              </td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-micro-badge font-micro-badge font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span> Overdue (14d)
+                </span>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-micro-badge font-micro-badge text-error font-bold">+14 Days Aging</div>
+<div class="text-[11px] text-on-surface-variant">Due Oct 18</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="flex items-center justify-center gap-1 text-primary">
+<button class="p-1 rounded bg-surface-container-lowest shadow-sm"><span class="material-symbols-outlined text-[16px]">notification_important</span></button>
+<button class="p-1 rounded bg-surface-container-lowest shadow-sm"><span class="material-symbols-outlined text-[16px]">sync_problem</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Payment Processing Stripe ACH -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-2.5 px-3"><input class="w-4 h-4 rounded text-primary" type="checkbox"/></td>
+<td class="py-2.5 px-3">
+<div class="font-mono-data text-mono-data font-semibold text-primary">INV-2024-0985</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Nov 02, 2024</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-cyan-500"></span> FinWave Payments Inc.
+                </div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">org_991823cd</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-on-surface">High-Throughput Tier</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Dedicated HSM Module</div>
+</td>
+<td class="py-2.5 px-3 text-right font-mono-data text-mono-data font-semibold text-on-surface">
+                $68,100.00
+              </td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 text-micro-badge font-micro-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span> Processing (ACH)
+                </span>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-micro-badge font-micro-badge text-blue-800 font-semibold">Settlement in 24h</div>
+<div class="text-[11px] text-on-surface-variant">Plaid Clearing</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="flex items-center justify-center gap-1 text-on-surface-variant group-hover:text-on-surface">
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">download</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Paid Credit Card -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-2.5 px-3"><input class="w-4 h-4 rounded text-primary" type="checkbox"/></td>
+<td class="py-2.5 px-3">
+<div class="font-mono-data text-mono-data font-semibold text-primary">INV-2024-0986</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">Oct 28, 2024</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> CloudCore Systems
+                </div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">org_12891bb9</div>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-on-surface">Standard Growth</div>
+<div class="text-micro-badge font-micro-badge text-on-surface-variant">+ Extra Ingestion</div>
+</td>
+<td class="py-2.5 px-3 text-right font-mono-data text-mono-data font-semibold text-on-surface">
+                $32,450.00
+              </td>
+<td class="py-2.5 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-micro-badge font-micro-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span> Corporate Card
+                </span>
+</td>
+<td class="py-2.5 px-3">
+<div class="text-micro-badge font-micro-badge text-emerald-800 font-semibold">Reconciled</div>
+<div class="text-[11px] text-on-surface-variant">Stripe Connect</div>
+</td>
+<td class="py-2.5 px-3 text-center">
+<div class="flex items-center justify-center gap-1 text-on-surface-variant group-hover:text-on-surface">
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">visibility</span></button>
+<button class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-[16px]">receipt</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Compact Pagination & Table Metadata Footer -->
+<div class="p-space-sm bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm font-body-sm text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<span>Rows per page:</span>
+<select class="h-7 px-2 rounded bg-surface-container-lowest text-on-surface text-label-sm font-label-sm focus:outline-none">
+<option>25</option>
+<option>50</option>
+<option>100</option>
+</select>
+<span class="font-mono-data text-mono-data">1–6 of 1,842 invoices</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface shadow-sm disabled:opacity-50">
+<span class="material-symbols-outlined text-[16px]">first_page</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface shadow-sm disabled:opacity-50">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="px-2.5 py-1 text-primary font-mono-data text-mono-data font-bold">1</span>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface font-mono-data text-mono-data">2</button>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface font-mono-data text-mono-data">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface font-mono-data text-mono-data">74</button>
+<button class="p-1.5 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container-lowest text-on-surface-variant hover:text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[16px]">last_page</span>
+</button>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: DETAILED INVOICE DOSSIER & DUNNING LEDGER (4 COLUMNS ON XL) -->
+<div class="xl:col-span-4 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm p-space-md">
+<!-- Panel Header: Selected Invoice Code & Status -->
+<div class="flex items-start justify-between pb-space-sm border-b border-surface-container-high">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">INV-2024-0984</span>
+<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-micro-badge font-micro-badge font-bold">
+              Overdue (14d)
+            </span>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">PO #VNG-US-2024-9182 · Net 30 Term</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant" title="Download PDF">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant" title="Close Panel">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Customer Tenant Identity Card -->
+<div class="mt-space-sm p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="font-label-md text-label-md font-semibold text-on-surface">Vanguard Bio-Technologies</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-mono-data text-micro-badge">org_77192b01</span>
+</div>
+<div class="mt-2 space-y-1 text-micro-badge font-micro-badge text-on-surface-variant">
+<div class="flex items-center justify-between">
+<span>Primary Contact:</span>
+<span class="text-on-surface font-medium">Elena Rostova (VP Engineering)</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Billing Email:</span>
+<span class="text-on-surface font-medium font-mono-data">billing@vanguardbio.com</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Tax Identifier:</span>
+<span class="text-on-surface font-medium font-mono-data">US-EIN-94-2819402</span>
+</div>
+</div>
+</div>
+<!-- Financial Line Items Breakdown -->
+<div class="mt-space-sm">
+<div class="text-label-sm font-label-sm font-semibold text-on-surface uppercase tracking-wider mb-2">Itemized Breakdown</div>
+<div class="space-y-1.5 text-body-sm font-body-sm">
+<div class="flex items-center justify-between py-1 border-b border-surface-container">
+<span class="text-on-surface">Dedicated Cloud Shard (Q4)</span>
+<span class="font-mono-data text-mono-data text-on-surface font-medium">$140,000.00</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-surface-container">
+<span class="text-on-surface">SOC2 / HIPAA Compliance Add-on</span>
+<span class="font-mono-data text-mono-data text-on-surface font-medium">$25,000.00</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-surface-container">
+<span class="text-on-surface">Enterprise SLA 99.99% Tier</span>
+<span class="font-mono-data text-mono-data text-on-surface font-medium">$15,000.00</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-surface-container text-on-surface-variant text-label-sm font-label-sm">
+<span>Subtotal</span>
+<span class="font-mono-data text-mono-data">$180,000.00</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-surface-container text-on-surface-variant text-label-sm font-label-sm">
+<span>VA State &amp; Federal Tax (6.0%)</span>
+<span class="font-mono-data text-mono-data">$14,000.00</span>
+</div>
+<div class="flex items-center justify-between pt-2 text-headline-sm font-headline-sm text-error">
+<span>Total Balance Due</span>
+<span class="font-mono-data text-mono-data font-bold">$194,000.00</span>
+</div>
+</div>
+</div>
+<!-- Payment Audit Trail & Dunning Timeline -->
+<div class="mt-space-md pt-space-sm border-t border-surface-container-high">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm font-semibold text-on-surface uppercase tracking-wider">Dunning &amp; Audit Trail</span>
+<span class="text-micro-badge font-micro-badge text-primary font-semibold">Policy: Strict Net 30</span>
+</div>
+<div class="relative pl-5 space-y-3 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container">
+<div class="relative">
+<span class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+<div class="text-micro-badge font-micro-badge font-semibold text-on-surface">Oct 18 · Automated Generation</div>
+<div class="text-[11px] text-on-surface-variant">System generated recurring invoice via Billing Engine shard #2.</div>
+</div>
+<div class="relative">
+<span class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+<div class="text-micro-badge font-micro-badge font-semibold text-on-surface">Oct 25 · Email Reminder Dispatched</div>
+<div class="text-[11px] text-on-surface-variant">Notice delivered to Elena Rostova. Status: Opened (3 times).</div>
+</div>
+<div class="relative">
+<span class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+<div class="text-micro-badge font-micro-badge font-semibold text-amber-800">Nov 01 · Due Date Breached</div>
+<div class="text-[11px] text-on-surface-variant">Grace period activated. Auto-retry schedule initiated.</div>
+</div>
+<div class="relative">
+<span class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+<div class="text-micro-badge font-micro-badge font-semibold text-error">Nov 02 · Auto-Debit Failed</div>
+<div class="text-[11px] text-rose-700">Error: Insufficient Wire Authorization Token from Org Bank.</div>
+</div>
+<div class="relative">
+<span class="absolute -left-5 top-1 w-2.5 h-2.5 rounded-full bg-primary"></span>
+<div class="text-micro-badge font-micro-badge font-semibold text-primary">Nov 04 · Escalation to Account Exec</div>
+<div class="text-[11px] text-on-surface-variant">Assigned to Sarah Jenkins (Super Admin).</div>
+</div>
+</div>
+</div>
+<!-- Quick Action Operations & Escalations -->
+<div class="mt-space-md pt-space-sm border-t border-surface-container-high space-y-2">
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-2.5 rounded bg-primary text-on-primary hover:bg-primary-container text-label-sm font-label-sm font-medium flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Send Reminder</span>
+</button>
+<button class="py-2 px-2.5 rounded bg-surface-container-low hover:bg-surface-container text-on-surface text-label-sm font-label-sm font-medium flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px]">credit_score</span>
+<span>Retry Bank ACH</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-rose-50 text-rose-900 text-micro-badge font-micro-badge">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-rose-600">lock_clock</span>
+<span>Auto-downgrade to Read-Only in 72h</span>
+</div>
+<button class="px-2 py-0.5 rounded bg-surface-container-lowest text-rose-700 font-bold hover:bg-rose-100 shadow-sm">
+            Extend Grace
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM SECTION: GATEWAY CLUSTERS, FX SYNC & ASC 606 SCHEDULE -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-lg">
+<!-- Cluster 1: Payment Processor Health & Gateway Status -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5 text-label-md font-label-md font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">router</span>
+<span>Payment Processor Health</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 text-micro-badge font-micro-badge">All Operational</span>
+</div>
+<div class="space-y-2 text-body-sm font-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-on-surface font-medium">Stripe Connect Shard</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">100% · 180ms</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-on-surface font-medium">Plaid Direct Bank Auth</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">99.98% · 240ms</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-on-surface font-medium">FedNow / ACH Clearing</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface-variant">Direct Hook Active</span>
+</div>
+</div>
+</div>
+<!-- Cluster 2: Real-Time Currency FX Rates -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5 text-label-md font-label-md font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">currency_exchange</span>
+<span>Multi-Currency FX Feeds</span>
+</div>
+<span class="text-micro-badge font-micro-badge text-on-surface-variant font-mono-data">Synced 4m ago</span>
+</div>
+<div class="space-y-2 text-body-sm font-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface font-medium">USD / EUR (Eurozone)</span>
+<div class="flex items-center gap-1 font-mono-data text-mono-data">
+<span class="font-bold text-on-surface">0.9241</span>
+<span class="text-emerald-700 text-micro-badge">+0.04%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface font-medium">USD / GBP (British Pound)</span>
+<div class="flex items-center gap-1 font-mono-data text-mono-data">
+<span class="font-bold text-on-surface">0.7892</span>
+<span class="text-rose-700 text-micro-badge">-0.01%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low">
+<span class="text-on-surface font-medium">USD / JPY (Japanese Yen)</span>
+<div class="flex items-center gap-1 font-mono-data text-mono-data">
+<span class="font-bold text-on-surface">152.42</span>
+<span class="text-emerald-700 text-micro-badge">+0.12%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Cluster 3: Revenue Recognition Schedule (ASC 606) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5 text-label-md font-label-md font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-primary">auto_graph</span>
+<span>ASC 606 Amortization</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 text-micro-badge font-micro-badge">GAAP Validated</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Recognized for Nov 2024</span>
+<span class="font-mono-data text-mono-data font-bold text-on-surface">$1,241,000.00</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 74%;"></div>
+</div>
+<div class="flex items-center justify-between text-micro-badge font-micro-badge text-on-surface-variant mt-2">
+<span>74% of monthly target</span>
+<span class="text-primary font-semibold">$435k Deferred ARR</span>
+</div>
+</div>
+<div class="mt-2 text-micro-badge font-micro-badge text-on-surface-variant flex items-center justify-between">
+<span>Automatic NetSuite Journal Sync</span>
+<span class="text-emerald-700 font-medium">Synced at 00:00 UTC</span>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
