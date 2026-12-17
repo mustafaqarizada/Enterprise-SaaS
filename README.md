@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Nexus Enterprise
 
-# Run and deploy your AI Studio app
+Multi-tenant enterprise operations, governance, revenue and developer gateway platform.
 
-This contains everything you need to run your app locally.
+## Structure
 
-View your app in AI Studio: https://ai.studio/apps/21b79598-d4fc-4de5-924f-4cabcabe0a1a
+| Path              | What it is                                                                 |
+| ----------------- | -------------------------------------------------------------------------- |
+| `apps/web`        | React 19 + Vite + Tailwind v4 frontend                                     |
+| `apps/api`        | NestJS API (PostgreSQL + Prisma, tenant isolation with row-level security) |
+| `packages/shared` | TypeScript contracts shared by web and api                                 |
+| `docs/design`     | Original Stitch HTML design references                                     |
 
-## Run Locally
+## Getting started
 
-**Prerequisites:**  Node.js
+Requires Node 22 and Docker.
 
+```bash
+npm install
+cp .env.example apps/api/.env
+npm run db:up        # local Postgres
+npm run dev:api      # http://localhost:4000/api/health
+npm run dev:web      # http://localhost:3000
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Quality checks
+
+```bash
+npm run lint && npm run format:check && npm run typecheck && npm test && npm run build
+```
+
+## Roadmap
+
+1. Foundation (monorepo, tooling, CI) ← current
+2. Frontend refactor (router, data layer, forms, accessibility, dark mode)
+3. Database (Prisma schema, migrations, RLS, seed)
+4. Auth, tenants, users and RBAC
+5. Feature modules, one page at a time
+6. Production hardening (security, observability, tests)
+7. Deploy: Vercel + Render + Neon, then AWS

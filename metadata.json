@@ -1,6 +1,0 @@
-{
-  "name": "Nexus Enterprise",
-  "description": "Multi-tenant enterprise operations, governance, revenue, and developer gateway platform.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
