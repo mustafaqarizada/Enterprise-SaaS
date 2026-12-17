@@ -1,3 +1,5 @@
+// Load apps/api/.env so the database integration tests run locally (they skip without it).
+import 'dotenv/config';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
