@@ -12,7 +12,8 @@ const envSchema = z.object({
         .map((s) => s.trim())
         .filter(Boolean),
     ),
-  DATABASE_URL: z.string().url().optional(),
+  // Connection string for the restricted `nexus_app` role (never the owner/admin account).
+  DATABASE_URL: z.string().url(),
 });
 
 export type Env = z.infer<typeof envSchema>;
