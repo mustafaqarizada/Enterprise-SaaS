@@ -15,7 +15,7 @@
     "dev:api": "npm run start:dev -w @nexus/api",
     "build": "npm run build -w @nexus/shared && npm run build -w @nexus/api && npm run build -w @nexus/web",
     "typecheck": "npm run typecheck -w @nexus/shared && npm run typecheck -w @nexus/api && npm run typecheck -w @nexus/web",
-    "test": "npm run test -w @nexus/api",
+    "test": "npm run test -w @nexus/api && npm run test -w @nexus/web",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
