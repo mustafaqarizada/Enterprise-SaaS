@@ -1,11 +1,12 @@
-!.env.example
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
 *.log
 *.tsbuildinfo
-.DS_Store
+
+# Environment files: ignore real ones, keep the template. The "!" line MUST stay last.
 .env
-.env*
 .env.*
-build/
-coverage/
-dist/
-node_modules/
+!.env.example
