@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   X,
   CheckCircle2,
@@ -61,7 +61,11 @@ export function ToastStack({
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"
+    >
       {toasts.map((t) => {
         const icon =
           t.type === 'success' ? (
@@ -98,6 +102,9 @@ export function ToastStack({
   );
 }
 
+const FOCUSABLE =
+  'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
 export function ModalShell({
   open,
   onClose,
@@ -113,6 +120,58 @@ export function ModalShell({
   maxWidth?: string;
   children: React.ReactNode;
 }) {
+  const titleId = useId();
+  const subtitleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Move focus into the dialog so keyboard and screen reader users start inside it.
+    const focusables = dialog?.querySelectorAll<HTMLElement>(FOCUSABLE);
+    (focusables?.[1] ?? focusables?.[0] ?? dialog)?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog) return;
+      // Trap Tab / Shift+Tab inside the dialog.
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [open]);
+
   if (!open) return null;
   return (
     <div
@@ -120,20 +179,33 @@ export function ModalShell({
       onClick={onClose}
     >
       <div
-        className={`bg-surface-container-lowest rounded-2xl shadow-2xl ${maxWidth} w-full overflow-hidden border border-surface-container`}
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={subtitle ? subtitleId : undefined}
+        tabIndex={-1}
+        className={`bg-surface-container-lowest rounded-2xl shadow-2xl ${maxWidth} w-full overflow-hidden border border-surface-container outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 bg-surface-container-low/70 border-b border-surface-container flex items-start justify-between gap-4">
           <div>
-            <h3 className="text-headline-md text-on-surface font-semibold">{title}</h3>
-            {subtitle && <p className="text-body-sm text-on-surface-variant mt-0.5">{subtitle}</p>}
+            <h2 id={titleId} className="text-headline-md text-on-surface font-semibold">
+              {title}
+            </h2>
+            {subtitle && (
+              <p id={subtitleId} className="text-body-sm text-on-surface-variant mt-0.5">
+                {subtitle}
+              </p>
+            )}
           </div>
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close dialog"
             className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
         <div className="p-6 max-h-[82vh] overflow-y-auto">{children}</div>

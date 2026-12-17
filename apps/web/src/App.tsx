@@ -6,24 +6,34 @@ import { TopHeader } from './components/layout/TopHeader';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { ToastStack } from './components/ui/SharedPrimitives';
 
-import { DashboardPage } from './pages/DashboardPage';
-import { OrganizationsPage } from './pages/OrganizationsPage';
-import { UsersPage } from './pages/UsersPage';
-import { RolesRbacPage } from './pages/RolesRbacPage';
-import { CrmPage } from './pages/CrmPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { DocumentsPage } from './pages/DocumentsPage';
-import { FinancePage } from './pages/FinancePage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
-import { AuditLogsPage } from './pages/AuditLogsPage';
-import { SettingsHubPage } from './pages/SettingsHubPage';
-import { ApiKeysPage } from './pages/ApiKeysPage';
-import { WebhooksPage } from './pages/WebhooksPage';
-import { RateLimitsPage } from './pages/RateLimitsPage';
-import { DesignSystemPage } from './pages/DesignSystemPage';
+import { Suspense } from 'react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router';
+import { PAGE_PATHS, pageFromPath } from './app/routes';
+import {
+  AnalyticsPage,
+  ApiKeysPage,
+  AuditLogsPage,
+  CrmPage,
+  DashboardPage,
+  DesignSystemPage,
+  DocumentsPage,
+  FinancePage,
+  OrganizationsPage,
+  ProjectsPage,
+  RateLimitsPage,
+  RolesRbacPage,
+  SettingsHubPage,
+  UsersPage,
+  WebhooksPage,
+} from './app/lazyPages';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { PageFallback } from './components/ui/PageFallback';
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>('dashboard');
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activePage: PageId = pageFromPath(location.pathname) ?? 'dashboard';
   const [activeTenant, setActiveTenant] = useState<TenantContext>(TENANTS[0]);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -51,7 +61,7 @@ export default function App() {
   }, []);
 
   const handleNavigate = (page: PageId) => {
-    setActivePage(page);
+    navigate(PAGE_PATHS[page]);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -65,87 +75,52 @@ export default function App() {
     showToast(`Opened ${action.label} workflow`, 'info');
   };
 
-  const renderPage = () => {
-    switch (activePage) {
-      case 'dashboard':
-        return (
+  const pageProps = { activePage, onNavigate: handleNavigate, onShowToast: showToast };
+
+  const pages = (
+    <Routes>
+      <Route
+        path={PAGE_PATHS.dashboard}
+        element={
           <DashboardPage
             activeTenant={activeTenant}
             onNavigate={handleNavigate}
             onShowToast={showToast}
           />
-        );
-      case 'organizations':
-        return <OrganizationsPage onShowToast={showToast} />;
-      case 'users':
-        return <UsersPage onShowToast={showToast} />;
-      case 'roles':
-        return <RolesRbacPage onNavigate={handleNavigate} onShowToast={showToast} />;
-      case 'crm':
-        return <CrmPage onShowToast={showToast} />;
-      case 'projects':
-        return <ProjectsPage onShowToast={showToast} />;
-      case 'documents':
-        return <DocumentsPage onShowToast={showToast} />;
-      case 'finance':
-        return <FinancePage onShowToast={showToast} />;
-      case 'analytics':
-        return <AnalyticsPage onShowToast={showToast} />;
-      case 'audit-logs':
-        return <AuditLogsPage onShowToast={showToast} />;
-      case 'settings-hub':
-        return (
-          <SettingsHubPage
-            activePage={activePage}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        );
-      case 'api-keys':
-        return (
-          <ApiKeysPage
-            activePage={activePage}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        );
-      case 'webhooks':
-        return (
-          <WebhooksPage
-            activePage={activePage}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        );
-      case 'rate-limits':
-        return (
-          <RateLimitsPage
-            activePage={activePage}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        );
-      case 'design-system':
-        return (
-          <DesignSystemPage
-            activePage={activePage}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        );
-      default:
-        return (
-          <DashboardPage
-            activeTenant={activeTenant}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        );
-    }
-  };
+        }
+      />
+      <Route
+        path={PAGE_PATHS.organizations}
+        element={<OrganizationsPage onShowToast={showToast} />}
+      />
+      <Route path={PAGE_PATHS.users} element={<UsersPage onShowToast={showToast} />} />
+      <Route
+        path={PAGE_PATHS.roles}
+        element={<RolesRbacPage onNavigate={handleNavigate} onShowToast={showToast} />}
+      />
+      <Route path={PAGE_PATHS.crm} element={<CrmPage onShowToast={showToast} />} />
+      <Route path={PAGE_PATHS.projects} element={<ProjectsPage onShowToast={showToast} />} />
+      <Route path={PAGE_PATHS.documents} element={<DocumentsPage onShowToast={showToast} />} />
+      <Route path={PAGE_PATHS.finance} element={<FinancePage onShowToast={showToast} />} />
+      <Route path={PAGE_PATHS.analytics} element={<AnalyticsPage onShowToast={showToast} />} />
+      <Route path={PAGE_PATHS['audit-logs']} element={<AuditLogsPage onShowToast={showToast} />} />
+      <Route path={PAGE_PATHS['settings-hub']} element={<SettingsHubPage {...pageProps} />} />
+      <Route path={PAGE_PATHS['api-keys']} element={<ApiKeysPage {...pageProps} />} />
+      <Route path={PAGE_PATHS.webhooks} element={<WebhooksPage {...pageProps} />} />
+      <Route path={PAGE_PATHS['rate-limits']} element={<RateLimitsPage {...pageProps} />} />
+      <Route path={PAGE_PATHS['design-system']} element={<DesignSystemPage {...pageProps} />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
 
   return (
     <div className="min-h-screen bg-surface text-on-surface flex">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
+      >
+        Skip to main content
+      </a>
       <Sidebar
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -179,8 +154,14 @@ export default function App() {
           }
         />
 
-        <main className="flex-1 pt-20 pb-10 px-4 lg:px-8 max-w-[1600px] w-full mx-auto">
-          {renderPage()}
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 pt-20 pb-10 px-4 lg:px-8 max-w-[1600px] w-full mx-auto outline-none"
+        >
+          <ErrorBoundary resetKey={location.pathname}>
+            <Suspense fallback={<PageFallback />}>{pages}</Suspense>
+          </ErrorBoundary>
         </main>
       </div>
 
