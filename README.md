@@ -18,11 +18,28 @@ Requires Node 22 and Docker.
 ```bash
 npm install
 cp .env.example .env              # Docker Compose settings
-cp .env.example apps/api/.env     # API settings
+cp .env.example apps/api/.env     # API + database settings
 npm run db:up                     # local Postgres (needs Docker Desktop running)
-npm run dev:api      # http://localhost:4000/api/health
-npm run dev:web      # http://localhost:3000
+npm run db:migrate                # create the app role, then apply migrations
+npm run db:seed                   # demo tenants, roles and users
+npm run dev:api                   # http://localhost:4000/api/health
+npm run dev:web                   # http://localhost:3000
 ```
+
+## Database
+
+PostgreSQL with Prisma. Tenants share tables; every tenant-owned row has a `tenant_id` and
+PostgreSQL **row-level security** enforces isolation in the database itself, not just in code.
+
+- The API connects as the restricted `nexus_app` role (`DATABASE_URL`). It cannot bypass security
+  policies and cannot delete users or edit audit logs.
+- Migrations, seed and role setup use the owner account (`DATABASE_ADMIN_URL`) and never run in the API.
+- Tenant-owned queries go through `PrismaService.withTenant({ tenantId }, tx => ...)`. A query outside
+  it sees no tenant data (fails closed).
+- New tenant-owned table checklist: `tenant_id` column, `ENABLE` + `FORCE ROW LEVEL SECURITY`, a
+  `tenant_id` policy, and a least-privilege `GRANT` to `nexus_app`, all in the migration.
+- `npm test` includes integration tests that try to break isolation. They run when
+  `DATABASE_ADMIN_URL` is set.
 
 ## Quality checks
 
@@ -45,5 +62,7 @@ npm run lint && npm run format:check && npm run typecheck && npm test && npm run
 **Port 5432 already in use.** Pick a free port, for example 5436, and set it in both files:
 `POSTGRES_PORT=5436` in `.env`, and the same number in `DATABASE_URL` in `apps/api/.env`.
 Then run `npm run db:down` and `npm run db:up` again.
+
+**"Role nexus_app does not exist".** Run `npm run db:migrate` (it creates the role first), not `prisma migrate` directly.
 
 **Windows PowerShell.** Use `Copy-Item .env.example .env` and `Copy-Item .env.example apps/api/.env`.

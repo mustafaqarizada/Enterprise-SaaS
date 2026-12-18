@@ -11,6 +11,24 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nexus
+          POSTGRES_PASSWORD: nexus_dev_password
+          POSTGRES_DB: nexus
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nexus -d nexus"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_ADMIN_URL: postgresql://nexus:nexus_dev_password@localhost:5432/nexus
+      DATABASE_URL: postgresql://nexus_app:nexus_app_dev_password@localhost:5432/nexus
+      APP_DB_PASSWORD: nexus_app_dev_password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,5 +39,11 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
+      - name: Apply migrations to a real PostgreSQL
+        run: npm run db:migrate
+      - name: Check migrations match schema.prisma (no drift)
+        run: npm run db:drift -w @nexus/api
+      - name: Seed development data
+        run: npm run db:seed
       - run: npm test
       - run: npm run build
