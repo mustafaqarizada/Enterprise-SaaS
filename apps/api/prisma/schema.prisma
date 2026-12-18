@@ -44,6 +44,7 @@ model Tenant {
   memberships Membership[]
   roles       Role[]
   auditLogs   AuditLog[]
+  sessions    Session[]
 
   @@map("tenants")
 }
@@ -58,10 +59,14 @@ model User {
   status       UserStatus @default(PENDING)
   mfaEnabled   Boolean    @default(false) @map("mfa_enabled")
   lastLoginAt  DateTime?  @map("last_login_at") @db.Timestamptz(6)
+  /// Consecutive failed logins; reset on success. At the limit the account is locked for a while.
+  failedLoginCount Int       @default(0) @map("failed_login_count")
+  lockedUntil      DateTime? @map("locked_until") @db.Timestamptz(6)
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
   updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   memberships Membership[]
+  sessions    Session[]
 
   @@map("users")
 }
@@ -122,4 +127,28 @@ model AuditLog {
 
   @@index([tenantId, createdAt(sort: Desc)])
   @@map("audit_logs")
+}
+
+/// One row per refresh token (see the migration for the rotation and theft-detection rules).
+/// Global identity data like User: no row-level security, only the auth service touches it.
+model Session {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  /// The tenant the user is currently working in; null until they pick one.
+  tenantId   String?   @map("tenant_id") @db.Uuid
+  familyId   String    @map("family_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  lastUsedAt DateTime  @default(now()) @map("last_used_at") @db.Timestamptz(6)
+  ipAddress  String?   @map("ip_address")
+  userAgent  String?   @map("user_agent")
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("sessions")
 }

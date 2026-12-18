@@ -14,6 +14,21 @@ const envSchema = z.object({
     ),
   // Connection string for the restricted `nexus_app` role (never the owner/admin account).
   DATABASE_URL: z.string().url(),
+
+  // --- Authentication ---
+  /** Signs access tokens. Use a long random value in production: `openssl rand -base64 48`. */
+  JWT_ACCESS_SECRET: z.string().min(32, 'must be at least 32 characters'),
+  ACCESS_TOKEN_TTL_SECONDS: z.coerce.number().int().positive().default(900),
+  REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
+  /** Defaults to true in production. Set "false" only for plain-http local development. */
+  COOKIE_SECURE: z
+    .enum(['true', 'false'])
+    .optional()
+    .transform((v) => (v === undefined ? undefined : v === 'true')),
+  LOGIN_MAX_ATTEMPTS: z.coerce.number().int().positive().default(5),
+  LOCKOUT_MINUTES: z.coerce.number().int().positive().default(15),
+  /** Number of reverse proxies in front of the API (Render, Vercel rewrites): 1 in production. */
+  TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 });
 
 export type Env = z.infer<typeof envSchema>;

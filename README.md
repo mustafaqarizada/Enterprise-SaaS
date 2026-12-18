@@ -41,6 +41,20 @@ PostgreSQL **row-level security** enforces isolation in the database itself, not
 - `npm test` includes integration tests that try to break isolation. They run when
   `DATABASE_ADMIN_URL` is set.
 
+## Authentication
+
+The API has its own accounts (no third-party provider).
+
+- Passwords are hashed with argon2id. Sign-up creates an organization plus its Owner.
+- A 15-minute access token and a 30-day refresh token live in `httpOnly` cookies, so page scripts never see them.
+- Refresh tokens rotate on every use. Replaying an old one revokes the whole session family (theft detection).
+- 5 wrong passwords lock the account for 15 minutes; credential routes are also rate limited per IP.
+- Browser writes must come from an origin listed in `CORS_ORIGINS` (CSRF defence).
+- Every route requires login unless marked `@Public()`; use `@RequirePermissions('resource:action')` for roles.
+
+Endpoints: `POST /api/auth/register|login|refresh|logout|switch-tenant`, `GET /api/auth/me`, `GET /api/roles`.
+Add `JWT_ACCESS_SECRET` (32+ characters) to `apps/api/.env` — see `.env.example`.
+
 ## Quality checks
 
 ```bash
