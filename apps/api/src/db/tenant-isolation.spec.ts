@@ -236,6 +236,22 @@ describe.skipIf(!adminUrl)('tenant isolation (row-level security)', () => {
     expect(rows.rows).toHaveLength(1);
   });
 
+  it('lets a user read only the role they hold, not other roles in their tenant', async () => {
+    // A second role in tenant A that nobody in this test holds.
+    const otherRole = randomUUID();
+    await asContext({ tenantId: tenantA }, (c) =>
+      c.query(
+        `INSERT INTO roles (id, tenant_id, name, permissions, updated_at) VALUES ($1, $2, 'Auditor', ARRAY['audit:read'], $3)`,
+        [otherRole, tenantA, now()],
+      ),
+    );
+    const mine = await asContext({ userId: userA }, (c) => c.query(`SELECT id FROM roles`));
+    expect(mine.rows).toEqual([{ id: roleA }]);
+
+    const both = await asContext({ userId: multiUser }, (c) => c.query(`SELECT id FROM roles`));
+    expect(both.rows.map((r) => r.id).sort()).toEqual([roleA, roleB].sort());
+  });
+
   it('keeps the audit log append-only, even for the owner', async () => {
     await asContext({ tenantId: tenantA, userId: userA }, (c) =>
       c.query(
@@ -253,6 +269,32 @@ describe.skipIf(!adminUrl)('tenant isolation (row-level security)', () => {
     await expect(admin.query(`UPDATE audit_logs SET action = 'x'`)).rejects.toThrow(/append-only/);
     await expect(admin.query(`DELETE FROM audit_logs`)).rejects.toThrow(/append-only/);
     await expect(admin.query(`TRUNCATE audit_logs`)).rejects.toThrow(/append-only/);
+  });
+
+  it('stores sessions for the API role, and lets it prune them', async () => {
+    const family = randomUUID();
+    const exp = new Date(Date.now() + 60_000).toISOString();
+    const ins = await app.query(
+      `INSERT INTO sessions (user_id, family_id, token_hash, expires_at) VALUES ($1, $2, $3, $4) RETURNING id`,
+      [userA, family, `hash-${family}`, exp],
+    );
+    const upd = await app.query(`UPDATE sessions SET revoked_at = now() WHERE id = $1`, [
+      ins.rows[0].id,
+    ]);
+    expect(upd.rowCount).toBe(1);
+    await expect(
+      app.query(
+        `INSERT INTO sessions (user_id, family_id, token_hash, expires_at) VALUES ($1, $2, $3, $4)`,
+        [
+          userA,
+          family,
+          `hash-${family}`, // duplicate token hash
+          exp,
+        ],
+      ),
+    ).rejects.toThrow(/sessions_token_hash_key/);
+    const del = await app.query(`DELETE FROM sessions WHERE id = $1`, [ins.rows[0].id]);
+    expect(del.rowCount).toBe(1);
   });
 
   it('never lets the API delete users, and keeps emails lowercase', async () => {

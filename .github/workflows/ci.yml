@@ -29,6 +29,7 @@ jobs:
       DATABASE_ADMIN_URL: postgresql://nexus:nexus_dev_password@localhost:5432/nexus
       DATABASE_URL: postgresql://nexus_app:nexus_app_dev_password@localhost:5432/nexus
       APP_DB_PASSWORD: nexus_app_dev_password
+      JWT_ACCESS_SECRET: ci-only-secret-ci-only-secret-ci-only-1234
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
