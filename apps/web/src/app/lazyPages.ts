@@ -44,3 +44,6 @@ export const RateLimitsPage = lazy(() =>
 export const DesignSystemPage = lazy(() =>
   import('../pages/DesignSystemPage').then((m) => ({ default: m.DesignSystemPage })),
 );
+export const SecurityPage = lazy(() =>
+  import('../pages/SecurityPage').then((m) => ({ default: m.SecurityPage })),
+);

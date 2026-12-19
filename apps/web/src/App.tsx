@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { INITIAL_NOTIFICATIONS, TENANTS } from './data/nexusData';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { INITIAL_NOTIFICATIONS } from './data/nexusData';
 import { NotificationItem, PageId, TenantContext, ToastMessage, ToastType } from './types';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader } from './components/layout/TopHeader';
@@ -8,6 +8,9 @@ import { ToastStack } from './components/ui/SharedPrimitives';
 
 import { Suspense } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
+import { AuthProvider, useSession, useAuth } from './auth/AuthProvider';
+import { RequireAuth } from './auth/RequireAuth';
+import { toTenantContext } from './auth/tenants';
 import { PAGE_PATHS, pageFromPath } from './app/routes';
 import {
   AnalyticsPage,
@@ -22,6 +25,7 @@ import {
   ProjectsPage,
   RateLimitsPage,
   RolesRbacPage,
+  SecurityPage,
   SettingsHubPage,
   UsersPage,
   WebhooksPage,
@@ -29,12 +33,22 @@ import {
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { PageFallback } from './components/ui/PageFallback';
+import { LoginPage } from './pages/auth/LoginPage';
+import { RegisterPage } from './pages/auth/RegisterPage';
+import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
+import { AcceptInvitePage } from './pages/auth/AcceptInvitePage';
 
-export default function App() {
+/** The signed-in application shell. Only rendered behind <RequireAuth>. */
+function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
   const activePage: PageId = pageFromPath(location.pathname) ?? 'dashboard';
-  const [activeTenant, setActiveTenant] = useState<TenantContext>(TENANTS[0]);
+  const session = useSession();
+  const { switchTenant, logout } = useAuth();
+  const tenants = useMemo(() => session.tenants.map(toTenantContext), [session.tenants]);
+  const activeTenantRaw = session.tenants.find((t) => t.id === session.activeTenantId)!;
+  const activeTenant = useMemo(() => toTenantContext(activeTenantRaw), [activeTenantRaw]);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
@@ -66,8 +80,11 @@ export default function App() {
   };
 
   const handleChangeTenant = (tenant: TenantContext) => {
-    setActiveTenant(tenant);
-    showToast(`Switched active cluster context to ${tenant.name} (${tenant.region})`, 'info');
+    if (tenant.id === activeTenant.id) return;
+    switchTenant(tenant.id).then(
+      () => showToast(`Switched to ${tenant.name}`, 'info'),
+      () => showToast('Could not switch organization', 'error'),
+    );
   };
 
   const handleQuickCreate = (action: { label: string; targetPage: PageId }) => {
@@ -109,6 +126,7 @@ export default function App() {
       <Route path={PAGE_PATHS.webhooks} element={<WebhooksPage {...pageProps} />} />
       <Route path={PAGE_PATHS['rate-limits']} element={<RateLimitsPage {...pageProps} />} />
       <Route path={PAGE_PATHS['design-system']} element={<DesignSystemPage {...pageProps} />} />
+      <Route path="/account/security" element={<SecurityPage onShowToast={showToast} />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
@@ -125,7 +143,11 @@ export default function App() {
         activePage={activePage}
         onNavigate={handleNavigate}
         activeTenant={activeTenant}
+        tenants={tenants}
         onChangeTenant={handleChangeTenant}
+        user={{ name: session.user.name, roleName: activeTenantRaw.role.name }}
+        onOpenSecurity={() => navigate('/account/security')}
+        onSignOut={() => void logout()}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         mobileOpen={mobileMenuOpen}
@@ -169,6 +191,7 @@ export default function App() {
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         onNavigate={handleNavigate}
+        tenants={tenants}
         onSelectTenant={handleChangeTenant}
       />
 
@@ -177,5 +200,27 @@ export default function App() {
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/accept-invite" element={<AcceptInvitePage />} />
+        <Route
+          path="/*"
+          element={
+            <RequireAuth>
+              <AppShell />
+            </RequireAuth>
+          }
+        />
+      </Routes>
+    </AuthProvider>
   );
 }

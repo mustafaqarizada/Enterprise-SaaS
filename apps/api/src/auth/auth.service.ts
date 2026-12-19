@@ -287,6 +287,8 @@ export class AuthService {
         id: m.tenant.id,
         name: m.tenant.name,
         slug: m.tenant.slug,
+        plan: m.tenant.plan,
+        region: m.tenant.region,
         role: { id: m.role.id, name: m.role.name },
       })),
       activeTenantId: active ? active.tenantId : null,

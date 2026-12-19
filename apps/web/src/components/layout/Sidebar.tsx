@@ -14,6 +14,7 @@ import {
   KeyRound,
   Webhook,
   Gauge,
+  LogOut,
   Palette,
   ChevronsUpDown,
   Check,
@@ -21,8 +22,9 @@ import {
   PanelLeftOpen,
   X,
 } from 'lucide-react';
-import { NAV_ITEMS, TENANTS } from '../../data/nexusData';
+import { NAV_ITEMS } from '../../data/nexusData';
 import { PageId, TenantContext } from '../../types';
+import { initialsOf } from '../../auth/tenants';
 
 const PAGE_ICONS: Record<PageId, React.ReactNode> = {
   dashboard: <LayoutDashboard className="w-[17px] h-[17px]" />,
@@ -54,7 +56,11 @@ export function Sidebar({
   activePage,
   onNavigate,
   activeTenant,
+  tenants,
   onChangeTenant,
+  user,
+  onOpenSecurity,
+  onSignOut,
   collapsed,
   onToggleCollapse,
   mobileOpen,
@@ -63,7 +69,11 @@ export function Sidebar({
   activePage: PageId;
   onNavigate: (page: PageId) => void;
   activeTenant: TenantContext;
+  tenants: TenantContext[];
   onChangeTenant: (tenant: TenantContext) => void;
+  user: { name: string; roleName: string };
+  onOpenSecurity: () => void;
+  onSignOut: () => void;
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
@@ -168,9 +178,9 @@ export function Sidebar({
             } z-50 bg-surface-container-lowest rounded-xl shadow-xl border border-surface-container p-1.5 space-y-1`}
           >
             <div className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
-              Switch Active Tenant Cluster
+              Switch organization
             </div>
-            {TENANTS.map((tenant) => {
+            {tenants.map((tenant) => {
               const selected = tenant.id === activeTenant.id;
               return (
                 <button
@@ -261,31 +271,43 @@ export function Sidebar({
       </nav>
 
       {/* Bottom User Card */}
-      <div className="p-3 border-t border-surface-container-low shrink-0">
+      <div className="p-3 border-t border-surface-container-low shrink-0 space-y-1.5">
         <button
           type="button"
-          onClick={() => onNavigate('users')}
+          onClick={onOpenSecurity}
           className={`w-full flex items-center ${
             collapsed ? 'justify-center p-1' : 'gap-2.5 px-2.5 py-2'
           } rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors text-left cursor-pointer`}
-          title="Sarah Jenkins · Super Admin"
+          title={`${user.name} · ${user.roleName} · Account security`}
         >
           <div className="relative shrink-0">
             <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold text-xs">
-              SJ
+              {initialsOf(user.name)}
             </div>
             <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface-container-lowest" />
           </div>
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <p className="text-label-md font-semibold text-on-surface truncate leading-tight">
-                Sarah Jenkins
+                {user.name}
               </p>
               <p className="text-[11px] text-on-surface-variant truncate">
-                Super Admin · Global SecOps
+                {user.roleName} · Account security
               </p>
             </div>
           )}
+        </button>
+        <button
+          type="button"
+          onClick={onSignOut}
+          aria-label="Sign out"
+          title="Sign out"
+          className={`w-full flex items-center ${
+            collapsed ? 'justify-center p-2' : 'gap-2.5 px-2.5 py-2'
+          } rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors cursor-pointer text-label-md`}
+        >
+          <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
+          {!collapsed && <span>Sign out</span>}
         </button>
       </div>
     </div>

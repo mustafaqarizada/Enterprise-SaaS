@@ -20,6 +20,8 @@ export interface AuthTenant {
   id: string;
   name: string;
   slug: string;
+  plan: string;
+  region: string;
   role: { id: string; name: string };
 }
 

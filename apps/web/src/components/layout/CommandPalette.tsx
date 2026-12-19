@@ -1,17 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search, ArrowRight, CornerDownLeft, Sparkles } from 'lucide-react';
-import { NAV_ITEMS, TENANTS } from '../../data/nexusData';
+import { NAV_ITEMS } from '../../data/nexusData';
 import { PageId, TenantContext } from '../../types';
 
 export function CommandPalette({
   open,
   onClose,
   onNavigate,
+  tenants,
   onSelectTenant,
 }: {
   open: boolean;
   onClose: () => void;
   onNavigate: (page: PageId) => void;
+  tenants: TenantContext[];
   onSelectTenant: (tenant: TenantContext) => void;
 }) {
   const [query, setQuery] = useState('');
@@ -50,14 +52,14 @@ export function CommandPalette({
 
   const filteredTenants = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return TENANTS;
-    return TENANTS.filter(
+    if (!q) return tenants;
+    return tenants.filter(
       (t) =>
         t.name.toLowerCase().includes(q) ||
         t.region.toLowerCase().includes(q) ||
         t.plan.toLowerCase().includes(q),
     );
-  }, [query]);
+  }, [query, tenants]);
 
   if (!open) return null;
 
@@ -139,7 +141,7 @@ export function CommandPalette({
                       <div>
                         <p className="text-label-sm font-semibold text-on-surface">{tenant.name}</p>
                         <p className="text-[11px] font-mono-data text-on-surface-variant">
-                          {tenant.cluster} · {tenant.mrr}
+                          {tenant.region} · {tenant.mrr}
                         </p>
                       </div>
                     </div>
