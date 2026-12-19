@@ -308,4 +308,58 @@ describe.skipIf(!adminUrl)('tenant isolation (row-level security)', () => {
       ),
     ).rejects.toThrow(/users_email_lowercase_chk/);
   });
+
+  it('isolates invitations per tenant and fails closed without a tenant', async () => {
+    await asContext({ tenantId: tenantA }, (c) =>
+      c.query(
+        `INSERT INTO invitations (tenant_id, email, role_id, token_hash, expires_at)
+         VALUES ($1, 'new@example.com', $2, 'inv-hash-a', now() + interval '1 day')`,
+        [tenantA, roleA],
+      ),
+    );
+    const mine = await asContext({ tenantId: tenantA }, (c) =>
+      c.query(`SELECT * FROM invitations`),
+    );
+    expect(mine.rowCount).toBe(1);
+    const theirs = await asContext({ tenantId: tenantB }, (c) =>
+      c.query(`SELECT * FROM invitations`),
+    );
+    expect(theirs.rowCount).toBe(0);
+    const none = await asContext({}, (c) => c.query(`SELECT * FROM invitations`));
+    expect(none.rowCount).toBe(0);
+    // A tenant cannot write an invitation into another tenant, or with another tenant's role.
+    await expect(
+      asContext({ tenantId: tenantB }, (c) =>
+        c.query(
+          `INSERT INTO invitations (tenant_id, email, role_id, token_hash, expires_at)
+           VALUES ($1, 'x@example.com', $2, 'inv-hash-x', now() + interval '1 day')`,
+          [tenantA, roleA],
+        ),
+      ),
+    ).rejects.toThrow(/row-level security/);
+    await expect(
+      asContext({ tenantId: tenantB }, (c) =>
+        c.query(
+          `INSERT INTO invitations (tenant_id, email, role_id, token_hash, expires_at)
+           VALUES ($1, 'y@example.com', $2, 'inv-hash-y', now() + interval '1 day')`,
+          [tenantB, roleA],
+        ),
+      ),
+    ).rejects.toThrow(/invitations_tenant_id_role_id_fkey/);
+  });
+
+  it('lets the API manage recovery codes and reset tokens (global tables)', async () => {
+    await app.query(`INSERT INTO mfa_recovery_codes (user_id, code_hash) VALUES ($1, 'c1')`, [
+      userA,
+    ]);
+    await expect(
+      app.query(`INSERT INTO mfa_recovery_codes (user_id, code_hash) VALUES ($1, 'c1')`, [userA]),
+    ).rejects.toThrow(/mfa_recovery_codes_user_id_code_hash_key/);
+    await app.query(
+      `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at) VALUES ($1, 'r1', now())`,
+      [userA],
+    );
+    const del = await app.query(`DELETE FROM password_reset_tokens WHERE token_hash = 'r1'`);
+    expect(del.rowCount).toBe(1);
+  });
 });

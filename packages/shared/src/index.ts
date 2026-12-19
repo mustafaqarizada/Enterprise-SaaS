@@ -32,3 +32,33 @@ export interface AuthSessionResponse {
   /** Permissions the user holds in the active tenant ("*" means all). */
   permissions: string[];
 }
+
+/** Returned by POST /auth/login instead of a session when the account has two-factor turned on. */
+export interface MfaChallengeResponse {
+  mfaRequired: true;
+  /** Short-lived (5 min); send it back with the code to POST /auth/mfa/login. */
+  mfaToken: string;
+}
+
+export type LoginResponse = AuthSessionResponse | MfaChallengeResponse;
+
+export interface MfaSetupResponse {
+  /** Base32 secret for manual entry. */
+  secret: string;
+  otpauthUrl: string;
+  /** PNG data URL of the QR code. */
+  qrDataUrl: string;
+}
+
+export interface MfaEnableResponse {
+  /** Shown once. Each works one time if the authenticator app is lost. */
+  recoveryCodes: string[];
+}
+
+export interface InvitationSummary {
+  id: string;
+  email: string;
+  role: { id: string; name: string };
+  expiresAt: string;
+  createdAt: string;
+}

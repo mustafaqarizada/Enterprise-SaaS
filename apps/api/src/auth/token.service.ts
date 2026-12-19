@@ -6,6 +6,8 @@ import type { Env } from '../config/env.js';
 
 const ISSUER = 'nexus';
 const AUDIENCE = 'nexus-api';
+const MFA_AUDIENCE = 'nexus-mfa';
+const MFA_TTL = '5m';
 
 export interface AccessClaims {
   userId: string;
@@ -43,6 +45,32 @@ export class TokenService {
       });
       if (typeof payload.sub !== 'string' || typeof payload.sid !== 'string') return null;
       return { userId: payload.sub, sessionId: payload.sid };
+    } catch {
+      return null;
+    }
+  }
+
+  /** Short-lived proof that the password step passed; only good for finishing the two-factor step. */
+  signMfaToken(userId: string): Promise<string> {
+    return new SignJWT({})
+      .setProtectedHeader({ alg: 'HS256' })
+      .setSubject(userId)
+      .setIssuer(ISSUER)
+      .setAudience(MFA_AUDIENCE)
+      .setIssuedAt()
+      .setExpirationTime(MFA_TTL)
+      .sign(this.secret);
+  }
+
+  /** Returns the user id, or null for any invalid or expired challenge. */
+  async verifyMfaToken(token: string): Promise<string | null> {
+    try {
+      const { payload } = await jwtVerify(token, this.secret, {
+        issuer: ISSUER,
+        audience: MFA_AUDIENCE,
+        algorithms: ['HS256'],
+      });
+      return typeof payload.sub === 'string' ? payload.sub : null;
     } catch {
       return null;
     }

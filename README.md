@@ -52,7 +52,12 @@ The API has its own accounts (no third-party provider).
 - Browser writes must come from an origin listed in `CORS_ORIGINS` (CSRF defence).
 - Every route requires login unless marked `@Public()`; use `@RequirePermissions('resource:action')` for roles.
 
-Endpoints: `POST /api/auth/register|login|refresh|logout|switch-tenant`, `GET /api/auth/me`, `GET /api/roles`.
+- **Two-factor (TOTP):** any authenticator app. Secrets are encrypted in the database; codes work once; 10 one-time recovery codes. Turning it off needs the password and a code. Wrong codes count toward the same lockout.
+- **Password reset:** emailed single-use link, valid 1 hour; resetting signs the user out everywhere. The endpoint never reveals whether an email has an account.
+- **Invitations:** emailed 7-day link; you cannot invite someone with more access than you hold.
+- **Email:** until a provider is chosen, emails are printed in the API log (look for `[Mail]`).
+
+Endpoints: `POST /api/auth/register|login|refresh|logout|switch-tenant|forgot-password|reset-password`, `POST /api/auth/mfa/setup|enable|login|disable`, `GET /api/auth/me`, `GET /api/roles`, `GET|POST /api/invitations`, `DELETE /api/invitations/:id`, `POST /api/invitations/accept`.
 Add `JWT_ACCESS_SECRET` (32+ characters) to `apps/api/.env` — see `.env.example`.
 
 ## Quality checks
