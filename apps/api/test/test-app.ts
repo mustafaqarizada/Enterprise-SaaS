@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import type { INestApplication } from '@nestjs/common';
 import cookieParser from 'cookie-parser';
 import pg from 'pg';
-import { provisionAppRole } from '../../scripts/provision-roles.js';
+import { provisionAppRole } from '../scripts/provision-roles.js';
 
 export const ORIGIN = 'http://localhost:5173';
 const APP_PASSWORD = 'test_app_password';
@@ -37,7 +37,7 @@ export async function startTestApp(adminUrl: string): Promise<TestApp> {
 
   const admin = new pg.Client({ connectionString: withDatabase(adminUrl, dbName) });
   await admin.connect();
-  const migrationsDir = join(import.meta.dirname, '../../prisma/migrations');
+  const migrationsDir = join(import.meta.dirname, '../prisma/migrations');
   for (const folder of readdirSync(migrationsDir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .map((d) => d.name)
@@ -52,7 +52,7 @@ export async function startTestApp(adminUrl: string): Promise<TestApp> {
   process.env.COOKIE_SECURE = 'false';
 
   const { Test } = await import('@nestjs/testing');
-  const { AppModule } = await import('../app.module.js');
+  const { AppModule } = await import('../src/app.module.js');
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
   const app = moduleRef.createNestApplication();
   app.setGlobalPrefix('api');

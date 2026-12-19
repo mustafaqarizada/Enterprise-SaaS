@@ -2,7 +2,7 @@ import * as OTPAuth from 'otpauth';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { MailService } from '../mail/mail.service.js';
-import { ORIGIN, type TestApp, startTestApp } from '../test/test-app.js';
+import { ORIGIN, type TestApp, startTestApp } from '../../test/test-app.js';
 
 /** Two-factor, password reset and invitations, end to end. Skipped without DATABASE_ADMIN_URL. */
 const adminUrl = process.env.DATABASE_ADMIN_URL;
