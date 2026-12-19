@@ -27,6 +27,13 @@ const envSchema = z.object({
     .transform((v) => (v === undefined ? undefined : v === 'true')),
   LOGIN_MAX_ATTEMPTS: z.coerce.number().int().positive().default(5),
   LOCKOUT_MINUTES: z.coerce.number().int().positive().default(15),
+  /** Public URL of the web app; used to build the links in emails. */
+  APP_URL: z.string().url().default('http://localhost:3000'),
+  /**
+   * Encrypts two-factor secrets in the database. Set a dedicated long random value in production
+   * (changing it disables everyone's two-factor). Falls back to JWT_ACCESS_SECRET when unset.
+   */
+  MFA_ENCRYPTION_KEY: z.string().min(32).optional(),
   /** Number of reverse proxies in front of the API (Render, Vercel rewrites): 1 in production. */
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 });

@@ -9,12 +9,13 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AuthSessionResponse } from '@nexus/shared';
+import type { AuthSessionResponse, MfaChallengeResponse } from '@nexus/shared';
 import type { Env } from '../config/env.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { AuthContext, IssuedSession, RequestMeta } from './auth.types.js';
-import type { LoginInput, RegisterInput } from './auth.schemas.js';
+import type { LoginInput, MfaLoginInput, RegisterInput } from './auth.schemas.js';
+import { MfaService } from './mfa.service.js';
 import { DEFAULT_ROLES } from './permissions.js';
 import { PasswordService } from './password.service.js';
 import { TokenService } from './token.service.js';
@@ -23,6 +24,8 @@ export interface AuthResult {
   issued: IssuedSession;
   response: AuthSessionResponse;
 }
+
+export type LoginResult = AuthResult | { challenge: MfaChallengeResponse };
 
 const INVALID_CREDENTIALS = 'Invalid email or password';
 
@@ -46,6 +49,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly passwords: PasswordService,
     private readonly tokens: TokenService,
+    private readonly mfa: MfaService,
     config: ConfigService<Env, true>,
   ) {
     this.refreshTtlMs = config.getOrThrow('REFRESH_TOKEN_TTL_DAYS') * 24 * 60 * 60 * 1000;
@@ -121,36 +125,68 @@ export class AuthService {
     return { issued, response: await this.sessionResponse(userId, tenantId) };
   }
 
-  async login(input: LoginInput, meta: RequestMeta): Promise<AuthResult> {
+  async login(input: LoginInput, meta: RequestMeta): Promise<LoginResult> {
     const user = await this.prisma.client.user.findUnique({ where: { email: input.email } });
 
     if (!user || !user.passwordHash) {
       await this.passwords.burn(input.password); // same cost as a real check: no account probing by timing
       throw new UnauthorizedException(INVALID_CREDENTIALS);
     }
-    if (user.lockedUntil && user.lockedUntil > new Date()) {
-      throw new HttpException(
-        'Too many failed attempts. Try again later.',
-        HttpStatus.TOO_MANY_REQUESTS,
-      );
-    }
+    this.assertNotLocked(user.lockedUntil);
     if (!(await this.passwords.verify(user.passwordHash, input.password))) {
       await this.recordFailedLogin(user.id);
       throw new UnauthorizedException(INVALID_CREDENTIALS);
     }
     if (user.status !== 'ACTIVE') throw new ForbiddenException('This account is not active');
 
-    const memberships = await this.listMemberships(user.id);
+    if (user.mfaEnabled) {
+      // Password is right but no session yet. The failure counter is NOT reset here, so guessing
+      // the second factor keeps counting toward the lockout.
+      return {
+        challenge: { mfaRequired: true, mfaToken: await this.tokens.signMfaToken(user.id) },
+      };
+    }
+    return this.finishLogin(user.id, meta);
+  }
+
+  /** Second step of a two-factor login: an authenticator code or a recovery code. */
+  async completeMfaLogin(input: MfaLoginInput, meta: RequestMeta): Promise<AuthResult> {
+    const userId = await this.tokens.verifyMfaToken(input.mfaToken);
+    const user = userId
+      ? await this.prisma.client.user.findUnique({ where: { id: userId } })
+      : null;
+    if (!user || user.status !== 'ACTIVE' || !user.mfaEnabled) {
+      throw new UnauthorizedException('Sign in again');
+    }
+    this.assertNotLocked(user.lockedUntil);
+    if (!(await this.mfa.verify(user.id, input.code))) {
+      await this.recordFailedLogin(user.id);
+      throw new UnauthorizedException('Invalid code');
+    }
+    return this.finishLogin(user.id, meta);
+  }
+
+  private async finishLogin(userId: string, meta: RequestMeta): Promise<AuthResult> {
+    const memberships = await this.listMemberships(userId);
     // With a single organization we sign straight into it; otherwise the user picks one.
     const tenantId = memberships.length === 1 ? memberships[0].tenantId : null;
 
     await this.prisma.client.user.update({
-      where: { id: user.id },
+      where: { id: userId },
       data: { failedLoginCount: 0, lockedUntil: null, lastLoginAt: new Date() },
     });
-    const issued = await this.startSession(user.id, tenantId, meta);
-    if (tenantId) await this.audit(tenantId, user.id, 'auth.login', meta);
-    return { issued, response: await this.sessionResponse(user.id, tenantId) };
+    const issued = await this.startSession(userId, tenantId, meta);
+    if (tenantId) await this.audit(tenantId, userId, 'auth.login', meta);
+    return { issued, response: await this.sessionResponse(userId, tenantId) };
+  }
+
+  private assertNotLocked(lockedUntil: Date | null): void {
+    if (lockedUntil && lockedUntil > new Date()) {
+      throw new HttpException(
+        'Too many failed attempts. Try again later.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
   }
 
   /**

@@ -7,6 +7,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { PermissionsGuard } from './auth/permissions.guard.js';
 import { OriginGuard } from './common/origin.guard.js';
 import { validateEnv } from './config/env.js';
+import { InvitationsModule } from './invitations/invitations.module.js';
+import { MailModule } from './mail/mail.module.js';
 import { HealthController } from './health/health.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { RolesModule } from './roles/roles.module.js';
@@ -17,7 +19,9 @@ import { RolesModule } from './roles/roles.module.js';
     // Default budget for every route: 120 requests per minute per client.
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
     PrismaModule,
+    MailModule,
     AuthModule,
+    InvitationsModule,
     RolesModule,
   ],
   controllers: [HealthController],
