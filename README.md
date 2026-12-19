@@ -60,6 +60,13 @@ The API has its own accounts (no third-party provider).
 Endpoints: `POST /api/auth/register|login|refresh|logout|switch-tenant|forgot-password|reset-password`, `POST /api/auth/mfa/setup|enable|login|disable`, `GET /api/auth/me`, `GET /api/roles`, `GET|POST /api/invitations`, `DELETE /api/invitations/:id`, `POST /api/invitations/accept`.
 Add `JWT_ACCESS_SECRET` (32+ characters) to `apps/api/.env` — see `.env.example`.
 
+## Using the app
+
+1. `npm run db:up`, `npm run db:migrate`, then `npm run dev:api` and `npm run dev:web`.
+2. Open http://localhost:3000. You land on the sign-in page.
+3. **Create an organization** from the sign-in page (or run `npm run db:seed` for demo organizations; their users have no password yet, so on the sign-in page use "Forgot password?" with e.g. `s.chen@acme-global.com`: the reset link is printed in the API terminal).
+4. Account security (two-factor) is under your name at the bottom of the sidebar.
+
 ## Quality checks
 
 ```bash

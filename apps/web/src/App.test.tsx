@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import App from './App';
+import { SESSION, mockApi } from './test/fakeApi';
 
 function renderAt(path: string) {
   return render(
@@ -12,6 +13,11 @@ function renderAt(path: string) {
 }
 
 describe('App routing', () => {
+  beforeEach(() => {
+    mockApi({ 'GET /auth/me': () => ({ json: SESSION }) });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
   it('renders the 404 page for unknown URLs', async () => {
     renderAt('/this-does-not-exist');
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
@@ -25,7 +31,7 @@ describe('App routing', () => {
 
   it('offers a skip link to the main content', async () => {
     renderAt('/');
-    expect(screen.getByRole('link', { name: 'Skip to main content' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'Skip to main content' })).toHaveAttribute(
       'href',
       '#main-content',
     );
