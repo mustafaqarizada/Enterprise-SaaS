@@ -63,7 +63,7 @@ describe.skipIf(!adminUrl)('organization API', () => {
       .send({ name: 'Renamed Inc.' })
       .expect(200);
     const audit = (
-      await send('get', '/audit-logs?action=tenant.').set('Cookie', o.cookies).expect(200)
+      await send('get', '/audit-logs?action=tenant.updated').set('Cookie', o.cookies).expect(200)
     ).body.items;
     expect(audit).toHaveLength(1);
     expect(audit[0].action).toBe('tenant.updated');
