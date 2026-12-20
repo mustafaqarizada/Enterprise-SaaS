@@ -64,3 +64,38 @@ export interface InvitationSummary {
   expiresAt: string;
   createdAt: string;
 }
+
+export interface Paginated<T> {
+  items: T[];
+  total: number;
+}
+
+export type MemberStatus = 'ACTIVE' | 'SUSPENDED';
+
+export interface TeamMember {
+  userId: string;
+  name: string;
+  email: string;
+  role: { id: string; name: string };
+  status: MemberStatus;
+  mfaEnabled: boolean;
+  lastLoginAt: string | null;
+  joinedAt: string | null;
+}
+
+export interface AuditEntry {
+  id: string;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  actor: { id: string; name: string } | null;
+  ipAddress: string | null;
+  metadata: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface AuditPage {
+  items: AuditEntry[];
+  /** Pass as ?cursor= to load the next (older) page; null when there are no more. */
+  nextCursor: string | null;
+}

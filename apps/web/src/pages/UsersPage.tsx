@@ -1,720 +1,494 @@
-import React, { useMemo, useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  Users,
-  RefreshCw,
-  UserPlus,
+  Ban,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Search,
   ShieldCheck,
-  KeyRound,
-  LogOut,
-  History,
-  Lock,
-  CheckCircle2,
-  Clock,
-  Ban,
+  Trash2,
+  UserPlus,
 } from 'lucide-react';
-import { ToastType } from '../types';
+import type { TeamMember } from '@nexus/shared';
+import { useSession } from '../auth/AuthProvider';
+import { initialsOf } from '../auth/tenants';
+import { useCan } from '../auth/useCan';
+import { FormError, SubmitButton, TextField, describeError } from '../auth/formParts';
 import { ModalShell } from '../components/ui/SharedPrimitives';
+import { EmptyPanel, ErrorPanel, LoadingRows } from '../components/ui/QueryStates';
+import { teamApi } from '../lib/teamApi';
+import type { ToastType } from '../types';
 
-interface WorkforceUser {
-  id: string;
-  empId: string;
-  initials: string;
-  name: string;
-  email: string;
-  dept: 'Security & GRC' | 'Platform Eng' | 'Finance Ops' | 'Enterprise Sales';
-  role: string;
-  idp: 'Okta SCIM' | 'Azure AD' | 'Hardware FIDO2';
-  mfa: 'Passkey + FIDO2' | 'Pending Enroll' | 'Hardware Blocked';
-  status: 'Active' | 'Pending MFA' | 'Locked' | 'Inactive';
-  manager: string;
-  location: string;
-  scopes: string[];
-  cliKey: string;
-}
-
-const INITIAL_USERS: WorkforceUser[] = [
-  {
-    id: 'usr-1',
-    empId: 'EMP-4891',
-    initials: 'SC',
-    name: 'Dr. Sarah Chen',
-    email: 's.chen@acme-global.com',
-    dept: 'Security & GRC',
-    role: 'VP of Information Security',
-    idp: 'Okta SCIM',
-    mfa: 'Passkey + FIDO2',
-    status: 'Active',
-    manager: 'Board CISO Committee',
-    location: 'San Francisco · US-West',
-    scopes: ['iam:admin', 'vault:hsm_sign', 'audit:export', 'tenant:global'],
-    cliKey: 'sec-vp-cli-01 (nx_live_77a1...44c0)',
-  },
-  {
-    id: 'usr-2',
-    empId: 'EMP-3042',
-    initials: 'MV',
-    name: 'Marcus Vance',
-    email: 'm.vance@acme-global.com',
-    dept: 'Security & GRC',
-    role: 'SecOps Auditor',
-    idp: 'Okta SCIM',
-    mfa: 'Passkey + FIDO2',
-    status: 'Active',
-    manager: 'Dr. Sarah Chen',
-    location: 'London · EMEA',
-    scopes: ['audit:read', 'compliance:export', 'siem:stream', 'tenant:emea-all'],
-    cliKey: 'secops-cli-prod (nx_live_99f2...8e21)',
-  },
-  {
-    id: 'usr-3',
-    empId: 'EMP-5120',
-    initials: 'ER',
-    name: 'Elena Rostova',
-    email: 'e.rostova@acme-global.com',
-    dept: 'Platform Eng',
-    role: 'Principal Systems Architect',
-    idp: 'Azure AD',
-    mfa: 'Pending Enroll',
-    status: 'Pending MFA',
-    manager: 'CTO Office',
-    location: 'Berlin · EU-Central',
-    scopes: ['cluster:deploy', 'k8s:read', 'webhook:manage'],
-    cliKey: 'arch-terraform-sync (nx_live_12c4...91aa)',
-  },
-  {
-    id: 'usr-4',
-    empId: 'EMP-8831',
-    initials: 'DK',
-    name: 'David Kalu',
-    email: 'd.kalu@acme-global.com',
-    dept: 'Finance Ops',
-    role: 'Treasury & Billing Analyst',
-    idp: 'Okta SCIM',
-    mfa: 'Hardware Blocked',
-    status: 'Locked',
-    manager: 'Julian Croft',
-    location: 'Tor Exit Node Blocked',
-    scopes: ['billing:read (Suspended)'],
-    cliKey: 'No active machine keys',
-  },
-  {
-    id: 'usr-5',
-    empId: 'EMP-6294',
-    initials: 'AP',
-    name: 'Amara Patel',
-    email: 'a.patel@acme-global.com',
-    dept: 'Enterprise Sales',
-    role: 'Strategic Account Director',
-    idp: 'Okta SCIM',
-    mfa: 'Passkey + FIDO2',
-    status: 'Active',
-    manager: 'VP Global Revenue',
-    location: 'New York · US-East',
-    scopes: ['crm:write', 'deals:approve', 'quotes:export'],
-    cliKey: 'crm-sync-desktop (nx_live_45e9...20bc)',
-  },
-  {
-    id: 'usr-6',
-    empId: 'EMP-7193',
-    initials: 'LL',
-    name: 'Lucas Lindqvist',
-    email: 'l.lindqvist@acme-global.com',
-    dept: 'Platform Eng',
-    role: 'Site Reliability Engineer',
-    idp: 'Hardware FIDO2',
-    mfa: 'Passkey + FIDO2',
-    status: 'Inactive',
-    manager: 'Elena Rostova',
-    location: 'Stockholm · EU-North',
-    scopes: ['telemetry:read', 'pagerduty:ack'],
-    cliKey: 'sre-kubectl-token (Expired)',
-  },
-];
+const PAGE_SIZE = 25;
+type Confirm = { kind: 'suspend' | 'remove'; member: TeamMember } | null;
 
 export function UsersPage({
   onShowToast,
 }: {
-  onShowToast: (msg: string, type?: ToastType) => void;
+  onShowToast: (message: string, type?: ToastType) => void;
 }) {
-  const [users, setUsers] = useState<WorkforceUser[]>(INITIAL_USERS);
-  const [selectedId, setSelectedId] = useState<string>('usr-2');
-  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const session = useSession();
+  const canWrite = useCan('users:write');
+  const canSeeRoles = useCan('roles:read');
+  const qc = useQueryClient();
+  const tenantKey = session.activeTenantId;
+
   const [search, setSearch] = useState('');
-  const [deptFilter, setDeptFilter] = useState('All');
-  const [statusFilter, setStatusFilter] = useState('All');
+  const [status, setStatus] = useState('');
+  const [offset, setOffset] = useState(0);
   const [inviteOpen, setInviteOpen] = useState(false);
-  const [inviteName, setInviteName] = useState('');
-  const [inviteEmail, setInviteEmail] = useState('');
-  const [inviteDept, setInviteDept] = useState<WorkforceUser['dept']>('Platform Eng');
+  const [confirm, setConfirm] = useState<Confirm>(null);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return users.filter((u) => {
-      if (deptFilter !== 'All' && u.dept !== deptFilter) return false;
-      if (statusFilter !== 'All' && u.status !== statusFilter) return false;
-      if (
-        q &&
-        !u.name.toLowerCase().includes(q) &&
-        !u.email.toLowerCase().includes(q) &&
-        !u.empId.toLowerCase().includes(q)
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [users, search, deptFilter, statusFilter]);
+  const members = useQuery({
+    queryKey: ['members', tenantKey, search, status, offset],
+    queryFn: () => teamApi.members({ search, status, limit: PAGE_SIZE, offset }),
+    placeholderData: keepPreviousData,
+  });
+  const roles = useQuery({
+    queryKey: ['roles', tenantKey],
+    queryFn: teamApi.roles,
+    enabled: canSeeRoles,
+  });
+  const invitations = useQuery({
+    queryKey: ['invitations', tenantKey],
+    queryFn: teamApi.invitations,
+  });
 
-  const selectedUser = users.find((u) => u.id === selectedId) ?? filtered[0] ?? users[0];
-
-  const toggleCheck = (id: string) => {
-    setCheckedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ['members', tenantKey] });
+    void qc.invalidateQueries({ queryKey: ['invitations', tenantKey] });
   };
+  const onError = (err: unknown) => onShowToast(describeError(err).message, 'error');
 
-  const handleInvite = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inviteName.trim() || !inviteEmail.trim()) return;
-    const parts = inviteName.trim().split(' ');
-    const initials = parts
-      .map((p) => p[0])
-      .join('')
-      .slice(0, 2)
-      .toUpperCase();
-    const newUser: WorkforceUser = {
-      id: `usr-${Date.now()}`,
-      empId: `EMP-${Math.floor(4000 + Math.random() * 5000)}`,
-      initials,
-      name: inviteName.trim(),
-      email: inviteEmail.trim(),
-      dept: inviteDept,
-      role: 'Provisioned Operator',
-      idp: 'Okta SCIM',
-      mfa: 'Pending Enroll',
-      status: 'Pending MFA',
-      manager: 'Sarah Jenkins',
-      location: 'Remote · SCIM Pending',
-      scopes: ['workspace:read', 'sso:login'],
-      cliKey: 'Pending FIDO2 enrollment',
-    };
-    setUsers((prev) => [newUser, ...prev]);
-    setSelectedId(newUser.id);
-    setInviteOpen(false);
-    setInviteName('');
-    setInviteEmail('');
-    onShowToast(`Dispatched Okta SCIM onboarding invite to ${newUser.email}`, 'success');
-  };
+  const changeRole = useMutation({
+    mutationFn: (v: { userId: string; roleId: string }) => teamApi.changeRole(v.userId, v.roleId),
+    onSuccess: () => {
+      onShowToast('Role updated', 'success');
+      refresh();
+    },
+    onError,
+  });
+  const setMemberStatus = useMutation({
+    mutationFn: (v: { userId: string; status: 'ACTIVE' | 'SUSPENDED' }) =>
+      teamApi.setStatus(v.userId, v.status),
+    onSuccess: (_d, v) => {
+      onShowToast(v.status === 'ACTIVE' ? 'Member reactivated' : 'Member suspended', 'info');
+      setConfirm(null);
+      refresh();
+    },
+    onError,
+  });
+  const removeMember = useMutation({
+    mutationFn: (userId: string) => teamApi.remove(userId),
+    onSuccess: () => {
+      onShowToast('Member removed', 'info');
+      setConfirm(null);
+      refresh();
+    },
+    onError,
+  });
+  const revoke = useMutation({
+    mutationFn: (id: string) => teamApi.revokeInvitation(id),
+    onSuccess: () => {
+      onShowToast('Invitation revoked', 'info');
+      refresh();
+    },
+    onError,
+  });
 
-  const statusPill = (status: WorkforceUser['status']) => {
-    switch (status) {
-      case 'Active':
-        return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-micro-badge">
-            <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Active
-          </span>
-        );
-      case 'Pending MFA':
-        return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-micro-badge">
-            <Clock className="w-3 h-3 text-amber-600" /> Pending MFA
-          </span>
-        );
-      case 'Locked':
-        return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 text-micro-badge">
-            <Lock className="w-3 h-3 text-rose-600" /> Locked
-          </span>
-        );
-      default:
-        return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-micro-badge">
-            <Ban className="w-3 h-3" /> Inactive
-          </span>
-        );
-    }
-  };
+  const total = members.data?.total ?? 0;
+  const items = members.data?.items ?? [];
 
   return (
     <div className="space-y-space-lg">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-headline-lg text-on-surface font-semibold">
-              Users &amp; Workforce Directory
-            </h1>
-            <span className="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-micro-badge">
-              Identity Governance &amp; IAM
-            </span>
-            <span className="font-mono-data text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-              SCIM 2.0 Live Stream
-            </span>
-          </div>
+          <h1 className="text-headline-lg font-semibold">Users</h1>
           <p className="text-body-sm text-on-surface-variant mt-1">
-            Zero-Trust workforce directory, passkey/FIDO2 compliance, SCIM synchronization, and
-            session control.
+            People with access to {session.tenants.find((t) => t.id === tenantKey)?.name}.
           </p>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() =>
-              onShowToast('Okta & Azure AD SCIM 2.0 delta sync completed (3,842 seats)', 'success')
-            }
-            className="h-9 px-3.5 rounded-xl bg-surface-container-lowest border border-surface-container text-on-surface hover:bg-surface-container-low text-label-sm font-medium flex items-center gap-1.5 cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5 text-primary" />
-            <span>Bulk SCIM Sync (Okta/Azure AD)</span>
-          </button>
+        {canWrite && (
           <button
             type="button"
             onClick={() => setInviteOpen(true)}
-            className="h-9 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-label-sm font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="h-9 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-label-sm font-semibold flex items-center gap-1.5 cursor-pointer self-start"
           >
-            <UserPlus className="w-3.5 h-3.5" />
-            <span>Invite / Provision User</span>
+            <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
+            Invite user
           </button>
-        </div>
-      </div>
-
-      {/* 4 KPIs */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
-        {[
-          {
-            label: 'Total Provisioned Users',
-            val: '3,842 seats',
-            sub: '94% of 4,000 Enterprise License Pool',
-          },
-          {
-            label: 'Active Sessions Today',
-            val: '2,118 concurrent',
-            sub: '+12.4% vs 7-day rolling baseline',
-          },
-          {
-            label: 'MFA / Passkey Enforced',
-            val: '99.8% Zero Trust',
-            sub: '7 new hires pending onboarding',
-          },
-          {
-            label: 'Service Accounts & Bots',
-            val: '148 principals',
-            sub: '92 Authorized OAuth 2.0 Apps',
-          },
-        ].map((kpi) => (
-          <div
-            key={kpi.label}
-            className="bg-surface-container-lowest rounded-xl p-space-md shadow-xs border border-surface-container/70"
-          >
-            <span className="text-label-sm text-on-surface-variant font-medium">{kpi.label}</span>
-            <div className="text-headline-md font-bold text-on-surface mt-1 tabular-nums">
-              {kpi.val}
-            </div>
-            <div className="text-body-sm text-on-surface-variant mt-0.5">{kpi.sub}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* Filter Bar + Bulk Bar */}
-      <div className="space-y-2">
-        <div className="bg-surface-container-lowest rounded-xl p-3 shadow-xs border border-surface-container/70 flex flex-wrap items-center gap-2.5">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-on-surface-variant absolute left-3 top-2.5" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search user name, email, or EMP ID..."
-              className="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-            />
-          </div>
-          <select
-            value={deptFilter}
-            onChange={(e) => setDeptFilter(e.target.value)}
-            className="h-9 px-3 rounded-lg bg-surface-container-low text-label-sm cursor-pointer"
-          >
-            <option value="All">Dept: All</option>
-            <option value="Security & GRC">Security &amp; GRC</option>
-            <option value="Platform Eng">Platform Eng</option>
-            <option value="Finance Ops">Finance Ops</option>
-            <option value="Enterprise Sales">Enterprise Sales</option>
-          </select>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-9 px-3 rounded-lg bg-surface-container-low text-label-sm cursor-pointer"
-          >
-            <option value="All">Status: All</option>
-            <option value="Active">Active</option>
-            <option value="Pending MFA">Pending MFA</option>
-            <option value="Locked">Locked</option>
-            <option value="Inactive">Inactive</option>
-          </select>
-        </div>
-
-        {checkedIds.length > 0 && (
-          <div className="px-4 py-2.5 rounded-xl bg-primary text-on-primary flex flex-wrap items-center justify-between gap-2 shadow-sm">
-            <span className="text-label-md font-semibold">
-              {checkedIds.length} workforce {checkedIds.length === 1 ? 'identity' : 'identities'}{' '}
-              selected
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  onShowToast(
-                    `Assigned SecOps Read-Only policy to ${checkedIds.length} users`,
-                    'info',
-                  );
-                  setCheckedIds([]);
-                }}
-                className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-label-sm cursor-pointer"
-              >
-                Assign Role
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onShowToast(
-                    `Forced Passkey/FIDO2 re-authentication for ${checkedIds.length} users`,
-                    'warning',
-                  );
-                  setCheckedIds([]);
-                }}
-                className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-label-sm cursor-pointer"
-              >
-                Force Passwordless Re-Auth
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setUsers((prev) =>
-                    prev.map((u) => (checkedIds.includes(u.id) ? { ...u, status: 'Locked' } : u)),
-                  );
-                  onShowToast(`Revoked sessions & locked ${checkedIds.length} accounts`, 'error');
-                  setCheckedIds([]);
-                }}
-                className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-label-sm font-semibold cursor-pointer"
-              >
-                Deprovision / Revoke Access
-              </button>
-            </div>
-          </div>
         )}
       </div>
 
-      {/* 8/4 Split */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-space-md items-start">
-        <div className="xl:col-span-8 bg-surface-container-lowest rounded-xl shadow-xs border border-surface-container/70 overflow-hidden">
-          <div className="px-4 py-3 bg-surface-container-low/60 border-b border-surface-container flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-primary" />
-              <span className="text-headline-sm font-semibold text-on-surface">
-                Enterprise Identity Directory
-              </span>
-            </div>
-            <span className="font-mono-data text-on-surface-variant">
-              Showing 1-{filtered.length} of 3,842 users
-            </span>
-          </div>
+      <div className="bg-surface-container-lowest rounded-xl p-3 border border-surface-container/70 flex flex-wrap items-center gap-2.5">
+        <div className="relative flex-1 min-w-[220px]">
+          <Search
+            className="w-4 h-4 text-on-surface-variant absolute left-3 top-2.5"
+            aria-hidden="true"
+          />
+          <input
+            aria-label="Search users"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setOffset(0);
+            }}
+            placeholder="Search by name or email"
+            className="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
+          />
+        </div>
+        <select
+          aria-label="Filter by status"
+          value={status}
+          onChange={(e) => {
+            setStatus(e.target.value);
+            setOffset(0);
+          }}
+          className="h-9 px-3 rounded-lg bg-surface-container-low text-body-sm"
+        >
+          <option value="">All statuses</option>
+          <option value="ACTIVE">Active</option>
+          <option value="SUSPENDED">Suspended</option>
+        </select>
+      </div>
 
+      <section
+        aria-label="Members"
+        className="bg-surface-container-lowest rounded-xl border border-surface-container/70 overflow-hidden"
+      >
+        {members.isPending ? (
+          <LoadingRows />
+        ) : members.isError ? (
+          <ErrorPanel
+            message={describeError(members.error).message}
+            onRetry={() => void members.refetch()}
+          />
+        ) : items.length === 0 ? (
+          <EmptyPanel title="No users found">
+            {search || status
+              ? 'Try a different search or filter.'
+              : 'Invite your team to get started.'}
+          </EmptyPanel>
+        ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <thead>
-                <tr className="bg-surface-container-low/40 text-label-sm text-on-surface-variant border-b border-surface-container">
-                  <th className="py-2.5 px-3 w-10">
-                    <input
-                      type="checkbox"
-                      checked={checkedIds.length === filtered.length && filtered.length > 0}
-                      onChange={(e) =>
-                        setCheckedIds(e.target.checked ? filtered.map((u) => u.id) : [])
-                      }
-                      className="rounded accent-primary cursor-pointer"
-                    />
+            <table className="w-full text-left text-body-sm">
+              <thead className="bg-surface-container-low text-label-sm text-on-surface-variant">
+                <tr>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    User
                   </th>
-                  <th className="py-2.5 px-3">User / Identity</th>
-                  <th className="py-2.5 px-3">Department &amp; Role</th>
-                  <th className="py-2.5 px-3">MFA / Auth</th>
-                  <th className="py-2.5 px-3">Status</th>
-                  <th className="py-2.5 px-3 text-right">Actions</th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Role
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Status
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Two-factor
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-semibold">
+                    Last sign-in
+                  </th>
+                  {canWrite && (
+                    <th scope="col" className="px-4 py-2.5 font-semibold text-right">
+                      Actions
+                    </th>
+                  )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-surface-container-low">
-                {filtered.map((user) => {
-                  const isSel = user.id === selectedUser.id;
+              <tbody className="divide-y divide-surface-container/70">
+                {items.map((m) => {
+                  const isSelf = m.userId === session.user.id;
                   return (
-                    <tr
-                      key={user.id}
-                      onClick={() => setSelectedId(user.id)}
-                      className={`transition-colors cursor-pointer ${
-                        isSel ? 'bg-primary-fixed/35' : 'hover:bg-surface-container-low/70'
-                      }`}
-                    >
-                      <td className="py-3 px-3" onClick={(e) => e.stopPropagation()}>
-                        <input
-                          type="checkbox"
-                          checked={checkedIds.includes(user.id)}
-                          onChange={() => toggleCheck(user.id)}
-                          className="rounded accent-primary cursor-pointer"
-                        />
-                      </td>
-                      <td className="py-3 px-3">
+                    <tr key={m.userId}>
+                      <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold text-xs shrink-0">
-                            {user.initials}
-                          </div>
+                          <span
+                            aria-hidden="true"
+                            className="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center text-xs font-semibold"
+                          >
+                            {initialsOf(m.name)}
+                          </span>
                           <div className="min-w-0">
-                            <div className="text-label-md font-semibold text-on-surface truncate">
-                              {user.name}
-                            </div>
-                            <div className="font-mono-data text-[11px] text-on-surface-variant truncate">
-                              {user.email} · {user.empId}
-                            </div>
+                            <p className="font-semibold truncate">
+                              {m.name}
+                              {isSelf && (
+                                <span className="ml-1.5 text-label-sm text-on-surface-variant">
+                                  (you)
+                                </span>
+                              )}
+                            </p>
+                            <p className="text-label-sm text-on-surface-variant truncate">
+                              {m.email}
+                            </p>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-3">
-                        <div className="text-label-sm font-medium text-on-surface">{user.role}</div>
-                        <div className="text-[11px] text-on-surface-variant">{user.dept}</div>
-                      </td>
-                      <td className="py-3 px-3">
-                        <div className="text-label-sm text-on-surface">{user.mfa}</div>
-                        <div className="text-[11px] font-mono-data text-on-surface-variant">
-                          {user.idp}
-                        </div>
-                      </td>
-                      <td className="py-3 px-3">{statusPill(user.status)}</td>
-                      <td className="py-3 px-3 text-right" onClick={(e) => e.stopPropagation()}>
-                        <div className="inline-flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onShowToast(`Revoked active tokens for ${user.name}`, 'warning')
+                      <td className="px-4 py-3">
+                        {canWrite && !isSelf && roles.data ? (
+                          <select
+                            aria-label={`Role for ${m.name}`}
+                            value={m.role.id}
+                            disabled={changeRole.isPending}
+                            onChange={(e) =>
+                              changeRole.mutate({ userId: m.userId, roleId: e.target.value })
                             }
-                            className="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-rose-600 cursor-pointer"
-                            title="Revoke Sessions"
+                            className="h-8 px-2 rounded-lg bg-surface-container-low text-body-sm"
                           >
-                            <LogOut className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedId(user.id);
-                              onShowToast(`Loaded audit telemetry for ${user.name}`, 'info');
-                            }}
-                            className="p-1.5 rounded hover:bg-surface-container text-on-surface-variant hover:text-primary cursor-pointer"
-                            title="Inspect"
-                          >
-                            <History className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+                            {roles.data.map((r) => (
+                              <option key={r.id} value={r.id}>
+                                {r.name}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          m.role.name
+                        )}
                       </td>
+                      <td className="px-4 py-3">
+                        {m.status === 'ACTIVE' ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-micro-badge">
+                            <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> Active
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 text-micro-badge">
+                            <Ban className="w-3 h-3" aria-hidden="true" /> Suspended
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        {m.mfaEnabled ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-700">
+                            <ShieldCheck className="w-4 h-4" aria-hidden="true" /> On
+                          </span>
+                        ) : (
+                          <span className="text-on-surface-variant">Off</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-on-surface-variant">
+                        {m.lastLoginAt ? new Date(m.lastLoginAt).toLocaleString() : 'Never'}
+                      </td>
+                      {canWrite && (
+                        <td className="px-4 py-3 text-right whitespace-nowrap">
+                          {!isSelf && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  m.status === 'ACTIVE'
+                                    ? setConfirm({ kind: 'suspend', member: m })
+                                    : setMemberStatus.mutate({ userId: m.userId, status: 'ACTIVE' })
+                                }
+                                className="px-2.5 py-1.5 rounded-lg text-label-sm font-semibold text-primary hover:bg-surface-container-low cursor-pointer"
+                              >
+                                {m.status === 'ACTIVE' ? 'Suspend' : 'Reactivate'}
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={`Remove ${m.name}`}
+                                onClick={() => setConfirm({ kind: 'remove', member: m })}
+                                className="p-1.5 rounded-lg text-error hover:bg-error-container/50 cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" aria-hidden="true" />
+                              </button>
+                            </>
+                          )}
+                        </td>
+                      )}
                     </tr>
                   );
                 })}
               </tbody>
             </table>
           </div>
-        </div>
-
-        {/* Right 4 Cols: User Inspector Drawer */}
-        <div className="xl:col-span-4 bg-surface-container-lowest rounded-xl shadow-xs border border-surface-container/70 p-4 space-y-4 sticky top-20">
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center text-headline-sm font-bold shadow-xs">
-                {selectedUser.initials}
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-headline-sm font-semibold text-on-surface truncate">
-                    {selectedUser.name}
-                  </h3>
-                </div>
-                <p className="font-mono-data text-[11px] text-on-surface-variant truncate">
-                  {selectedUser.email}
-                </p>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className="px-1.5 py-0.5 rounded bg-surface-container-high font-mono-data text-[10px]">
-                    {selectedUser.empId}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-semibold uppercase">
-                    {selectedUser.idp}
-                  </span>
-                </div>
-              </div>
-            </div>
-            {statusPill(selectedUser.status)}
-          </div>
-
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                onShowToast(`Issued FIDO2 WebAuthn push challenge to ${selectedUser.name}`, 'info')
-              }
-              className="py-2 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm font-medium flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <ShieldCheck className="w-4 h-4 text-primary" /> Issue Challenge
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                onShowToast(`Terminated all active sessions for ${selectedUser.name}`, 'error')
-              }
-              className="py-2 px-3 rounded-lg bg-error-container text-on-error-container hover:opacity-90 text-label-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" /> Kill Sessions
-            </button>
-          </div>
-
-          {/* RBAC Scope */}
-          <div className="bg-surface-container-low rounded-xl p-3 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-                RBAC &amp; Tenancy Scope
-              </span>
-              <span className="font-mono-data text-[11px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
-                Active Policy
-              </span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-surface-container-lowest space-y-1.5">
-              <div className="text-label-sm font-semibold text-on-surface">{selectedUser.role}</div>
-              <p className="text-body-sm text-on-surface-variant">
-                Location: {selectedUser.location} · Dept: {selectedUser.dept}
-              </p>
-              <div className="flex flex-wrap gap-1 pt-1">
-                {selectedUser.scopes.map((sc) => (
-                  <span
-                    key={sc}
-                    className="px-2 py-0.5 rounded bg-surface-container-low font-mono-data text-[10px]"
-                  >
-                    {sc}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Workforce Hierarchy */}
-          <div className="bg-surface-container-low rounded-xl p-3 space-y-2">
-            <span className="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-              Workforce Hierarchy
+        )}
+        {total > PAGE_SIZE && (
+          <nav
+            aria-label="Pagination"
+            className="flex items-center justify-between px-4 py-2.5 border-t border-surface-container/70 text-label-sm text-on-surface-variant"
+          >
+            <span>
+              {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} of {total}
             </span>
-            <div className="p-2.5 bg-surface-container-lowest rounded-lg space-y-2">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-label-sm font-semibold text-on-surface">
-                    {selectedUser.manager}
-                  </p>
-                  <p className="font-mono-data text-[11px] text-on-surface-variant">
-                    Direct Reporting Manager
-                  </p>
-                </div>
-                <span className="text-micro-badge px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">
-                  L1 Lead
-                </span>
-              </div>
-              <div className="pl-3 border-l-2 border-primary/30">
-                <p className="text-label-sm font-semibold text-primary">
-                  {selectedUser.name} (Selected)
-                </p>
-                <p className="font-mono-data text-[11px] text-on-surface-variant">
-                  {selectedUser.role}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Assigned Access Keys & OAuth */}
-          <div className="bg-surface-container-low rounded-xl p-3 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-                Assigned Access Keys &amp; OAuth
-              </span>
-              <KeyRound className="w-4 h-4 text-primary" />
-            </div>
-            <div className="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between gap-2">
-              <span className="font-mono-data text-[11px] text-on-surface truncate">
-                {selectedUser.cliKey}
-              </span>
+            <span className="flex gap-1">
               <button
                 type="button"
-                onClick={() =>
-                  onShowToast(`Rotated CLI bearer token for ${selectedUser.name}`, 'info')
-                }
-                className="text-label-sm text-primary hover:underline shrink-0 cursor-pointer"
+                aria-label="Previous page"
+                disabled={offset === 0}
+                onClick={() => setOffset((o) => Math.max(0, o - PAGE_SIZE))}
+                className="p-1.5 rounded-lg hover:bg-surface-container-low disabled:opacity-40 cursor-pointer"
               >
-                Rotate
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
               </button>
-            </div>
-          </div>
-        </div>
-      </div>
+              <button
+                type="button"
+                aria-label="Next page"
+                disabled={offset + PAGE_SIZE >= total}
+                onClick={() => setOffset((o) => o + PAGE_SIZE)}
+                className="p-1.5 rounded-lg hover:bg-surface-container-low disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </span>
+          </nav>
+        )}
+      </section>
 
-      {/* Invite User Modal */}
-      <ModalShell
+      {(invitations.data?.length ?? 0) > 0 && (
+        <section
+          aria-labelledby="pending-heading"
+          className="bg-surface-container-lowest rounded-xl border border-surface-container/70 p-4"
+        >
+          <h2 id="pending-heading" className="text-headline-sm mb-2">
+            Pending invitations
+          </h2>
+          <ul className="divide-y divide-surface-container/70">
+            {invitations.data!.map((inv) => (
+              <li key={inv.id} className="flex items-center justify-between gap-3 py-2.5">
+                <div className="min-w-0">
+                  <p className="text-body-md font-semibold truncate">{inv.email}</p>
+                  <p className="text-label-sm text-on-surface-variant">
+                    {inv.role.name} · expires {new Date(inv.expiresAt).toLocaleDateString()}
+                  </p>
+                </div>
+                {canWrite && (
+                  <button
+                    type="button"
+                    onClick={() => revoke.mutate(inv.id)}
+                    disabled={revoke.isPending}
+                    className="px-2.5 py-1.5 rounded-lg text-label-sm font-semibold text-error hover:bg-error-container/50 cursor-pointer"
+                  >
+                    Revoke
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <InviteDialog
         open={inviteOpen}
         onClose={() => setInviteOpen(false)}
-        title="Invite & Provision Workforce Identity"
-        subtitle="Creates a Zero-Trust seat and dispatches Okta SCIM / FIDO2 passkey enrollment."
+        roles={roles.data ?? []}
+        onInvited={(email) => {
+          setInviteOpen(false);
+          onShowToast(`Invitation sent to ${email}`, 'success');
+          refresh();
+        }}
+      />
+
+      <ModalShell
+        open={confirm !== null}
+        onClose={() => setConfirm(null)}
+        title={confirm?.kind === 'remove' ? 'Remove member?' : 'Suspend member?'}
+        subtitle={
+          confirm?.kind === 'remove'
+            ? `${confirm.member.name} will lose access to this organization.`
+            : `${confirm?.member.name} will be signed out of this organization until reactivated.`
+        }
         maxWidth="max-w-md"
       >
-        <form onSubmit={handleInvite} className="space-y-4">
-          <div>
-            <label className="text-label-sm font-semibold text-on-surface block mb-1">
-              Full Name
-            </label>
-            <input
-              required
-              value={inviteName}
-              onChange={(e) => setInviteName(e.target.value)}
-              placeholder="e.g., Jordan Alvarez"
-              className="w-full h-9 px-3 rounded-lg bg-surface-container-low border border-surface-container text-body-sm"
-            />
-          </div>
-          <div>
-            <label className="text-label-sm font-semibold text-on-surface block mb-1">
-              Work Email
-            </label>
-            <input
-              required
-              type="email"
-              value={inviteEmail}
-              onChange={(e) => setInviteEmail(e.target.value)}
-              placeholder="j.alvarez@acme-global.com"
-              className="w-full h-9 px-3 rounded-lg bg-surface-container-low border border-surface-container text-body-sm"
-            />
-          </div>
-          <div>
-            <label className="text-label-sm font-semibold text-on-surface block mb-1">
-              Department
-            </label>
-            <select
-              value={inviteDept}
-              onChange={(e) => setInviteDept(e.target.value as WorkforceUser['dept'])}
-              className="w-full h-9 px-3 rounded-lg bg-surface-container-low border border-surface-container text-body-sm"
-            >
-              <option value="Security & GRC">Security &amp; GRC</option>
-              <option value="Platform Eng">Platform Eng</option>
-              <option value="Finance Ops">Finance Ops</option>
-              <option value="Enterprise Sales">Enterprise Sales</option>
-            </select>
-          </div>
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={() => setInviteOpen(false)}
-              className="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-label-sm cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-sm font-semibold cursor-pointer"
-            >
-              Send SCIM Provisioning Invite
-            </button>
-          </div>
-        </form>
+        <div className="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onClick={() => setConfirm(null)}
+            className="px-4 py-2 rounded-xl border border-outline-variant text-label-md font-semibold cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={setMemberStatus.isPending || removeMember.isPending}
+            onClick={() => {
+              if (!confirm) return;
+              if (confirm.kind === 'remove') removeMember.mutate(confirm.member.userId);
+              else setMemberStatus.mutate({ userId: confirm.member.userId, status: 'SUSPENDED' });
+            }}
+            className="px-4 py-2 rounded-xl bg-error text-on-error text-label-md font-semibold cursor-pointer disabled:opacity-60"
+          >
+            {confirm?.kind === 'remove' ? 'Remove' : 'Suspend'}
+          </button>
+        </div>
       </ModalShell>
     </div>
+  );
+}
+
+function InviteDialog({
+  open,
+  onClose,
+  roles,
+  onInvited,
+}: {
+  open: boolean;
+  onClose: () => void;
+  roles: { id: string; name: string }[];
+  onInvited: (email: string) => void;
+}) {
+  const [email, setEmail] = useState('');
+  const [roleId, setRoleId] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const chosen = roleId || roles.find((r) => r.name === 'Member')?.id || roles[0]?.id || '';
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      await teamApi.invite(email.trim(), chosen);
+      const sent = email.trim();
+      setEmail('');
+      onInvited(sent);
+    } catch (err) {
+      setError(describeError(err).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <ModalShell
+      open={open}
+      onClose={onClose}
+      title="Invite a user"
+      subtitle="They receive a link valid for 7 days."
+      maxWidth="max-w-md"
+    >
+      <form onSubmit={(e) => void submit(e)} className="space-y-4" noValidate>
+        <FormError message={error} />
+        <TextField
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          autoFocus
+        />
+        <div>
+          <label htmlFor="invite-role" className="block text-label-md font-semibold mb-1.5">
+            Role
+          </label>
+          <select
+            id="invite-role"
+            value={chosen}
+            onChange={(e) => setRoleId(e.target.value)}
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md"
+          >
+            {roles.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <SubmitButton busy={busy} disabled={!chosen}>
+          Send invitation
+        </SubmitButton>
+      </form>
+    </ModalShell>
   );
 }

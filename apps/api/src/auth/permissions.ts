@@ -28,3 +28,8 @@ export const DEFAULT_ROLES = [
 export function hasPermission(granted: readonly string[], required: string): boolean {
   return granted.includes('*') || granted.includes(required);
 }
+
+/** True when someone holding `actor` may hand out or manage a role holding `target` (never more than they have). */
+export function canGrant(actor: readonly string[], target: readonly string[]): boolean {
+  return target.every((p) => hasPermission(actor, p));
+}
