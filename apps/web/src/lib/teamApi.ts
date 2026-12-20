@@ -1,4 +1,11 @@
-import type { AuditPage, InvitationSummary, Paginated, TeamMember } from '@nexus/shared';
+import type {
+  AuditPage,
+  InvitationSummary,
+  Paginated,
+  PermissionInfo,
+  RoleDetail,
+  TeamMember,
+} from '@nexus/shared';
 import { apiFetch } from './apiClient';
 
 export interface RoleSummary {
@@ -7,6 +14,12 @@ export interface RoleSummary {
   description: string;
   permissions: string[];
   isSystem: boolean;
+}
+
+export interface RoleInput {
+  name: string;
+  description: string;
+  permissions: string[];
 }
 
 const qs = (params: Record<string, string | number | undefined>) => {
@@ -21,6 +34,12 @@ export const teamApi = {
   members: (p: { search?: string; status?: string; limit: number; offset: number }) =>
     apiFetch<Paginated<TeamMember>>(`/users${qs(p)}`),
   roles: () => apiFetch<RoleSummary[]>('/roles'),
+  roleDetails: () => apiFetch<RoleDetail[]>('/roles'),
+  permissionCatalog: () => apiFetch<PermissionInfo[]>('/roles/permissions'),
+  createRole: (body: RoleInput) => apiFetch<RoleDetail>('/roles', { body }),
+  updateRole: (id: string, body: RoleInput) =>
+    apiFetch<RoleDetail>(`/roles/${id}`, { method: 'PUT', body }),
+  deleteRole: (id: string) => apiFetch<void>(`/roles/${id}`, { method: 'DELETE' }),
   changeRole: (userId: string, roleId: string) =>
     apiFetch<void>(`/users/${userId}/role`, { method: 'PATCH', body: { roleId } }),
   setStatus: (userId: string, status: 'ACTIVE' | 'SUSPENDED') =>

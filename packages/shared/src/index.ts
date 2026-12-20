@@ -99,3 +99,18 @@ export interface AuditPage {
   /** Pass as ?cursor= to load the next (older) page; null when there are no more. */
   nextCursor: string | null;
 }
+
+export interface RoleDetail {
+  id: string;
+  name: string;
+  description: string;
+  permissions: string[];
+  isSystem: boolean;
+  memberCount: number;
+}
+
+export interface PermissionInfo {
+  key: string;
+  group: string;
+  label: string;
+}
