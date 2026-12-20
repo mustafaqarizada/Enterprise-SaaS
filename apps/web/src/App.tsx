@@ -111,10 +111,7 @@ function AppShell() {
         element={<OrganizationsPage onShowToast={showToast} />}
       />
       <Route path={PAGE_PATHS.users} element={<UsersPage onShowToast={showToast} />} />
-      <Route
-        path={PAGE_PATHS.roles}
-        element={<RolesRbacPage onNavigate={handleNavigate} onShowToast={showToast} />}
-      />
+      <Route path={PAGE_PATHS.roles} element={<RolesRbacPage onShowToast={showToast} />} />
       <Route path={PAGE_PATHS.crm} element={<CrmPage onShowToast={showToast} />} />
       <Route path={PAGE_PATHS.projects} element={<ProjectsPage onShowToast={showToast} />} />
       <Route path={PAGE_PATHS.documents} element={<DocumentsPage onShowToast={showToast} />} />
