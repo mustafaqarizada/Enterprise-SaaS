@@ -11,6 +11,11 @@ export const DEFAULT_ROLES = [
       'roles:write',
       'audit:read',
       'settings:write',
+      // An Admin must be able to manage everyone below them, so they hold everything Auditors
+      // and Members hold (you can only grant access you have yourself).
+      'finance:read',
+      'projects:write',
+      'crm:write',
     ],
   },
   {
@@ -27,4 +32,9 @@ export const DEFAULT_ROLES = [
 
 export function hasPermission(granted: readonly string[], required: string): boolean {
   return granted.includes('*') || granted.includes(required);
+}
+
+/** True when someone holding `actor` may hand out or manage a role holding `target` (never more than they have). */
+export function canGrant(actor: readonly string[], target: readonly string[]): boolean {
+  return target.every((p) => hasPermission(actor, p));
 }

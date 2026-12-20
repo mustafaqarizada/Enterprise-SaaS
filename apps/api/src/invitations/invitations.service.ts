@@ -12,7 +12,7 @@ import type { InvitationSummary } from '@nexus/shared';
 import { z } from 'zod';
 import type { AuthContext, RequestMeta } from '../auth/auth.types.js';
 import type { AcceptInviteInput, CreateInvitationInput } from '../auth/auth.schemas.js';
-import { hasPermission } from '../auth/permissions.js';
+import { canGrant } from '../auth/permissions.js';
 import { PasswordService } from '../auth/password.service.js';
 import type { Env } from '../config/env.js';
 import { Prisma } from '../generated/prisma/client.js';
@@ -62,9 +62,7 @@ export class InvitationsService {
         ]);
         if (!role) throw new NotFoundException('Role not found');
         // Nobody can hand out more access than they hold themselves (no promoting yourself via an invite).
-        const granted = role.permissions.every((p) =>
-          hasPermission(inviter?.role.permissions ?? [], p),
-        );
+        const granted = canGrant(inviter?.role.permissions ?? [], role.permissions);
         if (!granted)
           throw new ForbiddenException('You cannot invite someone with more access than you have');
 
