@@ -11,6 +11,11 @@ export const DEFAULT_ROLES = [
       'roles:write',
       'audit:read',
       'settings:write',
+      // An Admin must be able to manage everyone below them, so they hold everything Auditors
+      // and Members hold (you can only grant access you have yourself).
+      'finance:read',
+      'projects:write',
+      'crm:write',
     ],
   },
   {

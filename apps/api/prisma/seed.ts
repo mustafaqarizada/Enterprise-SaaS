@@ -1,41 +1,17 @@
 import 'dotenv/config';
 import { createHash } from 'node:crypto';
 import pg from 'pg';
+import { DEFAULT_ROLES } from '../src/auth/permissions.js';
 
 /**
  * Development seed data: two demo tenants with roles, users and memberships.
  * Idempotent (safe to run repeatedly). Connects as the database owner, but still sets the tenant
  * context before every tenant-owned write so it exercises the same row-level-security policies
- * as the API. Users have no password yet: authentication arrives in Phase 4.
+ * as the API. Users have no password: use "Forgot password?" to set one.
  */
 
-type RoleSeed = { name: string; description: string; permissions: string[] };
-
-const ROLES: RoleSeed[] = [
-  { name: 'Owner', description: 'Full control of the organization.', permissions: ['*'] },
-  {
-    name: 'Admin',
-    description: 'Manages people, roles and integrations.',
-    permissions: [
-      'users:read',
-      'users:write',
-      'roles:read',
-      'roles:write',
-      'audit:read',
-      'settings:write',
-    ],
-  },
-  {
-    name: 'Auditor',
-    description: 'Read-only access to security and compliance data.',
-    permissions: ['users:read', 'roles:read', 'audit:read', 'finance:read'],
-  },
-  {
-    name: 'Member',
-    description: 'Standard workspace access.',
-    permissions: ['users:read', 'projects:write', 'crm:write'],
-  },
-];
+// One source of truth for default roles: the same list new organizations get at sign-up.
+const ROLES = DEFAULT_ROLES.map((r) => ({ ...r, permissions: [...r.permissions] }));
 
 const TENANTS = [
   {
