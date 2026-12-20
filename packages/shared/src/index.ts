@@ -109,6 +109,16 @@ export interface RoleDetail {
   memberCount: number;
 }
 
+export interface OrganizationDetail {
+  id: string;
+  name: string;
+  slug: string;
+  plan: string;
+  region: string;
+  createdAt: string;
+  memberCount: number;
+}
+
 export interface PermissionInfo {
   key: string;
   group: string;
