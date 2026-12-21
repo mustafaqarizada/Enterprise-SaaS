@@ -171,7 +171,14 @@ describe.skipIf(!adminUrl)('tenant isolation (row-level security)', () => {
   });
 
   it('fails closed: no tenant context means no rows', async () => {
-    for (const table of ['tenants', 'roles', 'memberships', 'audit_logs']) {
+    for (const table of [
+      'tenants',
+      'roles',
+      'memberships',
+      'audit_logs',
+      'crm_contacts',
+      'crm_notes',
+    ]) {
       const { rows } = await app.query(`SELECT count(*)::int AS n FROM ${table}`);
       expect(rows[0].n, table).toBe(0);
     }

@@ -12,6 +12,7 @@ const FILTERS = [
   { value: 'invitation.', label: 'Invitations' },
   { value: 'auth.', label: 'Sign-ins' },
   { value: 'tenant.', label: 'Organization' },
+  { value: 'crm.', label: 'CRM' },
 ];
 
 export function AuditLogsPage(_props: {
