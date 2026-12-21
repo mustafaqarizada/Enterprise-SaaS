@@ -131,6 +131,30 @@ async function main() {
           }
         }
 
+        // Demo project with a few tasks, only for an organization that has none yet.
+        const hasProject = await client.query(`SELECT 1 FROM projects LIMIT 1`);
+        if (hasProject.rowCount === 0 && t.contacts.length > 0) {
+          const project = await client.query<{ id: string }>(
+            `INSERT INTO projects (tenant_id, name, description, due_date, updated_at)
+             VALUES ($1, 'Platform migration', 'Move the core services to the new cloud region.', current_date + 60, now())
+             RETURNING id`,
+            [tenantId],
+          );
+          const demoTasks: [string, string, string][] = [
+            ['Inventory current services', 'DONE', 'NORMAL'],
+            ['Set up staging environment', 'IN_PROGRESS', 'HIGH'],
+            ['Plan the data cutover', 'BACKLOG', 'URGENT'],
+            ['Security review of the new network', 'IN_REVIEW', 'HIGH'],
+          ];
+          for (const [title, status, priority] of demoTasks) {
+            await client.query(
+              `INSERT INTO tasks (tenant_id, project_id, title, status, priority, assignee_id, updated_at)
+               VALUES ($1, $2, $3, $4, $5, $6, now())`,
+              [tenantId, project.rows[0].id, title, status, priority, ownerId],
+            );
+          }
+        }
+
         await client.query(
           `INSERT INTO audit_logs (tenant_id, action, entity_type, entity_id, metadata)
            VALUES ($1, 'tenant.seeded', 'tenant', $2, '{"source":"seed"}')`,

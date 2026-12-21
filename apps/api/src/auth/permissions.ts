@@ -21,7 +21,14 @@ export const DEFAULT_ROLES = [
   {
     name: 'Auditor',
     description: 'Read-only access to security and compliance data.',
-    permissions: ['users:read', 'roles:read', 'audit:read', 'finance:read', 'crm:read'],
+    permissions: [
+      'users:read',
+      'roles:read',
+      'audit:read',
+      'finance:read',
+      'crm:read',
+      'projects:read',
+    ],
   },
   {
     name: 'Member',
@@ -50,6 +57,7 @@ export const PERMISSION_CATALOG = [
   { key: 'audit:read', group: 'Audit', label: 'View the audit log' },
   { key: 'settings:write', group: 'Settings', label: 'Change organization settings' },
   { key: 'finance:read', group: 'Finance', label: 'View finance data' },
+  { key: 'projects:read', group: 'Projects', label: 'View projects and tasks' },
   { key: 'projects:write', group: 'Projects', label: 'Create and edit projects' },
   { key: 'crm:read', group: 'CRM', label: 'View CRM records' },
   { key: 'crm:write', group: 'CRM', label: 'Create and edit CRM records' },

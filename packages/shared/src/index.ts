@@ -160,3 +160,36 @@ export interface CrmSummary {
   totalArr: number;
   bySegment: Record<CrmSegment, number>;
 }
+
+export type ProjectStatus = 'ACTIVE' | 'ON_HOLD' | 'COMPLETED' | 'ARCHIVED';
+export type TaskStatus = 'BACKLOG' | 'IN_PROGRESS' | 'IN_REVIEW' | 'DONE';
+export type TaskPriority = 'URGENT' | 'HIGH' | 'NORMAL';
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  description: string;
+  status: ProjectStatus;
+  /** Calendar date, YYYY-MM-DD. */
+  dueDate: string | null;
+  taskCount: number;
+  doneCount: number;
+  createdAt: string;
+}
+
+export interface ProjectTask {
+  id: string;
+  projectId: string;
+  title: string;
+  description: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  assigneeId: string | null;
+  assigneeName: string | null;
+  dueDate: string | null;
+  createdAt: string;
+}
+
+export interface ProjectDetail extends ProjectSummary {
+  tasks: ProjectTask[];
+}
