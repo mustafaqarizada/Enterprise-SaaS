@@ -19,6 +19,26 @@ const TENANTS = [
     name: 'Acme Global Inc.',
     plan: 'enterprise',
     region: 'us-east-1',
+    contacts: [
+      [
+        'Dr. Aris Thorne',
+        'VP Infrastructure',
+        'OmniRetail Direct',
+        'ENTERPRISE',
+        'Negotiation',
+        420000,
+      ],
+      ['Elena Petrova', 'VP Engineering', 'Vanguard Bio Labs', 'LEAD', 'Security Review', 185000],
+      [
+        'Marcus Hale',
+        'Head of Infrastructure',
+        'HyperScale Cloud',
+        'PARTNER',
+        'Qualification',
+        310000,
+      ],
+      ['Priya Nair', 'Director of Security', 'Northwind Health', 'AT_RISK', 'Discovery', 92000],
+    ] as [string, string, string, string, string, number][],
     people: [
       { name: 'Dr. Sarah Chen', email: 's.chen@acme-global.com', role: 'Owner' },
       { name: 'Marcus Vance', email: 'm.vance@acme-global.com', role: 'Auditor' },
@@ -31,6 +51,7 @@ const TENANTS = [
     name: 'Cyberdyne Systems GmbH',
     plan: 'scale',
     region: 'eu-central-1',
+    contacts: [] as [string, string, string, string, string, number][],
     people: [{ name: 'Lena Fischer', email: 'l.fischer@cyberdyne.example', role: 'Owner' }],
   },
 ];
@@ -80,6 +101,7 @@ async function main() {
           roleIds.set(r.name, res.rows[0].id);
         }
 
+        let ownerId: string | undefined;
         for (const p of t.people) {
           const user = await client.query<{ id: string }>(
             `INSERT INTO users (email, name, status, updated_at)
@@ -88,12 +110,25 @@ async function main() {
              RETURNING id`,
             [p.email.toLowerCase(), p.name],
           );
+          ownerId ??= user.rows[0].id;
           await client.query(
             `INSERT INTO memberships (tenant_id, user_id, role_id, status, joined_at, updated_at)
              VALUES ($1, $2, $3, 'ACTIVE', now(), now())
              ON CONFLICT (tenant_id, user_id) DO UPDATE SET role_id = EXCLUDED.role_id, updated_at = now()`,
             [tenantId, user.rows[0].id, roleIds.get(p.role)],
           );
+        }
+
+        // Demo contacts, only for an organization that has none yet (keeps re-runs idempotent).
+        const existing = await client.query(`SELECT 1 FROM crm_contacts LIMIT 1`);
+        if (existing.rowCount === 0) {
+          for (const [name, title, company, segment, stage, arr] of t.contacts) {
+            await client.query(
+              `INSERT INTO crm_contacts (tenant_id, name, title, company, segment, stage, arr, owner_id, updated_at)
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, now())`,
+              [tenantId, name, title, company, segment, stage, arr, ownerId],
+            );
+          }
         }
 
         await client.query(

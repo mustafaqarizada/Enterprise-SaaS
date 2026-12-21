@@ -124,3 +124,39 @@ export interface PermissionInfo {
   group: string;
   label: string;
 }
+
+export type CrmSegment = 'ENTERPRISE' | 'LEAD' | 'PARTNER' | 'AT_RISK';
+
+export interface CrmContact {
+  id: string;
+  name: string;
+  title: string;
+  company: string;
+  email: string;
+  phone: string;
+  segment: CrmSegment;
+  stage: string;
+  /** Annual recurring revenue, whole US dollars. */
+  arr: number;
+  ownerId: string | null;
+  ownerName: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CrmNote {
+  id: string;
+  body: string;
+  authorName: string | null;
+  createdAt: string;
+}
+
+export interface CrmContactDetail extends CrmContact {
+  notes: CrmNote[];
+}
+
+export interface CrmSummary {
+  contacts: number;
+  totalArr: number;
+  bySegment: Record<CrmSegment, number>;
+}

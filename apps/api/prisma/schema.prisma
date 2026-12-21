@@ -46,6 +46,8 @@ model Tenant {
   auditLogs   AuditLog[]
   sessions    Session[]
   invitations Invitation[]
+  crmContacts CrmContact[]
+  crmNotes    CrmNote[]
 
   @@map("tenants")
 }
@@ -74,6 +76,8 @@ model User {
   sessions            Session[]
   mfaRecoveryCodes    MfaRecoveryCode[]
   passwordResetTokens PasswordResetToken[]
+  crmContactsOwned    CrmContact[]
+  crmNotesWritten     CrmNote[]
 
   @@map("users")
 }
@@ -209,4 +213,49 @@ model Invitation {
 
   @@index([tenantId, email])
   @@map("invitations")
+}
+
+/// A person at a customer or prospect company. Tenant-owned (row-level security).
+model CrmContact {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  name      String
+  title     String   @default("")
+  company   String
+  email     String   @default("")
+  phone     String   @default("")
+  /// ENTERPRISE | LEAD | PARTNER | AT_RISK (enforced by a CHECK constraint)
+  segment   String   @default("LEAD")
+  stage     String   @default("Discovery")
+  /// Annual recurring revenue in whole US dollars.
+  arr       Int      @default(0)
+  ownerId   String?  @map("owner_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  owner  User?     @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  notes  CrmNote[]
+
+  // Lets CrmNote reference (tenant_id, contact_id) so a note can never cross tenants.
+  @@unique([tenantId, id])
+  @@index([tenantId, segment])
+  @@index([tenantId, createdAt])
+  @@map("crm_contacts")
+}
+
+model CrmNote {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  contactId String   @map("contact_id") @db.Uuid
+  authorId  String?  @map("author_id") @db.Uuid
+  body      String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  tenant  Tenant     @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  contact CrmContact @relation(fields: [tenantId, contactId], references: [tenantId, id], onDelete: Cascade)
+  author  User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, contactId, createdAt])
+  @@map("crm_notes")
 }

@@ -12,6 +12,7 @@ import { InvitationsModule } from './invitations/invitations.module.js';
 import { MailModule } from './mail/mail.module.js';
 import { HealthController } from './health/health.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { CrmModule } from './crm/crm.module.js';
 import { OrganizationModule } from './organization/organization.module.js';
 import { RolesModule } from './roles/roles.module.js';
 import { UsersModule } from './users/users.module.js';
@@ -27,6 +28,7 @@ import { UsersModule } from './users/users.module.js';
     InvitationsModule,
     RolesModule,
     OrganizationModule,
+    CrmModule,
     UsersModule,
     AuditModule,
   ],

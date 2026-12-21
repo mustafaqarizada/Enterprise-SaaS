@@ -21,7 +21,7 @@ export const DEFAULT_ROLES = [
   {
     name: 'Auditor',
     description: 'Read-only access to security and compliance data.',
-    permissions: ['users:read', 'roles:read', 'audit:read', 'finance:read'],
+    permissions: ['users:read', 'roles:read', 'audit:read', 'finance:read', 'crm:read'],
   },
   {
     name: 'Member',
@@ -30,8 +30,10 @@ export const DEFAULT_ROLES = [
   },
 ] as const;
 
+/** "x:write" also lets you read x, so roles that can edit never need a separate read grant. */
 export function hasPermission(granted: readonly string[], required: string): boolean {
-  return granted.includes('*') || granted.includes(required);
+  if (granted.includes('*') || granted.includes(required)) return true;
+  return required.endsWith(':read') && granted.includes(`${required.slice(0, -5)}:write`);
 }
 
 /** True when someone holding `actor` may hand out or manage a role holding `target` (never more than they have). */
@@ -49,6 +51,7 @@ export const PERMISSION_CATALOG = [
   { key: 'settings:write', group: 'Settings', label: 'Change organization settings' },
   { key: 'finance:read', group: 'Finance', label: 'View finance data' },
   { key: 'projects:write', group: 'Projects', label: 'Create and edit projects' },
+  { key: 'crm:read', group: 'CRM', label: 'View CRM records' },
   { key: 'crm:write', group: 'CRM', label: 'Create and edit CRM records' },
 ] as const;
 
