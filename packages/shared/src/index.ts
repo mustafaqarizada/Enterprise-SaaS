@@ -193,3 +193,40 @@ export interface ProjectTask {
 export interface ProjectDetail extends ProjectSummary {
   tasks: ProjectTask[];
 }
+
+export type InvoiceStatus = 'DRAFT' | 'SENT' | 'PAID' | 'VOID';
+export type ExpenseCategory = 'SOFTWARE' | 'TRAVEL' | 'PAYROLL' | 'MARKETING' | 'OFFICE' | 'OTHER';
+
+export interface Invoice {
+  id: string;
+  number: string;
+  customer: string;
+  description: string;
+  /** Whole US cents. */
+  amountCents: number;
+  status: InvoiceStatus;
+  /** Calendar dates, YYYY-MM-DD. */
+  issuedOn: string;
+  dueOn: string;
+  paidOn: string | null;
+  /** Derived: sent, unpaid and past its due date. */
+  overdue: boolean;
+}
+
+export interface Expense {
+  id: string;
+  description: string;
+  vendor: string;
+  category: ExpenseCategory;
+  amountCents: number;
+  spentOn: string;
+}
+
+export interface FinanceSummary {
+  paidCents: number;
+  outstandingCents: number;
+  overdueCents: number;
+  expensesCents: number;
+  /** Paid revenue minus expenses. Can be negative. */
+  netCents: number;
+}

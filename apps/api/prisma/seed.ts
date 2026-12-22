@@ -155,6 +155,38 @@ async function main() {
           }
         }
 
+        // Demo money, only for an organization that has none yet.
+        const hasInvoice = await client.query(`SELECT 1 FROM invoices LIMIT 1`);
+        if (hasInvoice.rowCount === 0 && t.contacts.length > 0) {
+          const demoInvoices: [string, string, number, string, number, number | null][] = [
+            // number, customer, cents, status, issued N days ago, paid N days ago
+            ['INV-0001', 'OmniRetail Direct', 4200000, 'PAID', 70, 50],
+            ['INV-0002', 'HyperScale Cloud', 3100000, 'SENT', 45, null],
+            ['INV-0003', 'Vanguard Bio Labs', 1850000, 'SENT', 10, null],
+            ['INV-0004', 'Northwind Health', 920000, 'DRAFT', 2, null],
+          ];
+          for (const [number, customer, cents, status, issuedAgo, paidAgo] of demoInvoices) {
+            await client.query(
+              `INSERT INTO invoices (tenant_id, number, customer, amount_cents, status, issued_on, due_on, paid_on, updated_at)
+               VALUES ($1, $2, $3, $4, $5, current_date - $6::int, current_date - $6::int + 30,
+                       CASE WHEN $7::int IS NULL THEN NULL ELSE current_date - $7::int END, now())`,
+              [tenantId, number, customer, cents, status, issuedAgo, paidAgo],
+            );
+          }
+          const demoExpenses: [string, string, string, number, number][] = [
+            ['Cloud hosting', 'AWS', 'SOFTWARE', 640000, 12],
+            ['Team offsite', 'Lakeside Hotel', 'TRAVEL', 1150000, 30],
+            ['Conference booth', 'DevSummit', 'MARKETING', 480000, 21],
+          ];
+          for (const [description, vendor, category, cents, ago] of demoExpenses) {
+            await client.query(
+              `INSERT INTO expenses (tenant_id, description, vendor, category, amount_cents, spent_on, updated_at)
+               VALUES ($1, $2, $3, $4, $5, current_date - $6::int, now())`,
+              [tenantId, description, vendor, category, cents, ago],
+            );
+          }
+        }
+
         await client.query(
           `INSERT INTO audit_logs (tenant_id, action, entity_type, entity_id, metadata)
            VALUES ($1, 'tenant.seeded', 'tenant', $2, '{"source":"seed"}')`,

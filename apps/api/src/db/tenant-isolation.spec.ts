@@ -180,6 +180,8 @@ describe.skipIf(!adminUrl)('tenant isolation (row-level security)', () => {
       'crm_notes',
       'projects',
       'tasks',
+      'invoices',
+      'expenses',
     ]) {
       const { rows } = await app.query(`SELECT count(*)::int AS n FROM ${table}`);
       expect(rows[0].n, table).toBe(0);
