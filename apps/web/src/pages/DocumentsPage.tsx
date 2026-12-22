@@ -1,667 +1,508 @@
-import React, { useMemo, useState } from 'react';
-import {
-  FolderLock,
-  ShieldCheck,
-  Upload,
-  Search,
-  LayoutGrid,
-  List,
-  Lock,
-  Copy,
-  CheckCircle2,
-  Download,
-  FileText,
-} from 'lucide-react';
-import { ToastType } from '../types';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ChevronLeft, ChevronRight, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import type {
+  DocumentCategory,
+  DocumentDetail,
+  DocumentStatus,
+  DocumentSummary,
+} from '@nexus/shared';
+import { useSession } from '../auth/AuthProvider';
+import { useCan } from '../auth/useCan';
+import { FormError, SubmitButton, TextField, describeError } from '../auth/formParts';
+import { EmptyPanel, ErrorPanel, LoadingRows } from '../components/ui/QueryStates';
 import { ModalShell } from '../components/ui/SharedPrimitives';
+import {
+  DOCUMENT_CATEGORIES,
+  DOCUMENT_STATUSES,
+  MAX_BODY,
+  documentsApi,
+} from '../lib/documentsApi';
+import type { DocumentInput } from '../lib/documentsApi';
+import type { ToastType } from '../types';
 
-interface VaultAsset {
-  id: string;
-  filename: string;
-  folder: string;
-  format: 'PDF' | 'XLSX' | 'DWG' | 'DOCX' | 'JSON';
-  version: string;
-  size: string;
-  date: string;
-  sha256: string;
-  certAuthority: string;
-  signer: string;
-  wormLocked: boolean;
-  status: 'Executed' | 'WORM Locked' | 'In Review';
-  summary: string;
-}
+type Toast = (message: string, type?: ToastType) => void;
+const PAGE_SIZE = 20;
 
-const INITIAL_ASSETS: VaultAsset[] = [
-  {
-    id: 'doc-1',
-    filename: 'Enterprise Master Services Agreement 2025 - Weyland-Yutani.pdf',
-    folder: 'Enterprise Contracts & MSAs',
-    format: 'PDF',
-    version: 'v3.4',
-    size: '4.2 MB',
-    date: 'Jan 18, 2025',
-    sha256: 'sha256:4a8f90bd1928374e6f9104dcba0182471',
-    certAuthority: 'DigiCert Global Root G2',
-    signer: 'Elena Rostova (CLO)',
-    wormLocked: true,
-    status: 'Executed',
-    summary:
-      'Multi-tenant software licensing SLA and global cross-border IP indemnification clauses.',
-  },
-  {
-    id: 'doc-2',
-    filename: 'SOC 2 Type II Final Report 2024.pdf',
-    folder: 'Auditor Packs & SOC2 Workpapers',
-    format: 'PDF',
-    version: 'v1.0',
-    size: '18.9 MB',
-    date: 'Dec 30, 2024',
-    sha256: 'sha256:8c7b41e881210ba47a9d03221e09dfa99',
-    certAuthority: 'PwC Cyber Trust CA',
-    signer: 'Marcus Vance (CCO)',
-    wormLocked: true,
-    status: 'WORM Locked',
-    summary:
-      'Independent service auditor report on Security, Availability, and Confidentiality controls.',
-  },
-  {
-    id: 'doc-3',
-    filename: 'Q3 Financial Statement & 10-Q Annex.xlsx',
-    folder: 'Board Decks & Financial Models',
-    format: 'XLSX',
-    version: 'v2.1',
-    size: '7.1 MB',
-    date: 'Nov 12, 2024',
-    sha256: 'sha256:10e9f0293da2774a819bce321019df01',
-    certAuthority: 'Kantara Identity Assurance CA',
-    signer: 'Julian Croft (VP Finance)',
-    wormLocked: false,
-    status: 'In Review',
-    summary:
-      'Quarterly balance sheet, income statements, operating margin breakdowns, and compliance notes.',
-  },
-  {
-    id: 'doc-4',
-    filename: 'Product Architecture Blueprints v4.2.dwg',
-    folder: 'Engineering Schemas & APIs',
-    format: 'DWG',
-    version: 'v4.2',
-    size: '124.5 MB',
-    date: 'Feb 01, 2025',
-    sha256: 'sha256:99ff301ae45091bd12048f88764aee991',
-    certAuthority: 'Enterprise Hardware HSM Token',
-    signer: 'Sarah Jenkins (Sys Admin)',
-    wormLocked: true,
-    status: 'Executed',
-    summary:
-      'Microservices schematic, zero-trust perimeter network diagrams, and cross-region replication routes.',
-  },
-  {
-    id: 'doc-5',
-    filename: 'GDPR Standard Contractual Clauses & DPA - Acme.docx',
-    folder: 'Enterprise Contracts & MSAs',
-    format: 'DOCX',
-    version: 'v2.0',
-    size: '2.8 MB',
-    date: 'Jan 24, 2025',
-    sha256: 'sha256:7f19c204ab8819e2094a7180c228e910',
-    certAuthority: 'GlobalSign EU Qualified CA',
-    signer: 'Claire Lefebvre (DPO)',
-    wormLocked: true,
-    status: 'WORM Locked',
-    summary: 'EU Data Processing Addendum aligned with Schrems II and EU-Central-1 data residency.',
-  },
-];
+const fieldClass =
+  'w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md outline-none focus:border-primary focus:ring-2 focus:ring-primary/25';
+const STATUS_STYLE: Record<DocumentStatus, string> = {
+  DRAFT: 'bg-amber-100 text-amber-800',
+  PUBLISHED: 'bg-emerald-100 text-emerald-800',
+  ARCHIVED: 'bg-surface-container text-on-surface-variant',
+};
+const label = <T extends string>(list: { value: T; label: string }[], v: T) =>
+  list.find((x) => x.value === v)?.label ?? v;
+const when = (iso: string) =>
+  new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
-const FOLDERS = [
-  { name: 'All Documents', count: '18.4k' },
-  { name: 'Enterprise Contracts & MSAs', count: '482' },
-  { name: 'Auditor Packs & SOC2 Workpapers', count: '1.2k' },
-  { name: 'Engineering Schemas & APIs', count: '6,310' },
-  { name: 'Board Decks & Financial Models', count: '294' },
-];
+export function DocumentsPage({ onShowToast }: { onShowToast: Toast }) {
+  const session = useSession();
+  const canRead = useCan('documents:read');
+  const canWrite = useCan('documents:write');
+  const qc = useQueryClient();
+  const tenantKey = session.activeTenantId;
 
-export function DocumentsPage({
-  onShowToast,
-}: {
-  onShowToast: (msg: string, type?: ToastType) => void;
-}) {
-  const [assets, setAssets] = useState<VaultAsset[]>(INITIAL_ASSETS);
-  const [activeFolder, setActiveFolder] = useState('All Documents');
-  const [formatChip, setFormatChip] = useState('All');
-  const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
   const [search, setSearch] = useState('');
-  const [verifyingAsset, setVerifyingAsset] = useState<VaultAsset | null>(null);
-  const [uploadOpen, setUploadOpen] = useState(false);
-  const [exportOpen, setExportOpen] = useState(false);
-  const [uploadName, setUploadName] = useState('');
+  const [category, setCategory] = useState('');
+  const [status, setStatus] = useState('');
+  const [offset, setOffset] = useState(0);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [form, setForm] = useState<{ editing: DocumentDetail | null } | null>(null);
+  const [deleting, setDeleting] = useState<DocumentSummary | null>(null);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return assets.filter((a) => {
-      if (activeFolder !== 'All Documents' && a.folder !== activeFolder) return false;
-      if (formatChip === 'WORM' && !a.wormLocked) return false;
-      if (formatChip !== 'All' && formatChip !== 'WORM' && a.format !== formatChip) return false;
-      if (q && !a.filename.toLowerCase().includes(q) && !a.signer.toLowerCase().includes(q))
-        return false;
-      return true;
-    });
-  }, [assets, activeFolder, formatChip, search]);
-
-  const handleCopyHash = (hash: string) => {
-    navigator.clipboard?.writeText(hash).catch(() => {});
-    onShowToast('SHA-256 cryptographic digest copied', 'success');
+  const list = useQuery({
+    queryKey: ['documents', tenantKey, 'list', search, category, status, offset],
+    queryFn: () => documentsApi.list({ search, category, status, limit: PAGE_SIZE, offset }),
+    placeholderData: keepPreviousData,
+    enabled: canRead,
+  });
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ['documents', tenantKey] });
+    void qc.invalidateQueries({ queryKey: ['audit'] });
   };
+  const remove = useMutation({
+    mutationFn: (id: string) => documentsApi.remove(id),
+    onSuccess: (_d, id) => {
+      onShowToast('Document deleted', 'success');
+      if (openId === id) setOpenId(null);
+      setDeleting(null);
+      refresh();
+    },
+    onError: (err) => onShowToast(describeError(err).message, 'error'),
+  });
 
-  const handleUpload = (e: React.FormEvent) => {
-    e.preventDefault();
-    const fname = uploadName.trim() || 'Zero_Trust_Security_Addendum_2025.pdf';
-    const created: VaultAsset = {
-      id: `doc-${Date.now()}`,
-      filename: fname,
-      folder: activeFolder === 'All Documents' ? 'Enterprise Contracts & MSAs' : activeFolder,
-      format: 'PDF',
-      version: 'v1.0',
-      size: '3.6 MB',
-      date: 'Just now',
-      sha256: `sha256:${Math.random().toString(16).slice(2, 18)}91a04f`,
-      certAuthority: 'Enterprise Hardware HSM Token',
-      signer: 'Sarah Jenkins (Super Admin)',
-      wormLocked: true,
-      status: 'WORM Locked',
-      summary: 'Cryptographically notarized and sealed with SEC 17a-4 WORM object retention.',
-    };
-    setAssets((prev) => [created, ...prev]);
-    setUploadName('');
-    setUploadOpen(false);
-    onShowToast(`Attested & sealed ${created.filename} into Vault`, 'success');
-  };
+  if (!canRead) {
+    return (
+      <div className="space-y-2">
+        <h1 className="text-headline-lg font-semibold">Documents</h1>
+        <p role="alert" className="text-body-md text-on-surface-variant">
+          You need the documents:read permission to see this page.
+        </p>
+      </div>
+    );
+  }
+
+  const items = list.data?.items ?? [];
+  const total = list.data?.total ?? 0;
 
   return (
     <div className="space-y-space-lg">
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-headline-lg text-on-surface font-semibold">
-              Documents &amp; Digital Asset Repository
-            </h1>
-            <span className="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed text-micro-badge">
-              Module 09 · Attestation Engine
-            </span>
-            <span className="font-mono-data text-[11px] text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
-              Vault ID: VLT-SEC-0994
-            </span>
-          </div>
+          <h1 className="text-headline-lg font-semibold">Documents</h1>
           <p className="text-body-sm text-on-surface-variant mt-1">
-            SEC 17a-4 cryptographic WORM storage, PKCS#7 detached signatures, and RFC 3161
-            notarization.
+            Policies, contracts, reports and notes your team can find in one place. Text documents
+            for now; file uploads come with cloud storage.
           </p>
         </div>
-
-        <div className="flex items-center gap-2">
+        {canWrite ? (
           <button
             type="button"
-            onClick={() => setExportOpen(true)}
-            className="h-9 px-3.5 rounded-xl bg-surface-container-lowest border border-surface-container text-on-surface hover:bg-surface-container-low text-label-sm font-medium flex items-center gap-1.5 cursor-pointer"
+            onClick={() => setForm({ editing: null })}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-primary text-on-primary px-4 py-2.5 text-label-md font-semibold hover:opacity-90 cursor-pointer"
           >
-            <ShieldCheck className="w-4 h-4 text-primary" /> Generate Compliance Export
+            <Plus className="w-4 h-4" aria-hidden="true" /> New document
           </button>
-          <button
-            type="button"
-            onClick={() => setUploadOpen(true)}
-            className="h-9 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary text-label-sm font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
-          >
-            <Upload className="w-3.5 h-3.5" /> Upload Document
-          </button>
-        </div>
+        ) : null}
       </div>
 
-      {/* 4 KPIs */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
-        {[
-          {
-            label: 'Total Managed Assets',
-            val: '18,420 / 48.6 TB',
-            sub: 'Replicated across 3 availability zones',
-          },
-          {
-            label: 'Pending Legal & C-Level',
-            val: '14 contracts',
-            sub: 'Awaiting HSM countersignature',
-          },
-          {
-            label: 'Cryptographic WORM Locked',
-            val: '6,190 assets',
-            sub: 'SEC Rule 17a-4 Immutable Compliance',
-          },
-          {
-            label: 'Storage Quota Consumed',
-            val: '68% of 75 TB',
-            sub: 'Auto-tiering archival active',
-          },
-        ].map((k) => (
-          <div
-            key={k.label}
-            className="bg-surface-container-lowest rounded-xl p-space-md shadow-xs border border-surface-container/70"
-          >
-            <span className="text-label-sm text-on-surface-variant font-medium">{k.label}</span>
-            <div className="text-headline-md font-bold text-on-surface mt-1 tabular-nums">
-              {k.val}
-            </div>
-            <div className="text-body-sm text-on-surface-variant mt-0.5">{k.sub}</div>
-          </div>
-        ))}
-      </section>
-
-      {/* 3/9 Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
-        {/* Left 3 Cols: Vault Folders + KMS Card */}
-        <div className="lg:col-span-3 space-y-space-md">
-          <div className="bg-surface-container-lowest rounded-xl p-3 shadow-xs border border-surface-container/70 space-y-1">
-            <div className="px-2 py-1.5 text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">
-              Vault Structure
-            </div>
-            {FOLDERS.map((f) => (
-              <button
-                key={f.name}
-                type="button"
-                onClick={() => setActiveFolder(f.name)}
-                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left text-label-sm transition-colors cursor-pointer ${
-                  activeFolder === f.name
-                    ? 'bg-primary-fixed/60 text-on-primary-fixed font-semibold'
-                    : 'text-on-surface hover:bg-surface-container-low'
-                }`}
-              >
-                <span className="truncate">{f.name}</span>
-                <span className="font-mono-data text-[11px] text-on-surface-variant shrink-0">
-                  {f.count}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="bg-surface-container-lowest rounded-xl p-4 shadow-xs border border-surface-container/70 space-y-2">
-            <div className="flex items-center gap-2">
-              <FolderLock className="w-4 h-4 text-primary" />
-              <span className="text-label-md font-semibold text-on-surface">
-                Cryptographic Vault Status
-              </span>
-            </div>
-            <div className="p-2.5 rounded-lg bg-surface-container-low font-mono-data text-[11px] space-y-1">
-              <div className="flex justify-between">
-                <span className="text-on-surface-variant">HSM Module</span>
-                <span className="text-on-surface font-semibold">HSM-KMS-US-01</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-on-surface-variant">Root Fingerprint</span>
-                <span className="text-primary font-semibold">0x9df8...2a11</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right 9 Cols */}
-        <div className="lg:col-span-9 space-y-3">
-          {/* Toolbar */}
-          <div className="bg-surface-container-lowest rounded-xl p-3 shadow-xs border border-surface-container/70 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 text-on-surface-variant absolute left-3 top-2.5" />
-              <input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search filenames, SHA-256 digests, or signers..."
-                className="w-full h-9 pl-9 pr-3 rounded-lg bg-surface-container-low text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              {[
-                { id: 'All', label: 'All Formats' },
-                { id: 'PDF', label: 'PDF' },
-                { id: 'DOCX', label: 'Word (DOCX)' },
-                { id: 'XLSX', label: 'Excel' },
-                { id: 'WORM', label: 'WORM Locked Only' },
-              ].map((chip) => (
-                <button
-                  key={chip.id}
-                  type="button"
-                  onClick={() => setFormatChip(chip.id)}
-                  className={`px-2.5 py-1 rounded-lg text-label-sm font-medium cursor-pointer ${
-                    formatChip === chip.id
-                      ? 'bg-primary text-on-primary'
-                      : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface'
-                  }`}
-                >
-                  {chip.label}
-                </button>
-              ))}
-              <div className="inline-flex p-0.5 rounded-lg bg-surface-container-low ml-1">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('table')}
-                  className={`p-1.5 rounded-md cursor-pointer ${
-                    viewMode === 'table'
-                      ? 'bg-surface-container-lowest text-primary shadow-2xs'
-                      : 'text-on-surface-variant'
-                  }`}
-                  title="Table View"
-                >
-                  <List className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  className={`p-1.5 rounded-md cursor-pointer ${
-                    viewMode === 'grid'
-                      ? 'bg-surface-container-lowest text-primary shadow-2xs'
-                      : 'text-on-surface-variant'
-                  }`}
-                  title="Grid View"
-                >
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {viewMode === 'table' ? (
-            <div className="bg-surface-container-lowest rounded-xl shadow-xs border border-surface-container/70 overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead>
-                    <tr className="bg-surface-container-low text-label-sm text-on-surface-variant border-b border-surface-container">
-                      <th className="py-2.5 px-4">Asset Filename</th>
-                      <th className="py-2.5 px-3">SHA-256 Digest</th>
-                      <th className="py-2.5 px-3">Signer</th>
-                      <th className="py-2.5 px-3">Status</th>
-                      <th className="py-2.5 px-4 text-right">Attestation</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-surface-container-low">
-                    {filtered.map((doc) => (
-                      <tr key={doc.id} className="hover:bg-surface-container-low/60">
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0">
-                              <FileText className="w-4 h-4" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="text-label-md font-semibold text-on-surface truncate max-w-xs">
-                                {doc.filename}
-                              </div>
-                              <div className="font-mono-data text-[11px] text-on-surface-variant">
-                                {doc.version} · {doc.size} · {doc.date}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3 px-3">
-                          <div className="flex items-center gap-1.5 font-mono-data text-[11px] text-primary">
-                            <span className="truncate max-w-[140px]">{doc.sha256}</span>
-                            <button
-                              type="button"
-                              onClick={() => handleCopyHash(doc.sha256)}
-                              className="p-1 rounded hover:bg-surface-container text-on-surface-variant cursor-pointer"
-                              title="Copy SHA-256"
-                            >
-                              <Copy className="w-3 h-3" />
-                            </button>
-                          </div>
-                        </td>
-                        <td className="py-3 px-3 text-body-sm text-on-surface">{doc.signer}</td>
-                        <td className="py-3 px-3">
-                          <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-micro-badge ${
-                              doc.status === 'Executed'
-                                ? 'bg-emerald-50 text-emerald-800'
-                                : doc.status === 'WORM Locked'
-                                  ? 'bg-secondary-fixed text-on-secondary-fixed'
-                                  : 'bg-amber-50 text-amber-800'
-                            }`}
-                          >
-                            {doc.wormLocked && <Lock className="w-3 h-3" />}
-                            {doc.status}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 text-right">
-                          <button
-                            type="button"
-                            onClick={() => setVerifyingAsset(doc)}
-                            className="px-2.5 py-1 rounded-lg bg-primary-fixed/60 hover:bg-primary text-on-primary-fixed hover:text-on-primary text-label-sm font-semibold transition-colors cursor-pointer"
-                          >
-                            Verify Integrity
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-              {filtered.map((doc) => (
-                <div
-                  key={doc.id}
-                  className="p-space-lg rounded-xl bg-surface-container-lowest shadow-xs border border-surface-container/70 flex flex-col justify-between space-y-3"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded bg-surface-container font-mono-data text-[11px] font-semibold">
-                        {doc.version} · {doc.size}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-micro-badge">
-                        {doc.status}
-                      </span>
-                    </div>
-                    <h3 className="text-headline-sm font-semibold text-on-surface line-clamp-1">
-                      {doc.filename}
-                    </h3>
-                    <p className="text-body-sm text-on-surface-variant line-clamp-2">
-                      {doc.summary}
-                    </p>
-                    <div className="p-2.5 rounded-lg bg-surface-container-low font-mono-data text-[11px] space-y-1">
-                      <div className="flex justify-between">
-                        <span className="text-on-surface-variant">SHA-256</span>
-                        <span className="text-primary font-semibold truncate max-w-[160px]">
-                          {doc.sha256}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-on-surface-variant">Signer</span>
-                        <span className="text-on-surface">{doc.signer}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex justify-end">
-                    <button
-                      type="button"
-                      onClick={() => setVerifyingAsset(doc)}
-                      className="text-primary hover:underline text-label-md font-semibold cursor-pointer"
-                    >
-                      Verify Integrity →
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Cryptographic Verifier Modal */}
-      <ModalShell
-        open={Boolean(verifyingAsset)}
-        onClose={() => setVerifyingAsset(null)}
-        title="Cryptographic Attestation & Integrity"
-        subtitle="Detached digital signature analysis, cryptographic notarization certificate, and hash matching."
+      <section
+        aria-label="Documents list"
+        className="bg-surface-container-lowest border border-surface-container rounded-2xl overflow-hidden"
       >
-        {verifyingAsset && (
-          <div className="space-y-4">
-            <div className="p-4 rounded-xl bg-emerald-50 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-7 h-7 text-emerald-700 shrink-0" />
-                <div>
-                  <h4 className="text-label-md font-semibold text-emerald-900">
-                    Cryptographic Attestation Succeeded
-                  </h4>
-                  <p className="text-micro-badge text-emerald-800">
-                    Zero bits altered since initial cryptographic notarization timestamp
-                  </p>
-                </div>
-              </div>
-              <span className="px-2 py-1 rounded bg-emerald-700/10 text-emerald-900 font-mono-data font-bold">
-                BIT-PERFECT
-              </span>
-            </div>
+        <div className="flex flex-col sm:flex-row gap-2 p-3 border-b border-surface-container">
+          <label className="relative flex-1">
+            <span className="sr-only">Search documents</span>
+            <Search
+              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setOffset(0);
+              }}
+              placeholder="Search by title"
+              className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest pl-9 pr-3 py-2 text-body-md outline-none focus:border-primary"
+            />
+          </label>
+          <label>
+            <span className="sr-only">Filter by category</span>
+            <select
+              value={category}
+              onChange={(e) => {
+                setCategory(e.target.value);
+                setOffset(0);
+              }}
+              className={fieldClass + ' !py-2'}
+            >
+              <option value="">All categories</option>
+              {DOCUMENT_CATEGORIES.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span className="sr-only">Filter by status</span>
+            <select
+              value={status}
+              onChange={(e) => {
+                setStatus(e.target.value);
+                setOffset(0);
+              }}
+              className={fieldClass + ' !py-2'}
+            >
+              <option value="">Active documents</option>
+              {DOCUMENT_STATUSES.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label} only
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
 
-            <div className="p-3 rounded-lg bg-surface-container-low space-y-1">
-              <span className="text-label-sm uppercase tracking-wider text-on-surface-variant">
-                Asset Target
-              </span>
-              <p className="font-mono-data font-semibold text-on-surface">
-                {verifyingAsset.filename}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="p-3 rounded-lg bg-surface-container-low space-y-1">
-                <span className="text-label-sm uppercase tracking-wider text-on-surface-variant">
-                  Calculated SHA-256 Digest
-                </span>
-                <p className="font-mono-data text-primary break-all">{verifyingAsset.sha256}</p>
-              </div>
-              <div className="p-3 rounded-lg bg-surface-container-low space-y-1">
-                <span className="text-label-sm uppercase tracking-wider text-on-surface-variant">
-                  RFC 3161 Timestamp Proof
-                </span>
-                <p className="font-mono-data text-on-surface">
-                  2025-01-18T14:32:09.112Z (Stratum-1)
-                </p>
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-lg bg-surface-container-low space-y-1.5 border-l-2 border-primary">
-              <div className="flex justify-between font-mono-data">
-                <span className="font-semibold text-on-surface">
-                  {verifyingAsset.certAuthority}
-                </span>
-                <span className="text-primary">Valid (RSA-4096 / SHA-256)</span>
-              </div>
-              <div className="flex justify-between font-mono-data text-on-surface-variant">
-                <span>Signer: {verifyingAsset.signer}</span>
-                <span>OCSP: Good (Live)</span>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setVerifyingAsset(null)}
-                className="px-4 py-2 rounded-xl bg-surface-container text-on-surface text-label-md cursor-pointer"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  onShowToast(
-                    `Downloaded signed PKCS#7 receipt for ${verifyingAsset.filename}`,
-                    'success',
-                  );
-                  setVerifyingAsset(null);
-                }}
-                className="px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-semibold flex items-center gap-1.5 cursor-pointer"
-              >
-                <Download className="w-4 h-4" /> Download Audit Receipt
-              </button>
-            </div>
+        {list.isPending ? (
+          <LoadingRows />
+        ) : list.isError ? (
+          <ErrorPanel message={describeError(list.error).message} onRetry={() => list.refetch()} />
+        ) : items.length === 0 ? (
+          <EmptyPanel
+            title={search || category || status ? 'No matching documents' : 'No documents yet'}
+          >
+            {canWrite && !search && !category && !status ? 'Write your first document.' : null}
+          </EmptyPanel>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr className="bg-surface-container-low text-label-sm text-on-surface-variant">
+                  <th scope="col" className="px-4 py-2.5 font-medium">
+                    Title
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-medium hidden md:table-cell">
+                    Category
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">
+                    Status
+                  </th>
+                  <th scope="col" className="px-4 py-2.5 font-medium hidden md:table-cell">
+                    Updated
+                  </th>
+                  {canWrite ? (
+                    <th scope="col" className="px-4 py-2.5 font-medium text-right">
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  ) : null}
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((d) => (
+                  <tr key={d.id} className="border-t border-surface-container">
+                    <td className="px-4 py-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenId(d.id)}
+                        className="text-left cursor-pointer"
+                      >
+                        <span className="block text-body-md font-semibold hover:underline">
+                          {d.title}
+                        </span>
+                        <span className="block text-label-sm text-on-surface-variant">
+                          {d.authorName ?? 'Former member'}
+                        </span>
+                      </button>
+                    </td>
+                    <td className="px-4 py-2.5 hidden md:table-cell text-body-sm">
+                      {label(DOCUMENT_CATEGORIES, d.category)}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-label-sm font-semibold ${STATUS_STYLE[d.status]}`}
+                      >
+                        {label(DOCUMENT_STATUSES, d.status)}
+                      </span>
+                    </td>
+                    <td className="px-4 py-2.5 hidden md:table-cell text-body-sm">
+                      {when(d.updatedAt)}
+                    </td>
+                    {canWrite ? (
+                      <td className="px-4 py-2.5 text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          aria-label={`Delete ${d.title}`}
+                          onClick={() => setDeleting(d)}
+                          className="p-2 rounded-lg hover:bg-error-container text-error cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </td>
+                    ) : null}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
-      </ModalShell>
 
-      {/* Upload Modal */}
-      <ModalShell
-        open={uploadOpen}
-        onClose={() => setUploadOpen(false)}
-        title="Secure Ingestion & Attestation"
-        subtitle="Asset will be hashed (SHA-256) and sealed with SEC 17a-4 WORM retention."
-        maxWidth="max-w-lg"
-      >
-        <form onSubmit={handleUpload} className="space-y-4">
-          <div>
-            <label className="text-label-sm font-semibold text-on-surface block mb-1">
-              Document Filename
-            </label>
-            <input
-              value={uploadName}
-              onChange={(e) => setUploadName(e.target.value)}
-              placeholder="e.g., ISO_27001_Surveillance_Audit_2025.pdf"
-              className="w-full h-9 px-3 rounded-lg bg-surface-container-low border border-surface-container text-body-sm"
-            />
-          </div>
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setUploadOpen(false)}
-              className="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-label-sm cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-sm font-semibold cursor-pointer"
-            >
-              Start Attested Ingestion
-            </button>
-          </div>
-        </form>
-      </ModalShell>
+        {total > PAGE_SIZE ? (
+          <nav
+            aria-label="Pagination"
+            className="flex items-center justify-between p-3 border-t border-surface-container text-label-md"
+          >
+            <span>
+              {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} of {total}
+            </span>
+            <span className="flex gap-1">
+              <button
+                type="button"
+                aria-label="Previous page"
+                disabled={offset === 0}
+                onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
+                className="p-1.5 rounded-lg hover:bg-surface-container disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next page"
+                disabled={offset + PAGE_SIZE >= total}
+                onClick={() => setOffset(offset + PAGE_SIZE)}
+                className="p-1.5 rounded-lg hover:bg-surface-container disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </span>
+          </nav>
+        ) : null}
+      </section>
 
-      {/* Compliance Export Modal */}
+      <DocumentReader
+        id={openId}
+        tenantKey={tenantKey}
+        canWrite={canWrite}
+        onClose={() => setOpenId(null)}
+        onEdit={(doc) => {
+          setOpenId(null);
+          setForm({ editing: doc });
+        }}
+      />
+
+      <DocumentForm
+        key={form?.editing?.id ?? 'new'}
+        state={form}
+        onClose={() => setForm(null)}
+        onSaved={(doc, created) => {
+          setForm(null);
+          onShowToast(created ? 'Document created' : 'Document saved', 'success');
+          void qc.invalidateQueries({ queryKey: ['documents', tenantKey, 'detail', doc.id] });
+          refresh();
+        }}
+      />
+
       <ModalShell
-        open={exportOpen}
-        onClose={() => setExportOpen(false)}
-        title="Generate Compliance Export"
-        subtitle="Compile zero-knowledge cryptographic proof bundle for SEC / FINRA / SOC2."
+        open={!!deleting}
+        onClose={() => setDeleting(null)}
+        title="Delete document?"
+        subtitle={`${deleting?.title ?? ''} will be permanently deleted. To keep it but hide it, archive it instead.`}
         maxWidth="max-w-md"
       >
-        <div className="space-y-4">
-          <div className="p-3 bg-surface-container-low rounded-xl font-mono-data text-body-sm space-y-1">
-            <div className="flex justify-between">
-              <span>Target Bundle</span>
-              <span className="font-bold">ALL_DOCS_Q4_2024.zip</span>
-            </div>
-            <div className="flex justify-between text-on-surface-variant">
-              <span>Merkle Proof Tree</span>
-              <span>1.4 MB (6,190 WORM hashes)</span>
-            </div>
-          </div>
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setExportOpen(false)}
-              className="px-4 py-2 rounded-lg bg-surface-container text-on-surface text-label-sm cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onShowToast(
-                  'Compiled & exported Auditor Compliance Pack (ALL_DOCS_Q4_2024.zip)',
-                  'success',
-                );
-                setExportOpen(false);
-              }}
-              className="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-sm font-semibold cursor-pointer"
-            >
-              Generate Auditor Token
-            </button>
-          </div>
+        <div className="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onClick={() => setDeleting(null)}
+            className="px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-surface-container cursor-pointer"
+          >
+            Cancel
+          </button>
+          <SubmitButton
+            type="button"
+            variant="danger"
+            busy={remove.isPending}
+            onClick={() => deleting && remove.mutate(deleting.id)}
+          >
+            Delete document
+          </SubmitButton>
         </div>
       </ModalShell>
     </div>
+  );
+}
+
+function DocumentReader({
+  id,
+  tenantKey,
+  canWrite,
+  onClose,
+  onEdit,
+}: {
+  id: string | null;
+  tenantKey: string | null;
+  canWrite: boolean;
+  onClose: () => void;
+  onEdit: (doc: DocumentDetail) => void;
+}) {
+  const q = useQuery({
+    queryKey: ['documents', tenantKey, 'detail', id],
+    queryFn: () => documentsApi.get(id as string),
+    enabled: !!id,
+  });
+  const doc = q.data;
+
+  return (
+    <ModalShell
+      open={!!id}
+      onClose={onClose}
+      title={doc?.title ?? 'Document'}
+      subtitle={
+        doc
+          ? `${label(DOCUMENT_CATEGORIES, doc.category)} · ${label(DOCUMENT_STATUSES, doc.status)} · updated ${when(doc.updatedAt)}`
+          : undefined
+      }
+      maxWidth="max-w-3xl"
+    >
+      {q.isPending ? (
+        <LoadingRows rows={4} />
+      ) : q.isError ? (
+        <ErrorPanel message={describeError(q.error).message} onRetry={() => q.refetch()} />
+      ) : (
+        <div className="space-y-4">
+          {/* Plain text only: rendered as text, never as HTML. */}
+          <div className="max-h-[60vh] overflow-y-auto whitespace-pre-wrap break-words text-body-md">
+            {doc?.body || <span className="text-on-surface-variant">This document is empty.</span>}
+          </div>
+          {canWrite && doc ? (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => onEdit(doc)}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-primary text-on-primary px-4 py-2 text-label-md font-semibold hover:opacity-90 cursor-pointer"
+              >
+                <Pencil className="w-4 h-4" aria-hidden="true" /> Edit
+              </button>
+            </div>
+          ) : null}
+        </div>
+      )}
+    </ModalShell>
+  );
+}
+
+function DocumentForm({
+  state,
+  onClose,
+  onSaved,
+}: {
+  state: { editing: DocumentDetail | null } | null;
+  onClose: () => void;
+  onSaved: (doc: DocumentDetail, created: boolean) => void;
+}) {
+  const editing = state?.editing ?? null;
+  const [values, setValues] = useState<DocumentInput>({
+    title: editing?.title ?? '',
+    category: editing?.category ?? 'NOTES',
+    status: editing?.status ?? 'DRAFT',
+    body: editing?.body ?? '',
+  });
+  const [error, setError] = useState<{ message: string; fields: Record<string, string> } | null>(
+    null,
+  );
+
+  const save = useMutation({
+    mutationFn: () =>
+      editing ? documentsApi.update(editing.id, values) : documentsApi.create(values),
+    onSuccess: (doc) => onSaved(doc, !editing),
+    onError: (err) => setError(describeError(err)),
+  });
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    save.mutate();
+  };
+
+  return (
+    <ModalShell
+      open={!!state}
+      onClose={onClose}
+      title={editing ? 'Edit document' : 'New document'}
+      maxWidth="max-w-3xl"
+    >
+      <form onSubmit={submit} className="space-y-4" noValidate>
+        {error && Object.keys(error.fields).length === 0 ? (
+          <FormError message={error.message} />
+        ) : null}
+        <TextField
+          label="Title"
+          value={values.title}
+          onChange={(e) => setValues({ ...values, title: e.target.value })}
+          error={error?.fields.title}
+          maxLength={200}
+          required
+        />
+        <div className="grid sm:grid-cols-2 gap-4">
+          <label className="block">
+            <span className="block text-label-md font-semibold mb-1.5">Category</span>
+            <select
+              value={values.category}
+              onChange={(e) =>
+                setValues({ ...values, category: e.target.value as DocumentCategory })
+              }
+              className={fieldClass}
+            >
+              {DOCUMENT_CATEGORIES.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            <span className="block text-label-md font-semibold mb-1.5">Status</span>
+            <select
+              value={values.status}
+              onChange={(e) => setValues({ ...values, status: e.target.value as DocumentStatus })}
+              className={fieldClass}
+            >
+              {DOCUMENT_STATUSES.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <label className="block">
+          <span className="block text-label-md font-semibold mb-1.5">Text</span>
+          <textarea
+            rows={12}
+            maxLength={MAX_BODY}
+            value={values.body}
+            onChange={(e) => setValues({ ...values, body: e.target.value })}
+            className={fieldClass + ' font-mono-data'}
+          />
+          <span className="block mt-1 text-label-sm text-on-surface-variant">
+            {values.body.length.toLocaleString()} / {MAX_BODY.toLocaleString()} characters
+          </span>
+        </label>
+        <div className="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-4 py-2 rounded-xl text-label-md font-semibold hover:bg-surface-container cursor-pointer"
+          >
+            Cancel
+          </button>
+          <SubmitButton busy={save.isPending} disabled={values.title.trim().length < 2}>
+            {editing ? 'Save changes' : 'Create document'}
+          </SubmitButton>
+        </div>
+      </form>
+    </ModalShell>
   );
 }

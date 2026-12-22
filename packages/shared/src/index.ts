@@ -230,3 +230,21 @@ export interface FinanceSummary {
   /** Paid revenue minus expenses. Can be negative. */
   netCents: number;
 }
+
+export type DocumentCategory = 'POLICY' | 'CONTRACT' | 'REPORT' | 'NOTES' | 'OTHER';
+export type DocumentStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+
+export interface DocumentSummary {
+  id: string;
+  title: string;
+  category: DocumentCategory;
+  status: DocumentStatus;
+  authorName: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface DocumentDetail extends DocumentSummary {
+  /** Plain text. */
+  body: string;
+}
