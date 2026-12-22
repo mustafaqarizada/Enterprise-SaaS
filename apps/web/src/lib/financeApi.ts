@@ -77,7 +77,7 @@ export const addDaysIso = (iso: string, n: number) =>
 
 /** "2027-03-31" -> "Mar 31, 2027", without time-zone shifting. */
 export const formatDay = (d: string) =>
-  new Date(`${d}T00:00:00Z`).toLocaleDateString(undefined, {
+  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
