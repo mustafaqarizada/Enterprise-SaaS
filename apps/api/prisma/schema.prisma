@@ -52,6 +52,7 @@ model Tenant {
   tasks       Task[]
   invoices    Invoice[]
   expenses    Expense[]
+  documents   Document[]
 
   @@map("tenants")
 }
@@ -83,6 +84,7 @@ model User {
   crmContactsOwned    CrmContact[]
   crmNotesWritten     CrmNote[]
   tasksAssigned       Task[]
+  documentsWritten    Document[]
 
   @@map("users")
 }
@@ -351,4 +353,27 @@ model Expense {
 
   @@index([tenantId, spentOn])
   @@map("expenses")
+}
+
+/// A written document (policy, contract, report, notes). Plain text for now; file uploads come
+/// with object storage. Tenant-owned (row-level security).
+model Document {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  title     String
+  /// POLICY | CONTRACT | REPORT | NOTES | OTHER (enforced by a CHECK constraint)
+  category  String   @default("NOTES")
+  /// DRAFT | PUBLISHED | ARCHIVED (enforced by a CHECK constraint)
+  status    String   @default("DRAFT")
+  body      String   @default("")
+  authorId  String?  @map("author_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  author User?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, status])
+  @@index([tenantId, updatedAt])
+  @@map("documents")
 }

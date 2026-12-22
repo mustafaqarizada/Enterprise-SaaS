@@ -15,6 +15,7 @@ const FILTERS = [
   { value: 'crm.', label: 'CRM' },
   { value: 'project.', label: 'Projects' },
   { value: 'finance.', label: 'Finance' },
+  { value: 'document.', label: 'Documents' },
 ];
 
 export function AuditLogsPage(_props: {

@@ -187,6 +187,38 @@ async function main() {
           }
         }
 
+        // Demo documents, only for an organization that has none yet.
+        const hasDocument = await client.query(`SELECT 1 FROM documents LIMIT 1`);
+        if (hasDocument.rowCount === 0 && t.contacts.length > 0) {
+          const demoDocs: [string, string, string, string][] = [
+            [
+              'Information security policy',
+              'POLICY',
+              'PUBLISHED',
+              'All staff must use two-factor authentication.\nAccess is granted on a least-privilege basis and reviewed every quarter.',
+            ],
+            [
+              'Master services agreement: OmniRetail Direct',
+              'CONTRACT',
+              'PUBLISHED',
+              'Draft terms for the annual renewal. Pending legal review.',
+            ],
+            [
+              'Q4 customer health report',
+              'REPORT',
+              'DRAFT',
+              'Summary of renewals and at-risk accounts.',
+            ],
+          ];
+          for (const [title, category, status, body] of demoDocs) {
+            await client.query(
+              `INSERT INTO documents (tenant_id, title, category, status, body, author_id, updated_at)
+               VALUES ($1, $2, $3, $4, $5, $6, now())`,
+              [tenantId, title, category, status, body, ownerId],
+            );
+          }
+        }
+
         await client.query(
           `INSERT INTO audit_logs (tenant_id, action, entity_type, entity_id, metadata)
            VALUES ($1, 'tenant.seeded', 'tenant', $2, '{"source":"seed"}')`,
