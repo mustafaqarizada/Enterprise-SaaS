@@ -15,6 +15,8 @@ async function bootstrap() {
   // Behind a proxy (Render, a load balancer) req.ip would be the proxy's; TRUST_PROXY = number of hops.
   const hops = config.get('TRUST_PROXY', { infer: true });
   if (hops > 0) app.set('trust proxy', hops);
+  // Documents can be long; the default JSON limit (100 KB) is too small. Field limits are in zod.
+  app.useBodyParser('json', { limit: '1mb' });
   app.use(cookieParser());
   app.use(helmet());
   app.enableCors({ origin: config.get('CORS_ORIGINS', { infer: true }), credentials: true });

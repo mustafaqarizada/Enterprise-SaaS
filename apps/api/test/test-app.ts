@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import pg from 'pg';
 import { provisionAppRole } from '../scripts/provision-roles.js';
@@ -54,8 +55,9 @@ export async function startTestApp(adminUrl: string): Promise<TestApp> {
   const { Test } = await import('@nestjs/testing');
   const { AppModule } = await import('../src/app.module.js');
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  const app = moduleRef.createNestApplication();
+  const app = moduleRef.createNestApplication<NestExpressApplication>();
   app.setGlobalPrefix('api');
+  app.useBodyParser('json', { limit: '1mb' });
   app.use(cookieParser());
   await app.init();
 

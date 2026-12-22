@@ -13,20 +13,29 @@ export const DEFAULT_ROLES = [
       'settings:write',
       // An Admin must be able to manage everyone below them, so they hold everything Auditors
       // and Members hold (you can only grant access you have yourself).
-      'finance:read',
+      'finance:write',
       'projects:write',
       'crm:write',
+      'documents:write',
     ],
   },
   {
     name: 'Auditor',
     description: 'Read-only access to security and compliance data.',
-    permissions: ['users:read', 'roles:read', 'audit:read', 'finance:read', 'crm:read'],
+    permissions: [
+      'users:read',
+      'roles:read',
+      'audit:read',
+      'finance:read',
+      'crm:read',
+      'projects:read',
+      'documents:read',
+    ],
   },
   {
     name: 'Member',
     description: 'Standard workspace access.',
-    permissions: ['users:read', 'projects:write', 'crm:write'],
+    permissions: ['users:read', 'projects:write', 'crm:write', 'documents:write'],
   },
 ] as const;
 
@@ -49,8 +58,12 @@ export const PERMISSION_CATALOG = [
   { key: 'roles:write', group: 'Roles', label: 'Create, edit and delete roles' },
   { key: 'audit:read', group: 'Audit', label: 'View the audit log' },
   { key: 'settings:write', group: 'Settings', label: 'Change organization settings' },
-  { key: 'finance:read', group: 'Finance', label: 'View finance data' },
+  { key: 'finance:read', group: 'Finance', label: 'View invoices, expenses and totals' },
+  { key: 'finance:write', group: 'Finance', label: 'Create and edit invoices and expenses' },
+  { key: 'projects:read', group: 'Projects', label: 'View projects and tasks' },
   { key: 'projects:write', group: 'Projects', label: 'Create and edit projects' },
+  { key: 'documents:read', group: 'Documents', label: 'View documents' },
+  { key: 'documents:write', group: 'Documents', label: 'Create and edit documents' },
   { key: 'crm:read', group: 'CRM', label: 'View CRM records' },
   { key: 'crm:write', group: 'CRM', label: 'Create and edit CRM records' },
 ] as const;

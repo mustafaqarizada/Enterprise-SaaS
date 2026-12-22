@@ -131,6 +131,94 @@ async function main() {
           }
         }
 
+        // Demo project with a few tasks, only for an organization that has none yet.
+        const hasProject = await client.query(`SELECT 1 FROM projects LIMIT 1`);
+        if (hasProject.rowCount === 0 && t.contacts.length > 0) {
+          const project = await client.query<{ id: string }>(
+            `INSERT INTO projects (tenant_id, name, description, due_date, updated_at)
+             VALUES ($1, 'Platform migration', 'Move the core services to the new cloud region.', current_date + 60, now())
+             RETURNING id`,
+            [tenantId],
+          );
+          const demoTasks: [string, string, string][] = [
+            ['Inventory current services', 'DONE', 'NORMAL'],
+            ['Set up staging environment', 'IN_PROGRESS', 'HIGH'],
+            ['Plan the data cutover', 'BACKLOG', 'URGENT'],
+            ['Security review of the new network', 'IN_REVIEW', 'HIGH'],
+          ];
+          for (const [title, status, priority] of demoTasks) {
+            await client.query(
+              `INSERT INTO tasks (tenant_id, project_id, title, status, priority, assignee_id, updated_at)
+               VALUES ($1, $2, $3, $4, $5, $6, now())`,
+              [tenantId, project.rows[0].id, title, status, priority, ownerId],
+            );
+          }
+        }
+
+        // Demo money, only for an organization that has none yet.
+        const hasInvoice = await client.query(`SELECT 1 FROM invoices LIMIT 1`);
+        if (hasInvoice.rowCount === 0 && t.contacts.length > 0) {
+          const demoInvoices: [string, string, number, string, number, number | null][] = [
+            // number, customer, cents, status, issued N days ago, paid N days ago
+            ['INV-0001', 'OmniRetail Direct', 4200000, 'PAID', 70, 50],
+            ['INV-0002', 'HyperScale Cloud', 3100000, 'SENT', 45, null],
+            ['INV-0003', 'Vanguard Bio Labs', 1850000, 'SENT', 10, null],
+            ['INV-0004', 'Northwind Health', 920000, 'DRAFT', 2, null],
+          ];
+          for (const [number, customer, cents, status, issuedAgo, paidAgo] of demoInvoices) {
+            await client.query(
+              `INSERT INTO invoices (tenant_id, number, customer, amount_cents, status, issued_on, due_on, paid_on, updated_at)
+               VALUES ($1, $2, $3, $4, $5, current_date - $6::int, current_date - $6::int + 30,
+                       CASE WHEN $7::int IS NULL THEN NULL ELSE current_date - $7::int END, now())`,
+              [tenantId, number, customer, cents, status, issuedAgo, paidAgo],
+            );
+          }
+          const demoExpenses: [string, string, string, number, number][] = [
+            ['Cloud hosting', 'AWS', 'SOFTWARE', 640000, 12],
+            ['Team offsite', 'Lakeside Hotel', 'TRAVEL', 1150000, 30],
+            ['Conference booth', 'DevSummit', 'MARKETING', 480000, 21],
+          ];
+          for (const [description, vendor, category, cents, ago] of demoExpenses) {
+            await client.query(
+              `INSERT INTO expenses (tenant_id, description, vendor, category, amount_cents, spent_on, updated_at)
+               VALUES ($1, $2, $3, $4, $5, current_date - $6::int, now())`,
+              [tenantId, description, vendor, category, cents, ago],
+            );
+          }
+        }
+
+        // Demo documents, only for an organization that has none yet.
+        const hasDocument = await client.query(`SELECT 1 FROM documents LIMIT 1`);
+        if (hasDocument.rowCount === 0 && t.contacts.length > 0) {
+          const demoDocs: [string, string, string, string][] = [
+            [
+              'Information security policy',
+              'POLICY',
+              'PUBLISHED',
+              'All staff must use two-factor authentication.\nAccess is granted on a least-privilege basis and reviewed every quarter.',
+            ],
+            [
+              'Master services agreement: OmniRetail Direct',
+              'CONTRACT',
+              'PUBLISHED',
+              'Draft terms for the annual renewal. Pending legal review.',
+            ],
+            [
+              'Q4 customer health report',
+              'REPORT',
+              'DRAFT',
+              'Summary of renewals and at-risk accounts.',
+            ],
+          ];
+          for (const [title, category, status, body] of demoDocs) {
+            await client.query(
+              `INSERT INTO documents (tenant_id, title, category, status, body, author_id, updated_at)
+               VALUES ($1, $2, $3, $4, $5, $6, now())`,
+              [tenantId, title, category, status, body, ownerId],
+            );
+          }
+        }
+
         await client.query(
           `INSERT INTO audit_logs (tenant_id, action, entity_type, entity_id, metadata)
            VALUES ($1, 'tenant.seeded', 'tenant', $2, '{"source":"seed"}')`,

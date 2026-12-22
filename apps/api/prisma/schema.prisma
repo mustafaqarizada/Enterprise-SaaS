@@ -48,6 +48,11 @@ model Tenant {
   invitations Invitation[]
   crmContacts CrmContact[]
   crmNotes    CrmNote[]
+  projects    Project[]
+  tasks       Task[]
+  invoices    Invoice[]
+  expenses    Expense[]
+  documents   Document[]
 
   @@map("tenants")
 }
@@ -78,6 +83,8 @@ model User {
   passwordResetTokens PasswordResetToken[]
   crmContactsOwned    CrmContact[]
   crmNotesWritten     CrmNote[]
+  tasksAssigned       Task[]
+  documentsWritten    Document[]
 
   @@map("users")
 }
@@ -258,4 +265,115 @@ model CrmNote {
 
   @@index([tenantId, contactId, createdAt])
   @@map("crm_notes")
+}
+
+/// A body of work with tasks. Tenant-owned (row-level security).
+model Project {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  name        String
+  description String    @default("")
+  /// ACTIVE | ON_HOLD | COMPLETED | ARCHIVED (enforced by a CHECK constraint)
+  status      String    @default("ACTIVE")
+  dueDate     DateTime? @map("due_date") @db.Date
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  tasks  Task[]
+
+  // Lets Task reference (tenant_id, project_id) so a task can never cross tenants.
+  @@unique([tenantId, id])
+  @@index([tenantId, status])
+  @@map("projects")
+}
+
+model Task {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  projectId   String    @map("project_id") @db.Uuid
+  title       String
+  description String    @default("")
+  /// BACKLOG | IN_PROGRESS | IN_REVIEW | DONE (enforced by a CHECK constraint)
+  status      String    @default("BACKLOG")
+  /// URGENT | HIGH | NORMAL (enforced by a CHECK constraint)
+  priority    String    @default("NORMAL")
+  assigneeId  String?   @map("assignee_id") @db.Uuid
+  dueDate     DateTime? @map("due_date") @db.Date
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant   Tenant  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  project  Project @relation(fields: [tenantId, projectId], references: [tenantId, id], onDelete: Cascade)
+  assignee User?   @relation(fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, projectId, status])
+  @@map("tasks")
+}
+
+/// Money owed to the organization. Amounts are whole cents (USD). Tenant-owned (row-level security).
+model Invoice {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String    @map("tenant_id") @db.Uuid
+  /// Sequential per organization, e.g. INV-0001.
+  number      String
+  customer    String
+  description String    @default("")
+  amountCents Int       @map("amount_cents")
+  /// DRAFT | SENT | PAID | VOID (enforced by a CHECK constraint). "Overdue" is derived, never stored.
+  status      String    @default("DRAFT")
+  issuedOn    DateTime  @map("issued_on") @db.Date
+  dueOn       DateTime  @map("due_on") @db.Date
+  paidOn      DateTime? @map("paid_on") @db.Date
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, number])
+  @@index([tenantId, status])
+  @@index([tenantId, issuedOn])
+  @@map("invoices")
+}
+
+/// Money the organization spent. Amounts are whole cents (USD).
+model Expense {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId    String   @map("tenant_id") @db.Uuid
+  description String
+  vendor      String   @default("")
+  /// SOFTWARE | TRAVEL | PAYROLL | MARKETING | OFFICE | OTHER (enforced by a CHECK constraint)
+  category    String   @default("OTHER")
+  amountCents Int      @map("amount_cents")
+  spentOn     DateTime @map("spent_on") @db.Date
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, spentOn])
+  @@map("expenses")
+}
+
+/// A written document (policy, contract, report, notes). Plain text for now; file uploads come
+/// with object storage. Tenant-owned (row-level security).
+model Document {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  title     String
+  /// POLICY | CONTRACT | REPORT | NOTES | OTHER (enforced by a CHECK constraint)
+  category  String   @default("NOTES")
+  /// DRAFT | PUBLISHED | ARCHIVED (enforced by a CHECK constraint)
+  status    String   @default("DRAFT")
+  body      String   @default("")
+  authorId  String?  @map("author_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  author User?  @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, status])
+  @@index([tenantId, updatedAt])
+  @@map("documents")
 }
