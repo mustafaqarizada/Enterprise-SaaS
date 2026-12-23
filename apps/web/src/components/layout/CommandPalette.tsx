@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search, ArrowRight, CornerDownLeft, Sparkles } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/nexusData';
+import { PAGE_PERMISSIONS } from '../../app/routes';
+import { useSession } from '../../auth/AuthProvider';
+import { hasPermission } from '../../auth/useCan';
 import { PageId, TenantContext } from '../../types';
 
 export function CommandPalette({
@@ -17,6 +20,7 @@ export function CommandPalette({
   onSelectTenant: (tenant: TenantContext) => void;
 }) {
   const [query, setQuery] = useState('');
+  const { permissions } = useSession();
 
   // Reset the search box whenever the palette closes (adjusting state during render).
   const [wasOpen, setWasOpen] = useState(open);
@@ -41,14 +45,18 @@ export function CommandPalette({
 
   const filteredModules = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return NAV_ITEMS;
-    return NAV_ITEMS.filter(
+    const allowed = NAV_ITEMS.filter((item) => {
+      const needed = PAGE_PERMISSIONS[item.id];
+      return !needed || hasPermission(permissions, needed);
+    });
+    if (!q) return allowed;
+    return allowed.filter(
       (item) =>
         item.label.toLowerCase().includes(q) ||
         item.section.toLowerCase().includes(q) ||
         item.keywords?.some((k) => k.includes(q)),
     );
-  }, [query]);
+  }, [query, permissions]);
 
   const filteredTenants = useMemo(() => {
     const q = query.trim().toLowerCase();

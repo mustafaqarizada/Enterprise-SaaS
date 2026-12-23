@@ -138,7 +138,6 @@ function AppShell() {
       </a>
       <Sidebar
         activePage={activePage}
-        onNavigate={handleNavigate}
         activeTenant={activeTenant}
         tenants={tenants}
         onChangeTenant={handleChangeTenant}

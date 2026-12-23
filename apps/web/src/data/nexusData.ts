@@ -58,21 +58,18 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'organizations',
     label: 'Organizations & Tenancy',
     section: 'Overview & Tenancy',
-    badge: '48',
     keywords: ['tenants', 'clusters', 'vpc', 'kms'],
   },
   {
     id: 'users',
     label: 'Users & Directory',
     section: 'Workforce & IAM',
-    badge: '3.8k',
     keywords: ['scim', 'workforce', 'mfa', 'employees'],
   },
   {
     id: 'roles',
     label: 'Roles & RBAC',
     section: 'Workforce & IAM',
-    badge: '8',
     keywords: ['permissions', 'access', 'policy', 'soc2'],
   },
   {
@@ -85,8 +82,6 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'projects',
     label: 'Projects & Tasks',
     section: 'Operations & Revenue',
-    badge: '142',
-    badgeTone: 'primary',
     keywords: ['sprint', 'kanban', 'backlog', 'gantt'],
   },
   {
@@ -99,8 +94,6 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'finance',
     label: 'Finance & Invoicing',
     section: 'Operations & Revenue',
-    badge: '58',
-    badgeTone: 'rose',
     keywords: ['billing', 'invoices', 'ach', 'asc606'],
   },
   {
@@ -119,23 +112,18 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'settings-hub',
     label: 'Settings & Integrations',
     section: 'Developer & Platform Hub',
-    badge: '24',
     keywords: ['salesforce', 'netsuite', 'okta', 'sso'],
   },
   {
     id: 'api-keys',
     label: 'API Keys & Accounts',
     section: 'Developer & Platform Hub',
-    badge: '2 Alert',
-    badgeTone: 'rose',
     keywords: ['15b', 'tokens', 'mtls', 'revoked'],
   },
   {
     id: 'webhooks',
     label: 'Webhooks & Streams',
     section: 'Developer & Platform Hub',
-    badge: 'Live',
-    badgeTone: 'emerald',
     keywords: ['sse', 'hmac', 'dlq', 'events'],
   },
   {
@@ -148,7 +136,6 @@ export const NAV_ITEMS: NavItem[] = [
     id: 'design-system',
     label: 'Design System',
     section: 'Developer & Platform Hub',
-    badge: 'v1.4',
     keywords: ['tokens', 'typography', 'components', 'apex'],
   },
 ];
