@@ -132,8 +132,9 @@ export function describeError(err: unknown): { message: string; fields: Record<s
   if (err instanceof ApiError) {
     const fields: Record<string, string> = {};
     for (const e of err.fieldErrors) fields[e.path] ??= e.message;
-    const message =
-      err.status === 429
+    const message = err.unreachable
+      ? 'We could not reach the server. Make sure the API is running and try again.'
+      : err.status === 429
         ? 'Too many attempts. Please wait a few minutes and try again.'
         : err.status >= 500
           ? 'Something went wrong on our side. Please try again.'

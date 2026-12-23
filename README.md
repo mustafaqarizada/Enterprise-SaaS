@@ -22,9 +22,13 @@ cp .env.example apps/api/.env     # API + database settings
 npm run db:up                     # local Postgres (needs Docker Desktop running)
 npm run db:migrate                # create the app role, then apply migrations
 npm run db:seed                   # demo tenants, roles and users
-npm run dev:api                   # http://localhost:4000/api/health
-npm run dev:web                   # http://localhost:3000
+npm run dev                       # API (http://localhost:4000/api/health) and web (http://localhost:3000) together
 ```
+
+You can also run them separately in two terminals with `npm run dev:api` and `npm run dev:web`.
+If the API prints an error about a missing or too short value, fix `apps/api/.env` (the secret
+`JWT_ACCESS_SECRET` needs at least 32 characters, and the password in `DATABASE_URL` must equal
+`APP_DB_PASSWORD`).
 
 ## Database
 
