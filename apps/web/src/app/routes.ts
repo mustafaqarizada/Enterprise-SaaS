@@ -19,6 +19,17 @@ export const PAGE_PATHS: Record<PageId, string> = {
   'design-system': '/developer/design-system',
 };
 
+/** Read permission a page needs. Pages not listed are open to every member. UI hint only: the API enforces it. */
+export const PAGE_PERMISSIONS: Partial<Record<PageId, string>> = {
+  users: 'users:read',
+  roles: 'roles:read',
+  crm: 'crm:read',
+  projects: 'projects:read',
+  documents: 'documents:read',
+  finance: 'finance:read',
+  'audit-logs': 'audit:read',
+};
+
 const PATH_TO_PAGE = new Map<string, PageId>(
   (Object.entries(PAGE_PATHS) as [PageId, string][]).map(([page, path]) => [path, page]),
 );

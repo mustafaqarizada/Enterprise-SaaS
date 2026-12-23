@@ -22,7 +22,11 @@ import {
   PanelLeftOpen,
   X,
 } from 'lucide-react';
+import { Link } from 'react-router';
 import { NAV_ITEMS } from '../../data/nexusData';
+import { PAGE_PATHS, PAGE_PERMISSIONS } from '../../app/routes';
+import { useSession } from '../../auth/AuthProvider';
+import { hasPermission } from '../../auth/useCan';
 import { PageId, TenantContext } from '../../types';
 import { initialsOf } from '../../auth/tenants';
 
@@ -54,7 +58,6 @@ const SECTIONS = [
 
 export function Sidebar({
   activePage,
-  onNavigate,
   activeTenant,
   tenants,
   onChangeTenant,
@@ -67,7 +70,6 @@ export function Sidebar({
   onCloseMobile,
 }: {
   activePage: PageId;
-  onNavigate: (page: PageId) => void;
   activeTenant: TenantContext;
   tenants: TenantContext[];
   onChangeTenant: (tenant: TenantContext) => void;
@@ -81,26 +83,20 @@ export function Sidebar({
 }) {
   const [tenantMenuOpen, setTenantMenuOpen] = useState(false);
 
-  const badgeStyle = (tone?: string) => {
-    switch (tone) {
-      case 'rose':
-        return 'bg-rose-50 text-rose-700';
-      case 'emerald':
-        return 'bg-emerald-50 text-emerald-700';
-      case 'primary':
-        return 'bg-primary-fixed text-on-primary-fixed';
-      default:
-        return 'bg-surface-container text-on-surface-variant';
-    }
-  };
+  const { permissions } = useSession();
+  const visibleItems = NAV_ITEMS.filter((n) => {
+    const needed = PAGE_PERMISSIONS[n.id];
+    return !needed || hasPermission(permissions, needed);
+  });
 
   const sidebarBody = (
     <div className="flex flex-col h-full bg-surface-container-lowest shadow-[0_1px_12px_rgba(19,27,46,0.05)] border-r border-surface-container">
       {/* Brand Row */}
       <div className="h-14 px-3.5 flex items-center justify-between border-b border-surface-container-low shrink-0">
-        <button
-          type="button"
-          onClick={() => onNavigate('dashboard')}
+        <Link
+          to={PAGE_PATHS.dashboard}
+          onClick={onCloseMobile}
+          aria-label="Nexus OS dashboard"
           className="flex items-center gap-2.5 min-w-0 cursor-pointer"
         >
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
@@ -116,7 +112,7 @@ export function Sidebar({
               </span>
             </div>
           )}
-        </button>
+        </Link>
 
         <div className="flex items-center gap-1">
           <button
@@ -134,6 +130,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onCloseMobile}
+            aria-label="Close menu"
             className="lg:hidden p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -216,9 +213,10 @@ export function Sidebar({
       </div>
 
       {/* Navigation List */}
-      <nav className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
         {SECTIONS.map((section) => {
-          const items = NAV_ITEMS.filter((n) => n.section === section);
+          const items = visibleItems.filter((n) => n.section === section);
+          if (items.length === 0) return null;
           return (
             <div key={section}>
               {!collapsed && (
@@ -230,13 +228,11 @@ export function Sidebar({
                 {items.map((item) => {
                   const isActive = activePage === item.id;
                   return (
-                    <button
+                    <Link
                       key={item.id}
-                      type="button"
-                      onClick={() => {
-                        onNavigate(item.id);
-                        onCloseMobile();
-                      }}
+                      to={PAGE_PATHS[item.id]}
+                      onClick={onCloseMobile}
+                      aria-current={isActive ? 'page' : undefined}
                       title={collapsed ? item.label : undefined}
                       className={`w-full flex items-center ${
                         collapsed ? 'justify-center px-2 py-2' : 'justify-between px-2.5 py-1.5'
@@ -247,21 +243,15 @@ export function Sidebar({
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className={isActive ? 'text-primary' : 'text-on-surface-variant'}>
+                        <span
+                          aria-hidden="true"
+                          className={isActive ? 'text-primary' : 'text-on-surface-variant'}
+                        >
                           {PAGE_ICONS[item.id]}
                         </span>
                         {!collapsed && <span className="truncate">{item.label}</span>}
                       </div>
-                      {!collapsed && item.badge && (
-                        <span
-                          className={`px-1.5 py-0.5 rounded font-mono-data text-[10px] shrink-0 ${badgeStyle(
-                            item.badgeTone,
-                          )}`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                    </button>
+                    </Link>
                   );
                 })}
               </div>

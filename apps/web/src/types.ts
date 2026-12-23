@@ -31,8 +31,6 @@ export interface NavItem {
   id: PageId;
   label: string;
   section: string;
-  badge?: string;
-  badgeTone?: 'primary' | 'rose' | 'emerald' | 'amber' | 'neutral';
   keywords?: string[];
 }
 

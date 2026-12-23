@@ -12,9 +12,12 @@ import {
   ReceiptText,
   KeyRound,
   CheckCheck,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/nexusData';
 import { NotificationItem, PageId, TenantContext } from '../../types';
+import { useTheme } from '../../lib/theme';
 
 export function TopHeader({
   activePage,
@@ -39,6 +42,7 @@ export function TopHeader({
   onMarkAllRead: () => void;
   onMarkOneRead: (id: string) => void;
 }) {
+  const { dark, toggle: toggleTheme } = useTheme();
   const [newMenuOpen, setNewMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const newRef = useRef<HTMLDivElement>(null);
@@ -251,6 +255,21 @@ export function TopHeader({
             </div>
           )}
         </div>
+
+        {/* Light / dark theme */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors cursor-pointer"
+        >
+          {dark ? (
+            <Sun className="w-4 h-4" aria-hidden="true" />
+          ) : (
+            <Moon className="w-4 h-4" aria-hidden="true" />
+          )}
+        </button>
 
         {/* Help / Design System Quick Jump */}
         <button
