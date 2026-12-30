@@ -82,4 +82,23 @@ describe('apiFetch', () => {
     );
     await expect(apiFetch('/auth/logout', { method: 'POST' })).resolves.toBeUndefined();
   });
+
+  it('marks a 5xx without an API error body as unreachable (proxy answered, API is down)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(null, { status: 500 })),
+    );
+    const err = await apiFetch('/anything').catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).unreachable).toBe(true);
+  });
+
+  it('does not mark a real API 500 as unreachable', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => status(500, { message: 'Internal server error' })),
+    );
+    const err = await apiFetch('/anything').catch((e: unknown) => e);
+    expect((err as ApiError).unreachable).toBe(false);
+  });
 });

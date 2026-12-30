@@ -13,6 +13,8 @@ export class ApiError extends Error {
     message: string,
     readonly status: number,
     readonly fieldErrors: FieldError[] = [],
+    /** A 5xx with no JSON error body: a proxy or gateway answered because the API is down. */
+    readonly unreachable = false,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -57,14 +59,18 @@ function refreshSession(): Promise<boolean> {
 async function toApiError(res: Response): Promise<ApiError> {
   let message = `Request failed (${res.status})`;
   let fieldErrors: FieldError[] = [];
+  let hasApiBody = false;
   try {
     const data = (await res.json()) as { message?: unknown; errors?: FieldError[] };
-    if (typeof data.message === 'string') message = data.message;
+    if (typeof data.message === 'string') {
+      message = data.message;
+      hasApiBody = true;
+    }
     if (Array.isArray(data.errors)) fieldErrors = data.errors;
   } catch {
     // The body was not JSON; keep the generic message.
   }
-  return new ApiError(message, res.status, fieldErrors);
+  return new ApiError(message, res.status, fieldErrors, res.status >= 500 && !hasApiBody);
 }
 
 function send(path: string, options: ApiOptions): Promise<Response> {
