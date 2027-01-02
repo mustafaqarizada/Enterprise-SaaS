@@ -15,7 +15,8 @@ import { hashPassword } from './password-hasher.js';
  * restricted nexus_app role). Skipped unless DATABASE_ADMIN_URL is set, like the RLS tests.
  */
 const adminUrl = process.env.DATABASE_ADMIN_URL;
-const APP_PASSWORD = 'test_app_password';
+// Same password as development: the role is cluster-wide (see test/test-app.ts).
+const APP_PASSWORD = process.env.APP_DB_PASSWORD || 'test_app_password';
 const ORIGIN = 'http://localhost:5173';
 const PASSWORD = 'correct horse battery staple';
 

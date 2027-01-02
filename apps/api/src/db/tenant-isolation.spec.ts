@@ -11,7 +11,8 @@ import { provisionAppRole } from '../../scripts/provision-roles.js';
  * Skipped unless DATABASE_ADMIN_URL is set (CI sets it; locally run `npm run db:up` first).
  */
 const adminUrl = process.env.DATABASE_ADMIN_URL;
-const APP_PASSWORD = 'test_app_password';
+// Same password as development: the role is cluster-wide (see test/test-app.ts).
+const APP_PASSWORD = process.env.APP_DB_PASSWORD || 'test_app_password';
 
 function withDatabase(url: string, database: string, user?: string, password?: string) {
   const u = new URL(url);

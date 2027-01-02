@@ -248,3 +248,45 @@ export interface DocumentDetail extends DocumentSummary {
   /** Plain text. */
   body: string;
 }
+
+export interface DashboardMonth {
+  /** YYYY-MM */
+  month: string;
+  revenueCents: number;
+  expensesCents: number;
+}
+
+export interface DashboardProject {
+  id: string;
+  name: string;
+  /** Calendar date, YYYY-MM-DD. */
+  dueDate: string | null;
+  taskCount: number;
+  doneCount: number;
+  overdue: boolean;
+}
+
+/** GET /dashboard. A section is null when the member's role may not read that data. */
+export interface DashboardResponse {
+  finance: {
+    summary: FinanceSummary;
+    /** The last six calendar months, oldest first, including empty ones. */
+    months: DashboardMonth[];
+    overdueCount: number;
+    /** Oldest due date first, at most 5. */
+    overdueInvoices: Invoice[];
+  } | null;
+  crm: CrmSummary | null;
+  projects: {
+    activeCount: number;
+    openTasks: number;
+    doneTasks: number;
+    overdueTasks: number;
+    urgentTasks: number;
+    /** Active projects, nearest due date first, at most 5. */
+    upcoming: DashboardProject[];
+  } | null;
+  team: { members: number } | null;
+  /** The latest 5 audit log entries. */
+  activity: AuditPage['items'] | null;
+}

@@ -9,7 +9,9 @@ import pg from 'pg';
 import { provisionAppRole } from '../scripts/provision-roles.js';
 
 export const ORIGIN = 'http://localhost:5173';
-const APP_PASSWORD = 'test_app_password';
+// The role is shared by the whole cluster, so use the developer's own password: a different one
+// here would stop their running app from logging in to the database after `npm test`.
+const APP_PASSWORD = process.env.APP_DB_PASSWORD || 'test_app_password';
 
 function withDatabase(url: string, database: string, user?: string, password?: string) {
   const u = new URL(url);
