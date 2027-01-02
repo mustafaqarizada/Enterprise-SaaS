@@ -98,13 +98,7 @@ function AppShell() {
     <Routes>
       <Route
         path={PAGE_PATHS.dashboard}
-        element={
-          <DashboardPage
-            activeTenant={activeTenant}
-            onNavigate={handleNavigate}
-            onShowToast={showToast}
-          />
-        }
+        element={<DashboardPage activeTenant={activeTenant} onNavigate={handleNavigate} />}
       />
       <Route
         path={PAGE_PATHS.organizations}

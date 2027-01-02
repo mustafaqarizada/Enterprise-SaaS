@@ -79,11 +79,11 @@ npm run lint && npm run format:check && npm run typecheck && npm test && npm run
 
 ## Roadmap
 
-1. Foundation (monorepo, tooling, CI) ← current
-2. Frontend refactor (router, data layer, forms, accessibility, dark mode)
-3. Database (Prisma schema, migrations, RLS, seed)
-4. Auth, tenants, users and RBAC
-5. Feature modules, one page at a time
+1. Foundation (monorepo, tooling, CI) ✓
+2. Frontend refactor (router, data layer, forms, accessibility, dark mode) ✓
+3. Database (Prisma schema, migrations, RLS, seed) ✓
+4. Auth, tenants, users and RBAC ✓
+5. Feature modules, one page at a time ← current (Analytics, Settings and developer pages remain)
 6. Production hardening (security, observability, tests)
 7. Deploy: Vercel + Render + Neon, then AWS
 
